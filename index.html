@@ -1,201 +1,379 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="ivory" data-mode="light">
+<html lang="vi" data-theme="noel">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GDH Studio — Ôn tập &amp; Thực chiến Giáo dục học ĐHSP TP.HCM</title>
-  <meta name="description" content="Không gian học tập tương tác chuẩn học thuật cho học phần Giáo dục học (4 tín chỉ) ĐHSP TP.HCM: trọn bộ lý thuyết chi tiết 5 chương giáo trình 2023, Phòng thi thử trọng tâm cô dặn chuẩn thi thật 50 câu, 785 câu trắc nghiệm đã kiểm chứng pháp lý, 16 bộ đề thực chiến &amp; tổng ôn, 24 tình huống sư phạm 5 bước và 7 phòng sơ đồ trực quan." />
+  <title>Afin Noel — Học Viện Hình Học Afin &amp; Ơclit (Phiên bản Giáng Sinh)</title>
+  <meta name="description" content="Afin Noel: Nền tảng tự học tương tác, phòng thí nghiệm, bảo tàng 13 mô hình 3D, 180 bài tập, 5 mini-games và phòng thi thử Hình học Affine &amp; Euclid." />
 
-  <!-- Typography: Plus Jakarta Sans + Be Vietnam Pro + JetBrains Mono -->
+  <!-- Google Fonts (Modern Clean Geometric Vietnamese Typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261223c" />
-  <link rel="stylesheet" href="css/gdh_addons.css?v=20261223c" />
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Confetti Canvas -->
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-
-  <!-- Toast Stack -->
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
-
-  <!-- Top Glass Navigation Bar (Studio Layout — Zero Cluttered Left Sidebar) -->
-  <header class="studio-header">
-    <div class="studio-header-inner">
-      <div class="header-left">
-        <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Mở điều hướng">
-          <svg class="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-
-        <button class="brand-trigger" data-view="dashboard" aria-label="Về Trang chủ">
-          <span class="brand-mark" aria-hidden="true">GD</span>
-          <span class="brand-name" id="header-brand-name">GDH Studio</span>
-        </button>
-
-        <nav class="studio-nav" aria-label="Điều hướng chính">
-          <button class="nav-pill active" data-view="dashboard">Trang chủ</button>
-          <button class="nav-pill" data-view="theory">Tự học</button>
-          <button class="nav-pill" data-view="exams" data-group="practice">Thực chiến</button>
-          <button class="nav-pill" data-view="diagrams" data-group="labs">Sơ đồ</button>
-          <button class="nav-pill" data-view="tools">Công cụ</button>
-        </nav>
-      </div>
-
-      <div class="header-right">
-        <button id="cmd-palette-trigger" class="icon-btn ghost-util" title="Tìm nhanh bài học, câu hỏi, văn bản pháp lý, tình huống (Ctrl+K)" aria-label="Tìm nhanh">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
-        </button>
-
-        <button id="quick-ref-btn" class="icon-btn ghost-util" title="Mở nhanh Bảng Con Số (Bước, Tiêu chí), Tỷ trọng HĐTN, Pháp lý &amp; So sánh" aria-label="Tra cứu nhanh">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>
-        </button>
-
-        <button id="shortcuts-help-btn" class="icon-btn ghost-util hide-md" title="Bảng phím tắt nhanh (Phím ?)" aria-label="Bảng phím tắt">
-          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
-        </button>
-
-        <!-- Focus Background Music Pill & Popover -->
-        <div id="music-picker-wrap" class="music-picker-wrap">
-          <button id="music-pill" class="music-pill ghost-util" type="button" title="Nhạc nền tập trung học tập (Piano &amp; Mưa, Ambient, Alpha 10Hz)" aria-label="Nhạc nền tập trung">
-            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            <span class="music-pill-txt">Nhạc tập trung</span>
-          </button>
-          <div id="music-popover" class="music-popover hidden" role="dialog" aria-label="Chọn nhạc nền tập trung"></div>
-        </div>
-
-        <!-- Study Screen Lock & Leave/Return Presence Tracker -->
-        <button id="pomodoro-pill" class="pomo-pill ghost-util" type="button" title="Khóa màn hình học tập chống xao nhãng &amp; Theo dõi số lần ra/vào khi học">
-          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span id="pomo-time-text">Khóa tập trung</span>
-        </button>
-
-        <!-- Minimal XP & Streak Pill -->
-        <button id="header-profile-pill" class="profile-pill ghost-util" title="Xem tiến độ, cấp bậc &amp; huy hiệu"></button>
-
-        <!-- Theme & Sound Popover Trigger -->
-        <div class="theme-picker-wrap">
-          <button id="theme-picker-btn" class="theme-trigger-btn ghost-util" title="Đổi chủ đề &amp; âm thanh" aria-label="Chọn chủ đề">
-            <span class="theme-swatch-dot" id="active-theme-dot"></span>
-          </button>
-          <div id="theme-popover" class="theme-popover hidden" role="menu" aria-label="Chọn chủ đề giao diện">
-            <div class="theme-popover-head">
-              <span>Chủ đề (7)</span>
-              <button id="sound-toggle-btn" class="icon-btn" style="width:28px;height:28px;border-radius:8px;" title="Bật/tắt âm thanh hiệu ứng" aria-label="Bật tắt âm thanh"></button>
-            </div>
-            <div id="theme-popover-grid" class="theme-grid"></div>
-            <div id="sound-style-slot" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-color);"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Mobile Navigation Sheet -->
-  <div id="mobile-nav-backdrop" class="sheet-backdrop hidden"></div>
-  <aside id="mobile-nav-sheet" class="mobile-sheet hidden" aria-label="Menu di động">
-    <div class="mobile-sheet-head">
-      <div class="brand-trigger" style="cursor:default;">
-        <span class="brand-mark">GD</span>
-        <span class="brand-meta">
-          <span class="brand-name">GDH Studio</span>
-          <span class="brand-tag">Giáo dục học • HCMUE</span>
-        </span>
-      </div>
-      <button id="mobile-close-btn" class="icon-btn" aria-label="Đóng menu">
-        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div id="mobile-profile-slot" class="mobile-profile-slot"></div>
-    <nav class="mobile-sheet-links">
-      <button class="mobile-link active" data-view="dashboard">Trang chủ</button>
-      <button class="mobile-link" data-view="theory">Tự học 5 Chương Giáo trình</button>
-      <button class="mobile-link" data-view="exams">Thực chiến (Đề thi, Tình huống, Trắc nghiệm)</button>
-      <button class="mobile-link" data-view="diagrams">Sơ đồ &amp; Nhận diện 10s</button>
-      <button class="mobile-link" data-view="tools">Công cụ (Tùy chỉnh, Xử lý 5 bước, Pháp lý, PDF)</button>
-    </nav>
-  </aside>
-
-  <!-- Main Centered Editorial Viewport -->
-  <main id="app-main" class="studio-main" tabindex="-1">
-    <div class="loading-state">
-      <div class="spinner"></div>
-      <p>Đang khởi tạo không gian học tập Giáo dục học...</p>
-    </div>
-  </main>
-
-  <!-- Centered Command Palette Modal (Ctrl+K) -->
-  <div id="cmd-modal-backdrop" class="modal-backdrop hidden"></div>
-  <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh">
-    <div class="cmd-input-row">
-      <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
-      <input
-        type="text"
-        id="cmd-search-input"
-        placeholder="Tìm chương, câu hỏi, điều luật, tác giả, tình huống (vd: HĐTN, 30%, Macarencô, Điều 20, bắt nạt)..."
-        autocomplete="off"
-      />
-      <kbd class="kbd-hint">ESC</kbd>
-    </div>
-    <div id="cmd-results" class="cmd-results"></div>
+  <!-- Nordic Christmas Aurora & Geometric Snowflake Background -->
+  <div class="bg-observatory" aria-hidden="true">
+    <div class="bg-glow bg-glow-gold"></div>
+    <div class="bg-glow bg-glow-jade"></div>
+    <div class="bg-glow bg-glow-crimson"></div>
+    <svg class="noel-geometry-watermark" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <!-- Large Geometric Snowflake Star Top-Right -->
+        <g transform="translate(1190, 210)" opacity="0.52">
+          <circle cx="0" cy="0" r="145" stroke-dasharray="3 7" opacity="0.45" />
+          <circle cx="0" cy="0" r="86" opacity="0.35" />
+          <line x1="-130" y1="0" x2="130" y2="0" />
+          <line x1="0" y1="-130" x2="0" y2="130" />
+          <line x1="-92" y1="-92" x2="92" y2="92" />
+          <line x1="-92" y1="92" x2="92" y2="-92" />
+          <polygon points="0,-54 16,-16 54,0 16,16 0,54 -16,16 -54,0 -16,-16" opacity="0.7" />
+        </g>
+        <!-- Subtle Winter Pine Silhouettes Bottom-Right -->
+        <g opacity="0.32" transform="translate(1060, 900)">
+          <polygon points="0,0 70,-170 140,0" />
+          <polygon points="15,-85 70,-215 125,-85" />
+          <polygon points="120,0 205,-220 290,0" />
+          <polygon points="140,-110 205,-275 270,-110" />
+        </g>
+        <!-- Small Geometric Crystal Left -->
+        <g transform="translate(340, 720)" opacity="0.34">
+          <line x1="-46" y1="0" x2="46" y2="0" />
+          <line x1="0" y1="-46" x2="0" y2="46" />
+          <line x1="-32" y1="-32" x2="32" y2="32" />
+          <line x1="-32" y1="32" x2="32" y2="-32" />
+        </g>
+      </g>
+    </svg>
   </div>
 
-  <!-- Slide-Over Quick Reference Drawer (Pháp lý, Tỷ trọng, So sánh, Danh ngôn từ MỌI trang) -->
-  <div id="quick-drawer-backdrop" class="drawer-backdrop hidden"></div>
-  <aside id="quick-drawer" class="quick-drawer hidden" aria-label="Sổ tay tra cứu nhanh Giáo dục học">
-    <div class="drawer-header">
-      <div>
-        <h3>Sổ tay Tra nhanh Giáo dục học</h3>
-        <p class="muted-sm">Chuẩn đề cương HCMUE • Đối chiếu Luật GD 2019 &amp; sửa đổi 2025</p>
-      </div>
-      <button id="close-drawer-btn" class="icon-btn" aria-label="Đóng sổ tay">
-        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="drawer-tabs" id="drawer-tabs" style="flex-wrap:wrap;">
-      <button class="seg-tab active" data-dtab="numbers">Bảng Số</button>
-      <button class="seg-tab" data-dtab="ratio">Tỷ trọng</button>
-      <button class="seg-tab" data-dtab="laws">Pháp lý</button>
-      <button class="seg-tab" data-dtab="compare">So sánh</button>
-      <button class="seg-tab" data-dtab="bloom">Động từ</button>
-      <button class="seg-tab" data-dtab="quotes">Danh ngôn</button>
-    </div>
-    <div id="drawer-body" class="drawer-body"></div>
-  </aside>
+  <!-- Gentle Winter Snowfall Canvas -->
+  <canvas id="snowfall-canvas" class="snowfall-canvas" aria-hidden="true"></canvas>
 
-  <!-- Scripts (Classic script tags for 100% file:// zero-CORS compatibility) -->
-  <script src="js/icons.js?v=20261223c"></script>
-  <script src="js/data/schema.js?v=20261223c"></script>
-  <script src="js/data/reference.js?v=20261223c"></script>
-  <script src="js/data/chapters.js?v=20261223c"></script>
-  <script src="js/data/self_study_data.js?v=20261223c"></script>
-  <script src="js/data/situations.js?v=20261223c"></script>
-  <script src="js/data/quizzes_part1.js?v=20261223c"></script>
-  <script src="js/data/quizzes_part2.js?v=20261223c"></script>
-  <script src="js/data/quizzes_part3_traps.js?v=20261223c"></script>
-  <script src="js/data/quizzes_extra_ch1.js?v=20261223c"></script>
-  <script src="js/data/quizzes_extra_ch2.js?v=20261223c"></script>
-  <script src="js/data/quizzes_extra_ch3.js?v=20261223c"></script>
-  <script src="js/data/quizzes_extra_ch4.js?v=20261223c"></script>
-  <script src="js/data/quizzes_extra_ch5.js?v=20261223c"></script>
-  <script src="js/data/quizzes_extra_ch6.js?v=20261223c"></script>
-  <script src="js/data/quizzes_teacher_review.js?v=20261223c"></script>
-  <script src="js/data/exams.js?v=20261223c"></script>
-  <script src="js/data/flashcards_and_tree.js?v=20261223c"></script>
-  <script src="js/gamification.js?v=20261223c"></script>
-  <script src="js/focus_music.js?v=20261223c"></script>
-  <script src="js/study_pet.js?v=20261223c"></script>
-  <script src="js/focus_lock.js?v=20261223c"></script>
-  <script src="js/knowledge_guide.js?v=20261223c"></script>
-  <script src="js/active_recall.js?v=20261223c"></script>
-  <script src="js/diagrams.js?v=20261223c"></script>
-  <script src="js/slides.js?v=20261223c"></script>
-  <script src="js/mindmaps.js?v=20261223c"></script>
-  <script src="js/exam_mastery.js?v=20261223c"></script>
-  <script src="js/planner.js?v=20261223c"></script>
-  <script src="js/self_study.js?v=20261223c"></script>
-  <script src="js/exam_room.js?v=20261223c"></script>
-  <script src="js/app.js?v=20261223c"></script>
+  <!-- Confetti Canvas (for XP level up & achievements) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg class="brand-logo-noel" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2.5" y="2.5" width="35" height="35" rx="11" fill="rgba(52, 211, 153, 0.10)" stroke="currentColor" stroke-width="1.2" opacity="0.32" />
+            <!-- Geometric Layered Christmas Pine -->
+            <polygon points="20,10 28.5,22 11.5,22" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" />
+            <polygon points="20,17 31,31 9,31" fill="rgba(52, 211, 153, 0.16)" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" />
+            <line x1="20" y1="31" x2="20" y2="34.5" stroke="#f5c463" stroke-width="2" stroke-linecap="round" />
+            <!-- Bethlehem Star Apex & Holly Ornaments -->
+            <polygon points="20,4.2 21.4,7.4 24.8,8.8 21.4,10.2 20,13.4 18.6,10.2 15.2,8.8 18.6,7.4" fill="#f5c463" />
+            <circle cx="16.5" cy="26.5" r="1.7" fill="#f04d58" />
+            <circle cx="23.8" cy="27.5" r="1.6" fill="#f5c463" />
+            <circle cx="20.2" cy="20.2" r="1.5" fill="#5eead4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" id="brand-title-text">Afin <span class="accent-gold">Noel</span></span>
+          <span class="brand-sub" id="brand-sub-text">Giáng Sinh · Hình Học</span>
+        </div>
+        <button class="icon-btn mobile-close-btn" id="mobile-close-btn" aria-label="Đóng menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-menu" id="nav-menu">
+        <div class="nav-group-label">Học tập</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          </span>
+          <span class="nav-label">Tổng quan</span>
+        </button>
+
+        <button class="nav-item" data-view="theory">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span class="nav-label">Tự học</span>
+          <span class="nav-count" id="nav-theory-progress">0/18</span>
+        </button>
+
+        <button class="nav-item" data-view="review">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span class="nav-label">Ôn trọng tâm</span>
+        </button>
+
+        <button class="nav-item" data-view="smart">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <span class="nav-label">Phân tích &amp; Lỗi sai</span>
+          <span class="nav-count nav-count-zero" id="nav-smart-count">0</span>
+        </button>
+
+        <div class="nav-group-label">Trực quan &amp; Trò chơi</div>
+
+        <button class="nav-item" data-view="models3d">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </span>
+          <span class="nav-label">Bảo tàng 3D</span>
+        </button>
+
+        <button class="nav-item" data-view="labs">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </span>
+          <span class="nav-label">Phòng Lab</span>
+        </button>
+
+        <button class="nav-item" data-view="games">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="11" r="1"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+          </span>
+          <span class="nav-label">Mini-Games</span>
+        </button>
+
+        <div class="nav-group-label">Luyện thi</div>
+
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.3-2.4 2.3"/><line x1="12" y1="16.5" x2="12.01" y2="16.5"/></svg>
+          </span>
+          <span class="nav-label">Trắc nghiệm</span>
+        </button>
+
+        <button class="nav-item" data-view="exams">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <span class="nav-label">Phòng thi thử</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mastery-mini-card">
+          <div class="sidebar-xp-row">
+            <span class="xp-level-badge" id="header-level">Lv.1</span>
+            <span class="sidebar-xp-text"><strong id="header-xp">0</strong> XP</span>
+            <span class="sidebar-streak-text" title="Chuỗi ngày học"><strong id="header-streak">1</strong>d</span>
+          </div>
+          <div class="xp-track" style="margin:6px 0 8px"><div class="xp-fill" id="header-xp-bar" style="width: 0%"></div></div>
+          <div class="mastery-mini-top">
+            <span>Tiến độ</span>
+            <strong id="sidebar-mastery-pct">0%</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="sidebar-mastery-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer-actions">
+          <button class="ai-team-btn" id="open-ai-team-btn" style="flex:1">
+            <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+            <span>AI Team</span>
+          </button>
+          <button class="icon-btn" id="sound-toggle-btn" title="Bật / Tắt âm thanh hiệu ứng" aria-label="Bật / Tắt âm thanh hiệu ứng">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.6" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.6" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Content Area -->
+    <div class="main-column">
+      <!-- Festive Minimalist Topbar with Subtle String-Light Garland -->
+      <header class="topbar">
+        <div class="noel-garland" aria-hidden="true">
+          <span class="garland-bulb b-gold"></span>
+          <span class="garland-bulb b-red"></span>
+          <span class="garland-bulb b-green"></span>
+          <span class="garland-bulb b-ice"></span>
+          <span class="garland-bulb b-gold"></span>
+          <span class="garland-bulb b-red"></span>
+          <span class="garland-bulb b-green"></span>
+          <span class="garland-bulb b-ice"></span>
+          <span class="garland-bulb b-gold"></span>
+          <span class="garland-bulb b-red"></span>
+          <span class="garland-bulb b-green"></span>
+          <span class="garland-bulb b-ice"></span>
+        </div>
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-crumb">
+            <h1 class="crumb-title" id="topbar-title">Tổng quan</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Global Quick Search (Ctrl+K) -->
+          <button class="tool-btn cmdk-trigger" id="open-cmdk-btn" title="Tìm kiếm toàn cục (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/></svg>
+            <span class="hide-md">Tìm nhanh</span>
+            <kbd class="kbd-hint hide-md">Ctrl K</kbd>
+          </button>
+
+          <!-- Class Handwritten Notebook Button -->
+          <button class="tool-btn nb-trigger-btn" id="open-notebook-btn" data-nb-trigger="1" title="Vở ghi chép viết tay (Alt+N)">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.65" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+            <span class="hide-md">Vở ghi</span>
+            <span class="nb-dot" aria-hidden="true"></span>
+          </button>
+
+          <!-- Cheat Sheet Drawer Button -->
+          <button class="tool-btn" id="open-cheatsheet-btn" title="Sổ tay Công thức nhanh">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+            <span class="hide-md">Công thức</span>
+          </button>
+
+          <!-- Gentle Snowfall Effect Toggle -->
+          <button class="tool-btn snow-toggle-btn active" id="toggle-snow-btn" title="Bật / Tắt hiệu ứng Tuyết rơi Giáng Sinh" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="4.93" y1="19.07" x2="19.07" y2="4.93"/></svg>
+            <span class="hide-sm">Tuyết rơi</span>
+          </button>
+
+          <!-- Exclusive Christmas Atmosphere Switcher (Midnight Noel vs Winter Snow) -->
+          <div class="theme-switcher" role="group" aria-label="Không gian Giáng Sinh">
+            <button class="theme-opt-btn active" data-set-theme="noel" title="Đêm Giáng Sinh (Rừng Thông &amp; Ánh Sao)" aria-label="Chế độ Đêm Giáng Sinh">
+              <svg viewBox="0 0 20 20" width="13" height="13" fill="none" aria-hidden="true">
+                <polygon points="10,2 15.5,10 4.5,10" fill="#34d399" />
+                <polygon points="10,6.5 17.5,16 2.5,16" fill="#10b981" />
+                <rect x="8.8" y="16" width="2.4" height="2.5" fill="#f5c463" />
+              </svg>
+              <span class="hide-sm">Đêm Noel</span>
+            </button>
+            <button class="theme-opt-btn" data-set-theme="snow" title="Tuyết Trắng Giáng Sinh (Sáng Dịu Mắt)" aria-label="Chế độ Tuyết Trắng Giáng Sinh">
+              <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+              <span class="hide-sm">Tuyết Sáng</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main class="view-stage" id="view-stage">
+        <!-- Rendered dynamically by js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Formula Cheat Sheet Slide-over Drawer -->
+  <div class="drawer-overlay" id="cheatsheet-overlay" aria-hidden="true">
+    <aside class="drawer-panel" role="dialog" aria-label="Sổ tay công thức nhanh">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-kicker">Tra cứu tức thì</span>
+          <h2>Sổ tay Công thức Vàng</h2>
+        </div>
+        <button class="icon-btn" id="close-cheatsheet-btn" aria-label="Đóng sổ tay">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="drawer-tabs">
+        <button class="drawer-tab active" data-cs-tab="ch1">Chương I: Afin</button>
+        <button class="drawer-tab" data-cs-tab="ch2">Chương II: Ơclit</button>
+        <button class="drawer-tab" data-cs-tab="invariants">Bảng Bất biến</button>
+      </div>
+      <div class="drawer-body" id="cheatsheet-body"></div>
+    </aside>
+  </div>
+
+  <!-- AI Agent Team Blueprint Modal -->
+  <div class="modal-overlay" id="ai-team-modal" aria-hidden="true">
+    <div class="modal-card modal-lg" role="dialog" aria-label="Kiến trúc Đội ngũ AI Agent">
+      <div class="modal-header">
+        <div>
+          <span class="drawer-kicker">Multi-Agent Engineering Architecture</span>
+          <h2>Đội ngũ AI Agent xây dựng ứng dụng này</h2>
+        </div>
+        <button class="icon-btn" id="close-ai-team-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="ai-team-body"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="cmdk-overlay" id="cmdk-overlay" aria-hidden="true">
+    <div class="cmdk-dialog" role="dialog" aria-label="Tìm kiếm nhanh toàn cục">
+      <div class="cmdk-input-row">
+        <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/></svg>
+        <input type="search" class="cmdk-input" id="cmdk-input" placeholder="Tìm bài học, công thức, mô hình 3D, bài tập (gõ không dấu OK)..." autocomplete="off" />
+        <button class="icon-btn" id="close-cmdk-btn" aria-label="Đóng tìm kiếm">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="cmdk-cats" id="cmdk-cats">
+        <button class="seg-btn active" data-cmdk-cat="all">Tất cả</button>
+        <button class="seg-btn" data-cmdk-cat="theory">Giáo trình</button>
+        <button class="seg-btn" data-cmdk-cat="formula">Công thức</button>
+        <button class="seg-btn" data-cmdk-cat="model3d">Mô hình 3D</button>
+        <button class="seg-btn" data-cmdk-cat="exercise">Bài tập</button>
+        <button class="seg-btn" data-cmdk-cat="other">Khác</button>
+      </div>
+      <div class="cmdk-results" id="cmdk-results"></div>
+      <div class="cmdk-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Di chuyển</span>
+        <span><kbd>Enter</kbd> Mở ngay</span>
+        <span><kbd>Esc</kbd> Đóng</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Application Scripts (Order matters for file:// compatibility without modules) -->
+  <script src="js/data-chapter1.js"></script>
+  <script src="js/data-chapter2.js"></script>
+  <script src="js/data-selfstudy-ch1.js"></script>
+  <script src="js/data-selfstudy-ch2.js"></script>
+  <script src="js/data-reviews-ch1.js"></script>
+  <script src="js/data-reviews-ch2.js"></script>
+  <script src="js/data-exercises-ch1.js"></script>
+  <script src="js/data-exercises-ch2.js"></script>
+  <script src="js/data-exercises-more-ch1.js"></script>
+  <script src="js/data-exercises-more-ch2.js"></script>
+  <script src="js/data-exercises-extra-ch1.js"></script>
+  <script src="js/data-exercises-extra-ch2.js"></script>
+  <script src="js/data-quizzes.js"></script>
+  <script src="js/data-quizzes-more-ch1.js"></script>
+  <script src="js/data-quizzes-more-ch2.js"></script>
+  <script src="js/data-exams.js"></script>
+  <script src="js/interactive-labs.js"></script>
+  <script src="js/models-3d.js"></script>
+  <script src="js/games-activities.js"></script>
+  <script src="js/lesson-review.js"></script>
+  <script src="js/mindmap-engine.js"></script>
+  <script src="js/concept-diagrams.js"></script>
+  <script src="js/data-diagrams-ch1.js"></script>
+  <script src="js/data-diagrams-ch2.js"></script>
+  <script src="js/self-study.js"></script>
+  <script src="js/self-study-visuals-ch1.js"></script>
+  <script src="js/self-study-visuals-ch2.js"></script>
+  <script src="js/sound-fx.js"></script>
+  <script src="js/smart-study.js"></script>
+  <script src="js/fun-studio.js"></script>
+  <script src="js/exam-handwriting.js"></script>
+  <script src="js/exam-room.js"></script>
+  <script src="js/study-notebook.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

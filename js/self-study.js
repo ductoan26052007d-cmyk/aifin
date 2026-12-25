@@ -1925,7 +1925,7 @@
     return h;
   }
 
-  function renderReadAllBlock(blk) {
+  function renderReadAllBlock(blk, idx) {
     const typeMap = {
       definition: 'Định nghĩa',
       theorem: 'Định lí & Hệ quả',
@@ -1941,7 +1941,7 @@
       body += '</ol>';
     }
     return (
-      '<div class="t-block t-block-' + escapeHtml(blk.type || 'definition') + '">' +
+      '<div class="t-block t-block-' + escapeHtml(blk.type || 'definition') + '" id="ss-ra-blk-' + idx + '">' +
       '  <div class="t-block-head"><span class="t-block-type-label">' + (typeMap[blk.type] || 'Kiến thức') + '</span><h3 class="t-block-title">' + blk.title + '</h3></div>' +
       '  <div class="t-block-body">' + body + '</div>' +
       '</div>'
@@ -2470,35 +2470,82 @@
         h += '    <button type="button" class="ss-textbook-link" data-ss-mode="all" title="Đọc toàn bộ giáo trình liền mạch">' + App.icon('book', 14) + '<span>Đọc SGK đầy đủ</span></button>';
         h += '  </div>';
       } else {
-        h += '  <div class="ss-mode-title">Giáo trình đầy đủ ' + escapeHtml(sectionObj.code + ' — ' + sectionObj.title) + '</div>';
-        h += '  <button type="button" class="btn btn-sm btn-primary" data-ss-mode="guided">← Quay lại Học từng thẻ</button>';
+        const prettyTitle = String(sectionObj.title || '')
+          .replace(/\bE\^2\b/g, 'E²').replace(/\bE\^3\b/g, 'E³').replace(/\bE\^n\b/g, 'Eⁿ')
+          .replace(/\bA\^2\b/g, 'A²').replace(/\bA\^3\b/g, 'A³').replace(/\bA\^n\b/g, 'Aⁿ');
+        h += '  <div class="ss-mode-title">Giáo trình đầy đủ ' + escapeHtml(sectionObj.code + ' — ' + prettyTitle) + '</div>';
+        h += '  <div class="ss-stepper-actions">';
+        h += '    <div class="ss-font-ctrl" role="group" aria-label="Cỡ chữ bài học">';
+        h += '      <button type="button" class="ss-font-btn" id="ss-font-dec-btn" title="Giảm cỡ chữ"' + (fontScale <= FONT_STEPS[0] ? ' disabled' : '') + '>A−</button>';
+        h += '      <button type="button" class="ss-font-btn" id="ss-font-inc-btn" title="Tăng cỡ chữ"' + (fontScale >= FONT_STEPS[FONT_STEPS.length - 1] ? ' disabled' : '') + '>A+</button>';
+        h += '    </div>';
+        h += '    <button type="button" class="btn btn-sm btn-primary" data-ss-mode="guided">← Quay lại Học từng thẻ</button>';
+        h += '  </div>';
       }
       h += '</div>';
 
       if (viewMode === 'all') {
-        h += '<div class="ss-readall-wrap tab-panel-enter">';
-        if (sectionObj.keyTakeaways && sectionObj.keyTakeaways.length) {
-          h += '<details class="key-takeaways-box"><summary>' + App.icon('star', 13) + '<span>Trọng tâm cần nhớ (' + sectionObj.keyTakeaways.length + ' ý)</span>' + App.icon('chevronDown', 13) + '</summary><ul>';
-          sectionObj.keyTakeaways.forEach(function (kt) { h += '<li>' + kt + '</li>'; });
-          h += '</ul></details>';
-        }
-        h += '<div class="theory-blocks">';
-        (sectionObj.blocks || []).forEach(function (blk) { h += renderReadAllBlock(blk); });
-        h += '</div>';
+        const blocks = sectionObj.blocks || [];
         const lessonProofs = units.map(function (u) {
           return (App.SELF_STUDY_PROOFS && App.SELF_STUDY_PROOFS[u.id]) ? { unit: u, pf: App.SELF_STUDY_PROOFS[u.id] } : null;
         }).filter(Boolean);
+
+        h += '<div class="ss-readall-layout tab-panel-enter">';
+        // Left Sticky Outline & Key-Takeaways Sidebar (fills left flank usefully!)
+        h += '  <aside class="ss-readall-aside" aria-label="Mục lục giáo trình">';
+        h += '    <div class="ss-ra-outline-card">';
+        h += '      <div class="ss-ra-outline-head">Mục lục ' + escapeHtml(sectionObj.code) + ' (' + blocks.length + ' mục)</div>';
+        h += '      <nav class="ss-ra-outline-nav">';
+        blocks.forEach(function (blk, bIdx) {
+          const cleanLbl = String(blk.title || ('Mục ' + (bIdx + 1)))
+            .replace(/<->/g, '⇔')
+            .replace(/<[^>]+>/g, '')
+            .replace(/\bE\^2\b/g, 'E²').replace(/\bE\^3\b/g, 'E³').replace(/\bE\^n\b/g, 'Eⁿ')
+            .replace(/\bA\^2\b/g, 'A²').replace(/\bA\^3\b/g, 'A³').replace(/\bA\^n\b/g, 'Aⁿ');
+          h += '        <button type="button" class="ss-ra-nav-btn" data-ra-jump="ss-ra-blk-' + bIdx + '"><span class="ss-ra-num">' + (bIdx + 1) + '</span><span>' + escapeHtml(cleanLbl) + '</span></button>';
+        });
         if (lessonProofs.length) {
-          h += '<div class="ss-readall-proofs"><h3>Chứng minh &amp; Cách chứng minh chi tiết (' + lessonProofs.length + ' chuyên đề)</h3>';
-          lessonProofs.forEach(function (item) {
-            h += '<div class="ss-readall-proof-box">' + renderFocusedProofHTML(item.pf, 0, true) + '</div>';
-          });
-          h += '</div>';
+          h += '        <button type="button" class="ss-ra-nav-btn ss-ra-nav-accent" data-ra-jump="ss-ra-proofs"><span class="ss-ra-num">✦</span><span>Chứng minh chi tiết (' + lessonProofs.length + ')</span></button>';
         }
-        h += '<div class="ss-end-mindmap-section" id="ss-readall-mm-root"></div>';
+        h += '        <button type="button" class="ss-ra-nav-btn ss-ra-nav-accent" data-ra-jump="ss-readall-mm-root"><span class="ss-ra-num">❖</span><span>Sơ đồ tư duy</span></button>';
+        h += '      </nav>';
+        h += '    </div>';
+        if (sectionObj.keyTakeaways && sectionObj.keyTakeaways.length) {
+          h += '    <div class="ss-ra-key-card">';
+          h += '      <div class="ss-ra-outline-head">' + App.icon('star', 13) + '<span>Trọng tâm cần nhớ (' + sectionObj.keyTakeaways.length + ')</span></div>';
+          h += '      <ul>';
+          sectionObj.keyTakeaways.forEach(function (kt) { h += '<li>' + kt + '</li>'; });
+          h += '      </ul>';
+          h += '    </div>';
+        }
+        h += '  </aside>';
+
+        // Right Main Wide Textbook Column
+        h += '  <div class="ss-readall-wrap">';
+        h += '    <div class="theory-blocks">';
+        blocks.forEach(function (blk, bIdx) { h += renderReadAllBlock(blk, bIdx); });
+        h += '    </div>';
+        if (lessonProofs.length) {
+          h += '    <div class="ss-readall-proofs" id="ss-ra-proofs"><h3>Chứng minh &amp; Cách chứng minh chi tiết (' + lessonProofs.length + ' chuyên đề)</h3>';
+          h += '      <div class="ss-readall-proofs-grid">';
+          lessonProofs.forEach(function (item) {
+            h += '        <div class="ss-readall-proof-box">' + renderFocusedProofHTML(item.pf, 0, true) + '</div>';
+          });
+          h += '      </div>';
+          h += '    </div>';
+        }
+        h += '    <div class="ss-end-mindmap-section" id="ss-readall-mm-root"></div>';
+        h += '  </div>';
         h += '</div>';
+
         containerEl.innerHTML = h + '</div>';
         bindCommonEvents();
+        containerEl.querySelectorAll('[data-ra-jump]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = document.getElementById(btn.dataset.raJump);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
         if (App.MindMap) {
           activeMindMapCleanup = App.MindMap.render(containerEl.querySelector('#ss-readall-mm-root'), sectionObj, {
             activeStepIdx: -1,

@@ -9793,10 +9793,26 @@ body.exs-studio-open .toast-stack {
   right: 22px;
   z-index: 160;
 }
-body.exs-studio-open .er-hw-float-dock {
-  bottom: 58px;
-  right: 22px;
-  z-index: 132;
+body.exs-studio-open .exs-hw-mount .er-hw-shell:not(.expanded) .er-hw-viewport {
+  position: relative;
+  display: block;
+  overflow: visible;
+  padding-bottom: 18px;
+}
+body.exs-studio-open .exs-hw-mount .er-hw-shell:not(.expanded) .er-hw-float-dock {
+  position: sticky;
+  bottom: 12px;
+  right: auto;
+  float: right;
+  margin-top: -50px;
+  margin-right: 12px;
+  z-index: 30;
+}
+body.exs-studio-open.er-hw-is-expanded .er-hw-float-dock {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 145;
 }
 
 .exs-overlay {
@@ -10294,6 +10310,9 @@ body.exs-studio-open .er-hw-float-dock {
   .exs-compare-grid { grid-template-columns: 1fr; }
 }
 .exs-cmp-col {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
@@ -10304,6 +10323,12 @@ body.exs-studio-open .er-hw-float-dock {
 }
 .exs-cmp-sol {
   border-color: var(--cyan-border);
+}
+.exs-cmp-sol .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding-bottom: 4px;
 }
 .exs-cmp-head {
   display: flex;
@@ -10333,8 +10358,16 @@ body.exs-studio-open .er-hw-float-dock {
   flex-direction: column;
   gap: 12px;
 }
+.exs-snap-list {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
 .exs-snap-item {
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
@@ -10349,6 +10382,8 @@ body.exs-studio-open .er-hw-float-dock {
 }
 .exs-snap-item img {
   width: 100%;
+  max-width: 100%;
+  height: auto;
   display: block;
 }
 .exs-empty-work {
@@ -11746,6 +11781,34 @@ body.slv-nb-split .slv-slide-img {
 .er-track-chip.y25 { border-color: var(--cyan-border); color: var(--cyan); }
 .er-track-chip.cbt { border-color: var(--emerald-border); color: var(--emerald); }
 
+/* Azota Status Filter Strip */
+.az-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: -4px 0 14px;
+}
+.az-status-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.az-status-pill:hover {
+  border-color: var(--gold-border);
+  color: var(--text-primary);
+}
+.az-status-pill.active {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
 /* =========================================================
    LOW-LAG PERFORMANCE MODE (Button "Giảm lag" · Hotkey: N)
    Disables heavy GPU blurs, animations, snowfall & shadows
@@ -11792,6 +11855,564 @@ body.perf-mode .cabin-win,
 body.perf-mode .brand-logo-noel {
   filter: none !important;
 }
+
+/* =========================================================
+   KEYBOARD SHORTCUTS (?) & STUDY BACKUP MODAL
+   ========================================================= */
+.sc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin-bottom: 18px;
+}
+@media (max-width: 720px) {
+  .sc-grid { grid-template-columns: 1fr; }
+}
+.sc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.sc-kbd {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--gold-border);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.backup-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+}
+.backup-info {
+  flex: 1;
+  min-width: 240px;
+}
+.backup-info h4 {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+.backup-info p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.backup-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* =========================================================
+   SELF-STUDY WIDESCREEN SPACE OPTIMIZATION (TỐI ƯU KHÔNG GIAN TỰ HỌC)
+   ========================================================= */
+/* 1. Slim top bar & edge-to-edge workspace across ALL Self-Study tabs */
+body.self-study-fullscreen .ss-fs-header {
+  min-height: 48px;
+  padding: 6px 14px;
+  gap: 8px;
+}
+body.self-study-fullscreen .ss-fs-workspace,
+body.self-study-fullscreen .ss-fs-workspace.ss-fs-wide {
+  max-width: min(1860px, 100%);
+  padding: 10px 18px 46px;
+}
+body.self-study-fullscreen .theory-article.ss-wide-article {
+  padding: 14px 20px 16px;
+  border-radius: 16px;
+}
+.ss-compact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ss-compact-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.ss-compact-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.5vw, 1.38rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+.ss-compact-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.ss-compact-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+/* 2. Widescreen 2-Column Exercise Studio (Left Exercise Rail + Spacious Main Stage) */
+.exercise-bank-section .ex-studio-toolbar {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  gap: 8px 12px;
+}
+.ex-mobile-strip {
+  display: none;
+  margin-bottom: 12px;
+}
+.ex-focus-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.ex-rail {
+  position: sticky;
+  top: 60px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 208px);
+  border-radius: var(--radius-lg);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+.ex-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+.ex-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.ex-rail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.ex-rail-item:hover {
+  background: var(--bg-card);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+.ex-rail-item.active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--text-primary);
+}
+.ex-rail-item.done .ex-rail-num {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+}
+.ex-rail-item.active .ex-rail-num {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--btn-primary-text);
+}
+.ex-rail-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ex-rail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.ex-rail-title {
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: inherit;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ex-rail-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ex-main-pane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ex-main-pane .ex-card {
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+.ex-main-pane .ex-title {
+  font-size: 1.2rem;
+}
+.ex-main-pane .ex-statement {
+  font-size: 1.12rem;
+  line-height: 1.74;
+  padding: 18px 22px;
+}
+.ex-main-pane .ex-stepper-footer {
+  margin-top: 4px;
+  padding-top: 12px;
+}
+.ex-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.ex-list-grid .ex-card {
+  margin-bottom: 0;
+  padding: 18px 20px;
+}
+
+/* 3. Widescreen 2-Column 3D Model Embed Studio inside Self-Study */
+.m3d-embed-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(320px, 390px);
+  gap: 16px;
+  align-items: start;
+}
+.m3d-embed-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  max-height: clamp(440px, calc(100vh - 236px), 660px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+body.self-study-fullscreen .m3d-embed-card {
+  padding: 12px 14px;
+}
+body.self-study-fullscreen .m3d-embed-header {
+  margin-bottom: 10px;
+}
+body.self-study-fullscreen .m3d-embed-canvas {
+  height: clamp(440px, calc(100vh - 236px), 660px) !important;
+}
+.m3d-embed-side .m3d-embed-controls {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.m3d-embed-readout {
+  margin-top: 2px;
+}
+
+/* 4. Expanded Self-Study Guided Cards & Widescreen 2-Column Read-All SGK */
+body.self-study-fullscreen .ss-shell {
+  gap: 10px;
+}
+body.self-study-fullscreen .ss-stepper-bar {
+  margin-bottom: 4px;
+}
+body:not(.nb-mode-split) .ss-micro-split {
+  grid-template-columns: minmax(0, 1.42fr) minmax(430px, 0.92fr);
+  gap: 16px;
+}
+body:not(.nb-mode-split) .ss-micro-split.ss-model-hidden {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: min(1580px, 100%);
+}
+body:not(.nb-mode-split) .ss-left-micro {
+  padding: 22px 28px;
+  min-height: max(510px, calc(100vh - 134px));
+}
+body:not(.nb-mode-split) .ss-model-hidden .ss-left-micro {
+  padding: 26px 40px;
+  min-height: max(530px, calc(100vh - 134px));
+}
+body:not(.nb-mode-split) .ss-right-clean {
+  padding: 16px 18px;
+  top: 58px;
+}
+body:not(.nb-mode-split) .ss-right-clean .ss-vis-canvas {
+  height: clamp(320px, 46vh, 480px) !important;
+}
+body:not(.nb-mode-split) .ss-right-clean .ss-vis-canvas.ss-vis-3d {
+  height: clamp(340px, 50vh, 500px) !important;
+}
+
+.ss-readall-layout {
+  display: grid;
+  grid-template-columns: 295px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+  max-width: min(1760px, 100%);
+  margin: 0 auto;
+}
+.ss-readall-aside {
+  position: sticky;
+  top: 58px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.ss-ra-outline-card,
+.ss-ra-key-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.ss-ra-outline-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ss-ra-outline-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ss-ra-nav-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.ss-ra-nav-btn:hover {
+  background: var(--bg-input);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+.ss-ra-nav-accent {
+  color: var(--cyan);
+  font-weight: 600;
+}
+.ss-ra-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+  min-width: 16px;
+  margin-top: 1px;
+}
+.ss-ra-key-card ul {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 7px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.ss-readall-layout .ss-readall-wrap {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 20px 26px;
+  font-size: calc(1rem * var(--ss-scale, 1));
+}
+.ss-readall-layout .t-block-body {
+  font-size: calc(1.03rem * var(--ss-scale, 1));
+  line-height: 1.72;
+}
+.ss-readall-proofs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+/* 5. Maximized Slide PPT Stage (preserving dual-split & present modes untouched) */
+.slides-tab-section {
+  max-width: min(1840px, 100%);
+}
+.slv-shell:not(.slv-dual-mode):not(.slv-present-mode) {
+  padding: 10px 14px;
+  gap: 8px;
+}
+.slv-meta-compact {
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 4px 2px;
+}
+.slv-meta-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.slv-rec-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.slv-shell:not(.slv-dual-mode):not(.slv-present-mode) .slv-img-scroll {
+  max-height: calc(100vh - 196px);
+  padding: 6px 56px;
+}
+.slv-shell:not(.slv-dual-mode):not(.slv-present-mode) .slv-slide-img:not([style*="125%"]):not([style*="150%"]):not([style*="175%"]):not([style*="200%"]) {
+  width: min(100%, 1440px) !important;
+  max-height: calc(100vh - 208px);
+}
+.slv-shell:not(.slv-dual-mode):not(.slv-present-mode) .slv-grid-wrap {
+  max-height: calc(100vh - 196px);
+}
+
+/* 6. Smart Adaptation on Narrow Screens & When Split Vở Ghi (nb-mode-split) is Open */
+@media (max-width: 1120px) {
+  .ex-list-grid,
+  .ss-readall-proofs-grid {
+    grid-template-columns: 1fr;
+  }
+  .ex-focus-layout {
+    grid-template-columns: 1fr;
+  }
+  .ex-rail {
+    display: none;
+  }
+  .ex-mobile-strip {
+    display: flex;
+  }
+  .m3d-embed-body {
+    grid-template-columns: 1fr;
+  }
+  .m3d-embed-side {
+    max-height: none;
+  }
+  body.self-study-fullscreen .m3d-embed-canvas {
+    height: 400px !important;
+  }
+  .ss-readall-layout {
+    grid-template-columns: 1fr;
+  }
+  .ss-readall-aside {
+    position: static;
+    max-height: none;
+  }
+}
+body.nb-mode-split .ss-fs-workspace,
+body.nb-mode-split .ss-fs-workspace.ss-fs-wide {
+  padding: 10px 12px 54px;
+}
+body.nb-mode-split .ex-focus-layout,
+body.nb-mode-split .ex-list-grid,
+body.nb-mode-split .m3d-embed-body,
+body.nb-mode-split .ss-readall-layout,
+body.nb-mode-split .ss-readall-proofs-grid {
+  grid-template-columns: 1fr !important;
+}
+body.nb-mode-split .ex-rail {
+  display: none !important;
+}
+body.nb-mode-split .ex-mobile-strip {
+  display: flex !important;
+}
+body.nb-mode-split .ss-readall-aside {
+  position: static;
+  max-height: none;
+}
+body.nb-mode-split .m3d-embed-canvas {
+  height: 340px !important;
+}
+
+
 
 
 

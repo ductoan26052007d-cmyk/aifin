@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Afin Noel — Học Viện Hình Học Afin &amp; Ơclit (Phiên bản Giáng Sinh)</title>
-  <meta name="description" content="Afin Noel: Nền tảng tự học tương tác, phòng thí nghiệm, bảo tàng 13 mô hình 3D, 180 bài tập, 5 mini-games và phòng thi thử Hình học Affine &amp; Euclid." />
+  <meta name="description" content="Afin Noel: Nền tảng tự học tương tác, 493 slide PPT, 51 bài Azota, 17 đề thi chuẩn ĐHSP TP.HCM, 346 bài tập viết tay, 176 trắc nghiệm và 13 mô hình 3D Hình học Affine &amp; Euclid." />
 
   <!-- Google Fonts (Modern Clean Geometric Vietnamese Typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -259,6 +259,9 @@
             <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
             <span>AI Team</span>
           </button>
+          <button class="icon-btn" id="open-shortcuts-btn" title="Phím tắt nhanh &amp; Sao lưu dữ liệu học tập (Phím ?)" aria-label="Phím tắt và Sao lưu dữ liệu">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 13h10"/></svg>
+          </button>
           <button class="icon-btn" id="sound-toggle-btn" title="Bật / Tắt âm thanh hiệu ứng" aria-label="Bật / Tắt âm thanh hiệu ứng">
             <svg class="icon-sound-on" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.6" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
             <svg class="icon-sound-off" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.6" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
@@ -412,6 +415,22 @@
     </div>
   </div>
 
+  <!-- Keyboard Shortcuts & Study Backup/Restore Modal (Hotkey: ?) -->
+  <div class="modal-overlay" id="shortcuts-modal" aria-hidden="true">
+    <div class="modal-card modal-lg" role="dialog" aria-label="Phím tắt và Sao lưu dữ liệu học tập">
+      <div class="modal-header">
+        <div>
+          <span class="drawer-kicker">Thao tác siêu tốc &amp; An toàn dữ liệu</span>
+          <h2>Phím Tắt Nhanh &amp; Sao Lưu Vở Học Tập</h2>
+        </div>
+        <button class="icon-btn" id="close-shortcuts-btn" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="shortcuts-modal-body"></div>
+    </div>
+  </div>
+
   <!-- Command Palette (Ctrl+K) -->
   <div class="cmdk-overlay" id="cmdk-overlay" aria-hidden="true">
     <div class="cmdk-dialog" role="dialog" aria-label="Tìm kiếm nhanh toàn cục">
@@ -424,10 +443,11 @@
       </div>
       <div class="cmdk-cats" id="cmdk-cats">
         <button class="seg-btn active" data-cmdk-cat="all">Tất cả</button>
-        <button class="seg-btn" data-cmdk-cat="theory">Giáo trình</button>
+        <button class="seg-btn" data-cmdk-cat="theory">Giáo trình &amp; Slide</button>
         <button class="seg-btn" data-cmdk-cat="formula">Công thức</button>
-        <button class="seg-btn" data-cmdk-cat="model3d">Mô hình 3D</button>
+        <button class="seg-btn" data-cmdk-cat="exam">Azota &amp; Đề thi</button>
         <button class="seg-btn" data-cmdk-cat="exercise">Bài tập</button>
+        <button class="seg-btn" data-cmdk-cat="model3d">Mô hình 3D</button>
         <button class="seg-btn" data-cmdk-cat="other">Khác</button>
       </div>
       <div class="cmdk-results" id="cmdk-results"></div>

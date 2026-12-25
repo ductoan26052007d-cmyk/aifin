@@ -72,6 +72,7 @@
 
   function escapeHtml(str) {
     return String(str == null ? '' : str)
+      .replace(/&amp;/g, '&')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -240,16 +241,66 @@
       });
     });
 
+    // Index all 10 Lecture Slide PPT/PDF Decks (493 slides)
+    (App.SLIDE_DECKS || []).forEach(function (dk) {
+      const firstLesson = (Array.isArray(dk.lessons) && dk.lessons[0]) || (dk.chapter === 2 ? '2.1' : '1.1');
+      items.push({
+        id: 'sld-' + dk.id,
+        cat: 'theory',
+        catLabel: 'Slide PPT (' + dk.count + ' tr)',
+        title: '[Slide Ch.' + (dk.chapter === 2 ? 'II' : 'I') + '] ' + dk.title,
+        subtitle: (dk.sourceGroup || 'Bài giảng lớp') + ' · ' + dk.count + ' trang trình chiếu',
+        searchKey: normalizeVi('slide ppt trinh chieu bai giang ' + dk.title + ' ' + (dk.lessons || []).join(' ')),
+        action: function () {
+          App.navigate('theory', { chapter: dk.chapter || 1, sectionId: firstLesson, tab: 'slides', deckId: dk.id });
+        }
+      });
+    });
+
+    // Index all 51 Azota Teacher & Mock Problems
+    const azProbs = App.AZOTA_PROBLEMS || [];
+    azProbs.forEach(function (p) {
+      items.push({
+        id: 'az-' + p.id,
+        cat: 'exam',
+        catLabel: 'Azota · §' + p.lessonId,
+        title: p.code + ' — ' + p.title,
+        subtitle: (p.source || 'Bài tập Azota') + (p.points ? ' · ' + p.points : ''),
+        searchKey: normalizeVi('azota ' + p.code + ' ' + p.title + ' ' + stripHtml(p.statement || '') + ' ' + p.lessonId + ' ' + (p.source || '')),
+        action: function () {
+          App.navigate('azota', { setId: p.setId });
+          setTimeout(function () {
+            const setList = azProbs.filter(function (x) { return x.setId === p.setId; });
+            const pIdx = setList.findIndex(function (x) { return x.id === p.id; });
+            if (pIdx !== -1 && App.ExerciseStudio && typeof App.ExerciseStudio.open === 'function') {
+              App.ExerciseStudio.open({ lessonId: 'azota', list: setList, index: pIdx });
+            }
+          }, 60);
+        }
+      });
+    });
+
     (App.EXAMS || []).forEach(function (ex) {
+      const isMh = ex.examTrack === 'azota-mh' || String(ex.id || '').indexOf('exam-azota-') === 0;
       items.push({
         id: 'exam-' + ex.id,
-        cat: 'other',
-        catLabel: 'Đề thi 90 phút',
+        cat: 'exam',
+        catLabel: isMh ? 'Theo ảnh Đề MH' : 'Đề cấu trúc 2025',
         title: ex.title,
-        subtitle: ex.source || 'Đề thi tự luận có thang điểm',
-        searchKey: normalizeVi(ex.title + ' ' + (ex.description || '') + ' ' + (ex.source || '') + ' de thi 90 phut'),
-        action: function () { App.navigate('exams', { examId: ex.id }); }
+        subtitle: (ex.badge ? ex.badge + ' · ' : '') + (ex.source || 'Đề thi tự luận 90 phút · 10đ'),
+        searchKey: normalizeVi(ex.title + ' ' + (ex.badge || '') + ' ' + (ex.description || '') + ' ' + (ex.source || '') + ' de thi 90 phut minh hoa 2025 azota'),
+        action: function () { App.navigate('exams', { examId: ex.id, track: isMh ? 'azota-mh' : '2025' }); }
       });
+    });
+
+    items.push({
+      id: 'exam-cbt-30',
+      cat: 'exam',
+      catLabel: 'Thi CBT · OMR',
+      title: 'Đề Thi Thử Trắc Nghiệm Tổng Hợp Chương I & II (30 câu)',
+      subtitle: 'Phòng thi CBT 45 phút với phiếu tô OMR & chấm điểm tức thì',
+      searchKey: normalizeVi('de thi trac nghiem cbt omr 30 cau phong thi thu'),
+      action: function () { App.navigate('exams', { examId: 'exam-mcq-30', track: 'cbt' }); }
     });
 
     items.push(
@@ -315,6 +366,39 @@
         action: function () {
           if (App.FunStudio && App.FunStudio.toggleSnowfall) App.FunStudio.toggleSnowfall();
         }
+      },
+      {
+        id: 'act-toggle-perf',
+        cat: 'other',
+        catLabel: 'Tối ưu (Phím N)',
+        title: 'Bật / Tắt chế độ Giảm lag (Phím N)',
+        subtitle: 'Tạm tắt hiệu ứng nền để viết tay & học siêu mượt trên mọi máy',
+        searchKey: normalizeVi('giam lag muot toi uu hieu nang phim n perf mode'),
+        action: function () {
+          if (App.FunStudio && App.FunStudio.togglePerfMode) App.FunStudio.togglePerfMode();
+        }
+      },
+      {
+        id: 'act-open-nb',
+        cat: 'other',
+        catLabel: 'Vở ghi (Phím V / M)',
+        title: 'Mở Vở ghi chép viết tay toàn màn hình (Phím M)',
+        subtitle: 'Ghi bài như trên lớp · Phím V chia đôi, M toàn màn, H ẩn thanh',
+        searchKey: normalizeVi('vo ghi chep viet tay toan man hinh phim v phim m notebook'),
+        action: function () {
+          if (App.StudyNotebook && App.StudyNotebook.toggleFullMode) App.StudyNotebook.toggleFullMode(true);
+        }
+      },
+      {
+        id: 'act-open-shortcuts',
+        cat: 'other',
+        catLabel: 'Tiện ích (Phím ?)',
+        title: 'Bảng Phím tắt & Sao lưu / Khôi phục Dữ liệu Học tập',
+        subtitle: 'Xem toàn bộ phím tắt nhanh & tải file .json sao lưu vở viết tay, tiến độ',
+        searchKey: normalizeVi('phim tat sao luu khoi phuc du lieu backup export import json'),
+        action: function () {
+          if (typeof App.openShortcutsBackupModal === 'function') App.openShortcutsBackupModal();
+        }
       }
     );
 
@@ -359,6 +443,7 @@
     const catIconMap = {
       theory: 'book',
       formula: 'sparkles',
+      exam: 'fileText',
       model3d: 'cube',
       exercise: 'target',
       other: 'compass'

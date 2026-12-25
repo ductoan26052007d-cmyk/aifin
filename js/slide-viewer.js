@@ -268,22 +268,22 @@
       h += '    </div>';
       h += '  </div>';
 
-      // Quick topic deck chips (for current lesson if >1, else compact indicator)
+      // Compact single info + recommended decks bar (maximizes slide canvas height!)
+      h += '  <div class="slv-meta-bar slv-meta-compact">';
+      h += '    <div class="slv-meta-left">';
+      h += '      <span class="slv-meta-title">' + escapeHtml(activeDeck.title) + '</span>';
+      h += '      <span class="tag tag-amber">' + escapeHtml(activeDeck.sourceGroup || 'Bài giảng lớp') + '</span>';
+      if (lessonBadges) h += '      <span class="tag tag-cyan">' + escapeHtml(lessonBadges) + '</span>';
+      h += '      <span class="tag">' + (activeDeck.fileType === 'pdf' ? 'PDF gốc' : 'PPT gốc') + ' · ' + activeDeck.count + ' trang</span>';
+      h += '    </div>';
       if (recommended.length && recommended.length < decks.length) {
-        h += '  <div class="slv-rec-strip">';
-        h += '    <span class="slv-rec-lbl">Slide gợi ý cho bài §' + escapeHtml(lessonId) + ':</span>';
+        h += '    <div class="slv-rec-inline">';
+        h += '      <span class="slv-rec-lbl">Gợi ý §' + escapeHtml(lessonId) + ':</span>';
         recommended.forEach(function (d) {
-          h += '    <button type="button" class="slv-rec-chip ' + (d.id === activeDeck.id ? 'active' : '') + '" data-slv-pick="' + escapeHtml(d.id) + '">' + escapeHtml(d.title) + ' (' + d.count + ')</button>';
+          h += '      <button type="button" class="slv-rec-chip ' + (d.id === activeDeck.id ? 'active' : '') + '" data-slv-pick="' + escapeHtml(d.id) + '">' + escapeHtml(d.title) + ' (' + d.count + ')</button>';
         });
-        h += '  </div>';
+        h += '    </div>';
       }
-
-      // Deck meta line
-      h += '  <div class="slv-meta-bar">';
-      h += '    <span class="slv-meta-title">' + escapeHtml(activeDeck.title) + '</span>';
-      h += '    <span class="tag tag-amber">' + escapeHtml(activeDeck.sourceGroup || 'Bài giảng lớp') + '</span>';
-      if (lessonBadges) h += '    <span class="tag tag-cyan">' + escapeHtml(lessonBadges) + '</span>';
-      h += '    <span class="tag">' + (activeDeck.fileType === 'pdf' ? 'PDF gốc' : 'PowerPoint gốc') + ' · ' + activeDeck.count + ' trang</span>';
       h += '  </div>';
 
       // Main viewport: Single Slide OR Thumbnail Grid

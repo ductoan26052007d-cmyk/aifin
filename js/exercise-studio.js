@@ -85,6 +85,7 @@
 
   function escapeHtml(str) {
     return String(str == null ? '' : str)
+      .replace(/&amp;/g, '&')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -941,11 +942,27 @@
 
   function onGlobalKeyDown(e) {
     if (!state.open) return;
+    const nb = document.getElementById('study-nb-overlay');
+    if (nb && nb.classList.contains('open')) return;
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    const inEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     if (e.key === 'Escape') {
-      // Do not close if a handwriting modal or notebook overlay is on top
-      const nb = document.getElementById('nb-panel');
-      if (nb && nb.classList.contains('open')) return;
+      if (document.body.classList.contains('er-hw-is-expanded')) return;
       close();
+    } else if (!inEditable && e.altKey && e.key === 'ArrowLeft' && state.index > 0) {
+      e.preventDefault();
+      state.index--;
+      state.hintsShown = 0;
+      state.mode = 'write';
+      state.timerSec = 0;
+      renderStudio();
+    } else if (!inEditable && e.altKey && e.key === 'ArrowRight' && state.index < state.list.length - 1) {
+      e.preventDefault();
+      state.index++;
+      state.hintsShown = 0;
+      state.mode = 'write';
+      state.timerSec = 0;
+      renderStudio();
     }
   }
 

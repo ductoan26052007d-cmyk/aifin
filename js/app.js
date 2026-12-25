@@ -316,6 +316,11 @@
   App.renderMath = function (rootEl) {
     const target = rootEl || document.getElementById('view-stage');
     if (!target) return;
+    // Fast pre-check: skip full DOM walk when subtree has zero LaTeX delimiters
+    const rawTxt = target.textContent || '';
+    if (rawTxt.indexOf('$') === -1 && rawTxt.indexOf('\\(') === -1 && rawTxt.indexOf('\\[') === -1) {
+      return;
+    }
     function runKatex() {
       if (typeof window.renderMathInElement === 'function') {
         try {
@@ -344,6 +349,7 @@
 
   function escapeHtml(str) {
     return String(str == null ? '' : str)
+      .replace(/&amp;/g, '&')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -364,8 +370,9 @@
 
   let activeTheoryChapter = 1;
   let activeSectionId = null;
-  let activeTheoryTab = 'content'; // 'content' | 'model3d' | 'exercises'
+  let activeTheoryTab = 'content'; // 'content' | 'slides' | 'model3d' | 'exercises'
   let activeExerciseId = null;
+  let activeSlideDeckId = null;
   let lessonPickerOpen = false;
   let theorySearchQuery = '';
 
@@ -497,8 +504,11 @@
       if (opts.sectionId) {
         activeSectionId = opts.sectionId;
         activeTheoryTab = opts.tab || 'content';
+      } else if (opts.tab) {
+        activeTheoryTab = opts.tab;
       }
       activeExerciseId = opts.exerciseId || null;
+      activeSlideDeckId = opts.deckId || null;
       renderTheory(stage);
     } else if (view === 'smart') {
       stage.innerHTML = '<div id="smart-mount-root"></div>';
@@ -563,7 +573,10 @@
     const nextCh = nextSec && ch2.sections.some(function (s) { return s.id === nextSec.id; }) ? 2 : 1;
 
     const quizTotal = (App.QUIZ_BANK || []).length;
-    const examTotal = (App.EXAMS || []).length;
+    const examTotal = (App.EXAMS || []).length + 1; // 16 essay + 1 CBT OMR
+    const azotaTotal = (App.AZOTA_PROBLEMS || []).length;
+    let slideTotal = 0;
+    (App.SLIDE_DECKS || []).forEach(function (dk) { slideTotal += dk.count || 0; });
     const m3dTotal = (App.Models3D && Array.isArray(App.Models3D.LIST)) ? App.Models3D.LIST.length : 13;
     let exTotal = 0;
     const exMap = App.LESSON_EXERCISES || {};
@@ -618,16 +631,23 @@
     if (nextSec) {
       html += '      <button class="btn btn-primary" id="dash-continue-btn">' + App.icon('play', 14) + '<span>Học tiếp ' + escapeHtml(nextSec.code) + '</span></button>';
     }
-    html += '      <button class="btn btn-daily-trigger ' + (dailyDone ? 'daily-done' : '') + '" id="dash-daily-btn">' + App.icon(dailyDone ? 'check' : 'star', 14) + '<span>' + (dailyDone ? 'Quà Noel hôm nay · Xong' : 'Hộp quà &amp; Vòng quay Noel') + '</span></button>';
-    html += '      <button class="btn" id="dash-exam2026-btn">' + App.icon('fileText', 14) + '<span>Phòng thi Đề 2026</span></button>';
+    html += '      <button class="btn" id="dash-azota-btn">' + App.icon('edit', 14) + '<span>Kho Azota (' + azotaTotal + ' bài)</span></button>';
+    html += '      <button class="btn" id="dash-exam2026-btn">' + App.icon('fileText', 14) + '<span>Phòng thi (' + examTotal + ' đề)</span></button>';
+    html += '      <button class="btn btn-daily-trigger ' + (dailyDone ? 'daily-done' : '') + '" id="dash-daily-btn">' + App.icon(dailyDone ? 'check' : 'star', 14) + '<span>' + (dailyDone ? 'Quà Noel · Xong' : 'Quà &amp; Vòng quay Noel') + '</span></button>';
     if (activeErrs > 0) {
       html += '      <button class="btn btn-sm btn-ghost" id="dash-open-smart-btn" style="color:var(--rose);border-color:var(--rose-border)">' + App.icon('alertCircle', 14) + '<span>' + activeErrs + ' lỗi cần ôn</span></button>';
     }
     html += '    </div>';
     html += '    <div class="hero-metrics-strip">';
     html += '      <div class="metric-item"><strong>' + totalDone + '/' + allSecs.length + '</strong><span>Chuyên đề</span></div>';
+    if (slideTotal > 0) {
+      html += '      <div class="metric-item"><strong>' + slideTotal + '</strong><span>Slide PPT</span></div>';
+    }
     html += '      <div class="metric-item"><strong>' + exTotal + '</strong><span>Bài tập</span></div>';
-    html += '      <div class="metric-item"><strong>' + m3dTotal + '</strong><span>Mô hình 3D</span></div>';
+    if (azotaTotal > 0) {
+      html += '      <div class="metric-item"><strong>' + azotaTotal + '</strong><span>Bài Azota</span></div>';
+    }
+    html += '      <div class="metric-item"><strong>' + examTotal + '</strong><span>Đề thi</span></div>';
     html += '      <div class="metric-item"><strong>' + quizTotal + '</strong><span>Trắc nghiệm</span></div>';
     html += '    </div>';
     html += '  </div>';
@@ -714,8 +734,10 @@
     if (App.FunStudio && typeof App.FunStudio.mountHero3D === 'function') {
       App.FunStudio.mountHero3D(document.getElementById('hero-3d-canvas'));
     }
+    const azBtn = document.getElementById('dash-azota-btn');
+    if (azBtn) azBtn.addEventListener('click', function () { navigate('azota'); });
     const exBtn = document.getElementById('dash-exam2026-btn');
-    if (exBtn) exBtn.addEventListener('click', function () { navigate('exams', { examId: 'exam-2026' }); });
+    if (exBtn) exBtn.addEventListener('click', function () { navigate('exams'); });
     const dSmartBtn = document.getElementById('dash-open-smart-btn');
     if (dSmartBtn) dSmartBtn.addEventListener('click', function () { navigate('smart', { tab: 'mistakes' }); });
 
@@ -843,6 +865,19 @@
       proof: 'Chứng minh'
     };
 
+    function formatDisplayTitle(str) {
+      return String(str || '')
+        .replace(/\bE\^2\b/g, 'E²')
+        .replace(/\bE\^3\b/g, 'E³')
+        .replace(/\bE\^n\b/g, 'Eⁿ')
+        .replace(/\bA\^2\b/g, 'A²')
+        .replace(/\bA\^3\b/g, 'A³')
+        .replace(/\bA\^n\b/g, 'Aⁿ')
+        .replace(/\bR\^2\b/g, 'ℝ²')
+        .replace(/\bR\^3\b/g, 'ℝ³')
+        .replace(/\bR\^n\b/g, 'ℝⁿ');
+    }
+
     function renderExerciseCard(ex, displayIndex) {
       const isDone = state.completedExercises.indexOf(ex.id) !== -1;
       const fmt = getExFormat(ex);
@@ -864,7 +899,7 @@
       c += '  <div class="ex-card-head">';
       c += '    <div style="min-width:0;flex:1">';
       c += '      <div class="ex-meta-line">' + lvlLabel + ' · ' + fmtText + (cleanSource && cleanSource.toLowerCase() !== fmtText.toLowerCase() ? ' · ' + escapeHtml(cleanSource) : '') + '</div>';
-      c += '      <h4 class="ex-title">Bài ' + (displayIndex + 1) + ': ' + escapeHtml(ex.title) + '</h4>';
+      c += '      <h4 class="ex-title">Bài ' + (displayIndex + 1) + ': ' + escapeHtml(formatDisplayTitle(ex.title)) + '</h4>';
       if (exMeta.hwStrokes > 0 || exMeta.status) {
         c += '      <div class="ex-studio-badges">';
         if (exMeta.hwStrokes > 0) c += '<span class="tag tag-cyan">' + App.icon('edit', 12) + '<span>Đã viết tay · ' + exMeta.hwPages + ' trang</span></span>';
@@ -927,27 +962,15 @@
       }
 
       c += '  <div class="problem-actions">';
-      c += '    <button class="btn btn-sm" data-ex-toggle="ext-' + escapeHtml(ex.id) + '">' + App.icon('compass', 13) + '<span>Hướng tư duy &amp; Tiếp cận</span></button>';
-      c += '    <button class="btn btn-sm" data-ex-toggle="exh-' + escapeHtml(ex.id) + '">' + App.icon('lightbulb', 13) + '<span>Gợi ý</span></button>';
-      c += '    <button class="btn btn-sm btn-amber" data-ex-toggle="exs-' + escapeHtml(ex.id) + '">' + App.icon('book', 13) + '<span>Lời giải chi tiết</span></button>';
+      c += '    <button class="btn btn-sm" data-ex-lazy="guide" data-ex-id="' + escapeHtml(ex.id) + '">' + App.icon('compass', 13) + '<span>Hướng tư duy &amp; Tiếp cận</span></button>';
+      c += '    <button class="btn btn-sm" data-ex-lazy="hints" data-ex-id="' + escapeHtml(ex.id) + '">' + App.icon('lightbulb', 13) + '<span>Gợi ý</span></button>';
+      c += '    <button class="btn btn-sm btn-amber" data-ex-lazy="sol" data-ex-id="' + escapeHtml(ex.id) + '">' + App.icon('book', 13) + '<span>Lời giải chi tiết</span></button>';
       c += '  </div>';
 
-      if (App.ExerciseStudio && typeof App.ExerciseStudio.getThinkingGuideHtml === 'function') {
-        c += '  <div class="problem-panel" id="ext-' + escapeHtml(ex.id) + '" style="display:none">';
-        c += '    <strong style="color:var(--cyan);display:block;margin-bottom:10px">Hướng tư duy &amp; Cách tiếp cận</strong>';
-        c +=      App.ExerciseStudio.getThinkingGuideHtml(ex, lessonId, true);
-        c += '  </div>';
-      }
-
-      c += '  <div class="problem-panel" id="exh-' + escapeHtml(ex.id) + '" style="display:none">';
-      c += '    <strong style="color:var(--gold)">Gợi ý tư duy</strong><ul style="margin:6px 0 0;padding-left:18px">';
-      (ex.hints || []).forEach(function (ht) { c += '<li>' + ht + '</li>'; });
-      c += '    </ul></div>';
-
-      c += '  <div class="problem-panel" id="exs-' + escapeHtml(ex.id) + '" style="display:none">';
-      c += '    <strong style="color:var(--cyan)">Lời giải chi tiết</strong>';
-      c += '    <div style="margin-top:8px">' + ex.solution + '</div>';
-      c += '  </div>';
+      // Lazy empty containers — rendered & KaTeX-parsed on demand!
+      c += '  <div class="problem-panel" id="ext-' + escapeHtml(ex.id) + '" style="display:none"></div>';
+      c += '  <div class="problem-panel" id="exh-' + escapeHtml(ex.id) + '" style="display:none"></div>';
+      c += '  <div class="problem-panel" id="exs-' + escapeHtml(ex.id) + '" style="display:none"></div>';
       c += '</article>';
       return c;
     }
@@ -993,7 +1016,8 @@
       if (!filtered.length) {
         h += '<div class="readout-box">Không có bài tập khớp bộ lọc hiện tại.</div>';
       } else if (viewMode === 'focus') {
-        h += '<div class="ex-stepper-strip" aria-label="Chọn câu">';
+        // Compact horizontal pills for narrow screens / Vở ghi split-screen
+        h += '<div class="ex-stepper-strip ex-mobile-strip" aria-label="Chọn câu">';
         filtered.forEach(function (ex, idx) {
           const isDone = state.completedExercises.indexOf(ex.id) !== -1;
           const isActive = idx === currentIdx;
@@ -1002,17 +1026,44 @@
         h += '</div>';
 
         const activeEx = filtered[currentIdx];
-        h += renderExerciseCard(activeEx, currentIdx);
+        h += '<div class="ex-focus-layout">';
+        h += '  <aside class="ex-rail" aria-label="Danh sách bài tập">';
+        h += '    <div class="ex-rail-head"><span>Danh sách (' + filtered.length + ' bài)</span><span>' + doneCount + '/' + list.length + ' xong</span></div>';
+        h += '    <div class="ex-rail-list">';
+        filtered.forEach(function (ex, idx) {
+          const isDone = state.completedExercises.indexOf(ex.id) !== -1;
+          const isActive = idx === currentIdx;
+          const fmt = getExFormat(ex);
+          const lvlLabel = ex.level === 'basic' ? 'Cơ bản' : (ex.level === 'intermediate' ? 'Vận dụng' : 'Nâng cao');
+          const exMeta = (App.ExerciseStudio && typeof App.ExerciseStudio.getExerciseMeta === 'function')
+            ? App.ExerciseStudio.getExerciseMeta(lessonId, ex.id)
+            : { hwStrokes: 0 };
+          h += '      <button type="button" class="ex-rail-item ' + (isActive ? 'active ' : '') + (isDone ? 'done' : '') + '" data-ex-step="' + idx + '">';
+          h += '        <span class="ex-rail-num">' + (isDone ? '✓' : (idx + 1)) + '</span>';
+          h += '        <span class="ex-rail-info">';
+          h += '          <span class="ex-rail-title">' + escapeHtml(formatDisplayTitle(ex.title)) + '</span>';
+          h += '          <span class="ex-rail-meta">' + lvlLabel + ' · ' + (fmtLabels[fmt] || 'Bài tập') + (exMeta.hwStrokes > 0 ? ' · ✎ Nháp' : '') + '</span>';
+          h += '        </span>';
+          h += '      </button>';
+        });
+        h += '    </div>';
+        h += '  </aside>';
 
-        h += '<div class="ex-stepper-footer">';
-        h += '  <button class="btn btn-sm" id="ex-prev-btn-' + escapeHtml(lessonId) + '" ' + (currentIdx === 0 ? 'disabled' : '') + '>' + App.icon('chevronLeft', 14) + '<span>Bài trước</span></button>';
-        h += '  <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-muted)">Câu ' + (currentIdx + 1) + ' / ' + filtered.length + '</span>';
-        h += '  <button class="btn btn-sm btn-primary" id="ex-next-btn-' + escapeHtml(lessonId) + '" ' + (currentIdx >= filtered.length - 1 ? 'disabled' : '') + '><span>Bài tiếp</span>' + App.icon('chevronRight', 14) + '</button>';
+        h += '  <div class="ex-main-pane">';
+        h += renderExerciseCard(activeEx, currentIdx);
+        h += '    <div class="ex-stepper-footer">';
+        h += '      <button class="btn btn-sm" id="ex-prev-btn-' + escapeHtml(lessonId) + '" ' + (currentIdx === 0 ? 'disabled' : '') + '>' + App.icon('chevronLeft', 14) + '<span>Bài trước</span></button>';
+        h += '      <span style="font-family:var(--font-mono);font-size:0.84rem;color:var(--text-muted)">Câu ' + (currentIdx + 1) + ' / ' + filtered.length + '</span>';
+        h += '      <button class="btn btn-sm btn-primary" id="ex-next-btn-' + escapeHtml(lessonId) + '" ' + (currentIdx >= filtered.length - 1 ? 'disabled' : '') + '><span>Bài tiếp</span>' + App.icon('chevronRight', 14) + '</button>';
+        h += '    </div>';
+        h += '  </div>';
         h += '</div>';
       } else {
+        h += '<div class="ex-list-grid">';
         filtered.forEach(function (ex, i) {
           h += renderExerciseCard(ex, i);
         });
+        h += '</div>';
       }
 
       containerEl.innerHTML = h;
@@ -1055,13 +1106,29 @@
         btn.addEventListener('click', function () {
           currentIdx = Number(btn.dataset.exStep);
           paint();
+          const actRail = containerEl.querySelector('.ex-rail-item.active');
+          if (actRail) actRail.scrollIntoView({ block: 'nearest' });
         });
       });
 
       const prevBtn = document.getElementById('ex-prev-btn-' + lessonId);
-      if (prevBtn) prevBtn.addEventListener('click', function () { if (currentIdx > 0) { currentIdx--; paint(); } });
+      if (prevBtn) prevBtn.addEventListener('click', function () {
+        if (currentIdx > 0) {
+          currentIdx--;
+          paint();
+          const actRail = containerEl.querySelector('.ex-rail-item.active');
+          if (actRail) actRail.scrollIntoView({ block: 'nearest' });
+        }
+      });
       const nextBtn = document.getElementById('ex-next-btn-' + lessonId);
-      if (nextBtn) nextBtn.addEventListener('click', function () { if (currentIdx < filtered.length - 1) { currentIdx++; paint(); } });
+      if (nextBtn) nextBtn.addEventListener('click', function () {
+        if (currentIdx < filtered.length - 1) {
+          currentIdx++;
+          paint();
+          const actRail = containerEl.querySelector('.ex-rail-item.active');
+          if (actRail) actRail.scrollIntoView({ block: 'nearest' });
+        }
+      });
 
       containerEl.querySelectorAll('[data-ex-open]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -1078,13 +1145,35 @@
         });
       });
 
-      containerEl.querySelectorAll('[data-ex-toggle]').forEach(function (btn) {
+      containerEl.querySelectorAll('[data-ex-lazy]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          const panel = document.getElementById(btn.dataset.exToggle);
+          const kind = btn.dataset.exLazy;
+          const exId = btn.dataset.exId;
+          const prefix = kind === 'guide' ? 'ext-' : (kind === 'hints' ? 'exh-' : 'exs-');
+          const panel = document.getElementById(prefix + exId);
           if (!panel) return;
           const show = panel.style.display === 'none';
+          if (show && panel.dataset.loaded !== '1') {
+            const exObj = list.find(function (x) { return x.id === exId; });
+            if (exObj) {
+              if (kind === 'guide') {
+                const gHtml = (App.ExerciseStudio && typeof App.ExerciseStudio.getThinkingGuideHtml === 'function')
+                  ? App.ExerciseStudio.getThinkingGuideHtml(exObj, lessonId, true)
+                  : '';
+                panel.innerHTML = '<strong style="color:var(--cyan);display:block;margin-bottom:10px">Hướng tư duy &amp; Cách tiếp cận</strong>' + gHtml;
+              } else if (kind === 'hints') {
+                let hh = '<strong style="color:var(--gold)">Gợi ý tư duy</strong><ul style="margin:6px 0 0;padding-left:18px">';
+                (exObj.hints || []).forEach(function (ht) { hh += '<li>' + ht + '</li>'; });
+                hh += '</ul>';
+                panel.innerHTML = hh;
+              } else {
+                panel.innerHTML = '<strong style="color:var(--cyan)">Lời giải chi tiết</strong><div style="margin-top:8px">' + (exObj.solution || '') + '</div>';
+              }
+              panel.dataset.loaded = '1';
+              App.renderMath(panel);
+            }
+          }
           panel.style.display = show ? 'block' : 'none';
-          if (show) App.renderMath(panel);
         });
       });
 
@@ -1209,7 +1298,7 @@
     html += '    </div>';
     html += '    <div class="lesson-picker-wrap">';
     html += '      <button class="lesson-picker-btn" id="lesson-picker-toggle" aria-expanded="' + lessonPickerOpen + '">';
-    html += '        <span class="lesson-picker-btn-label">' + (currentSec ? escapeHtml(currentSec.code + ' — ' + currentSec.title) : 'Chọn bài học') + '</span>';
+    html += '        <span class="lesson-picker-btn-label">' + (currentSec ? escapeHtml(currentSec.code + ' — ' + String(currentSec.title || '').replace(/\bE\^2\b/g, 'E²').replace(/\bE\^3\b/g, 'E³').replace(/\bE\^n\b/g, 'Eⁿ').replace(/\bA\^n\b/g, 'Aⁿ')) : 'Chọn bài học') + '</span>';
     html += '        ' + App.icon('chevronDown', 15);
     html += '      </button>';
     html += '      <div class="lesson-popover ' + (lessonPickerOpen ? 'open' : '') + '" id="lesson-popover">';
@@ -1267,7 +1356,18 @@
     html += '  </div>';
     html += '</header>';
 
-    html += '<div class="ss-fs-workspace ' + ((activeTheoryTab === 'content' || activeTheoryTab === 'slides') ? 'ss-fs-wide' : '') + '">';
+    html += '<div class="ss-fs-workspace ss-fs-wide">';
+
+    // Helper for clean superscripts in plain section headings (E^2 -> E², E^n -> Eⁿ, A^n -> Aⁿ)
+    function prettySecTitle(str) {
+      return String(str || '')
+        .replace(/\bE\^2\b/g, 'E²')
+        .replace(/\bE\^3\b/g, 'E³')
+        .replace(/\bE\^n\b/g, 'Eⁿ')
+        .replace(/\bA\^2\b/g, 'A²')
+        .replace(/\bA\^3\b/g, 'A³')
+        .replace(/\bA\^n\b/g, 'Aⁿ');
+    }
 
     // Main Content
     if (!currentSec) {
@@ -1283,13 +1383,13 @@
       const prevSec = idx > 0 ? secs[idx - 1] : null;
       const nextSec = idx < secs.length - 1 ? secs[idx + 1] : null;
 
-      html += '<article class="theory-article">';
-      html += '  <div class="article-header" style="margin-bottom:16px">';
-      html += '    <div style="flex:1;min-width:240px">';
-      html += '      <span class="article-kicker">Chương ' + (activeTheoryChapter === 1 ? 'I' : 'II') + ' · ' + escapeHtml(currentSec.code) + '</span>';
-      html += '      <h2 class="article-title">' + escapeHtml(currentSec.title) + '</h2>';
+      html += '<article class="theory-article ss-wide-article">';
+      html += '  <div class="ss-compact-bar">';
+      html += '    <div class="ss-compact-bar-left">';
+      html += '      <span class="tag tag-amber">Ch.' + (activeTheoryChapter === 1 ? 'I' : 'II') + ' · ' + escapeHtml(currentSec.code) + '</span>';
+      html += '      <h2 class="ss-compact-title">' + escapeHtml(prettySecTitle(currentSec.title)) + '</h2>';
       html += '    </div>';
-      html += '    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">';
+      html += '    <div class="ss-compact-bar-actions">';
       html += '      <button class="btn btn-sm ' + (isDone ? 'btn-emerald' : 'btn-primary') + '" id="mark-done-btn">' + App.icon('check', 14) + '<span>' + (isDone ? 'Đã nắm vững' : 'Hoàn thành') + '</span></button>';
       html += '      <button class="btn btn-sm btn-ghost" id="practice-sec-review-btn"><span>Ôn trọng tâm</span></button>';
       html += '    </div>';
@@ -1301,12 +1401,12 @@
         html += '  <section class="exercise-bank-section tab-panel-enter" id="theory-exercises-root"></section>';
       }
 
-      html += '  <div class="article-footer-nav">';
+      html += '  <div class="article-footer-nav ss-compact-footer">';
       html += prevSec
-        ? '<button class="btn btn-sm" data-nav-sec="' + escapeHtml(prevSec.id) + '">' + App.icon('chevronLeft', 14) + '<span>' + escapeHtml(prevSec.code + ' ' + prevSec.title) + '</span></button>'
+        ? '<button class="btn btn-sm" data-nav-sec="' + escapeHtml(prevSec.id) + '">' + App.icon('chevronLeft', 14) + '<span>' + escapeHtml(prevSec.code + ' ' + prettySecTitle(prevSec.title)) + '</span></button>'
         : '<span></span>';
       html += nextSec
-        ? '<button class="btn btn-sm btn-primary" data-nav-sec="' + escapeHtml(nextSec.id) + '"><span>' + escapeHtml(nextSec.code + ' ' + nextSec.title) + '</span>' + App.icon('chevronRight', 14) + '</button>'
+        ? '<button class="btn btn-sm btn-primary" data-nav-sec="' + escapeHtml(nextSec.id) + '"><span>' + escapeHtml(nextSec.code + ' ' + prettySecTitle(nextSec.title)) + '</span>' + App.icon('chevronRight', 14) + '</button>'
         : '<button class="btn btn-sm btn-amber" id="switch-other-ch-btn">' + (activeTheoryChapter === 1 ? 'Chuyển sang Chương II: Ơclit' : 'Quay lại Chương I: Afin') + '</button>';
       html += '  </div>';
       html += '</article>';
@@ -1335,7 +1435,8 @@
       } else if (activeTheoryTab === 'slides') {
         const slRoot = document.getElementById('theory-slides-root');
         if (slRoot && App.SlideViewer && typeof App.SlideViewer.mount === 'function') {
-          App.SlideViewer.mount(slRoot, { lessonId: currentSec.id });
+          App.SlideViewer.mount(slRoot, { lessonId: currentSec.id, deckId: activeSlideDeckId });
+          activeSlideDeckId = null;
         }
       } else if (activeTheoryTab === 'model3d') {
         const embedRoot = document.getElementById('theory-embed-3d-root');
@@ -1908,16 +2009,132 @@
     const body = document.getElementById('ai-team-body');
     if (!body) return;
     body.innerHTML =
-      '<p style="margin-top:0;color:var(--text-secondary);font-size:0.9rem">Ứng dụng được thiết kế theo kiến trúc <strong>Multi-Agent System (1 Team Leader + 4 Specialized Agents)</strong> làm việc song song với hợp đồng dữ liệu chặt chẽ, kiểm định QA và cơ chế Retry tối đa 2 lần khi phát hiện lỗi:</p>' +
+      '<p style="margin-top:0;color:var(--text-secondary);font-size:0.9rem">Ứng dụng được thiết kế theo kiến trúc <strong>Multi-Agent System (1 Team Leader + 4 Specialized Agents)</strong> làm việc song song với hợp đồng dữ liệu chặt chẽ, kiểm định toán học và QA trực quan:</p>' +
       '<div class="t-block t-block-formula" style="margin-bottom:14px">' +
-      '  <strong>Team Leader (Lead Orchestrator)</strong> — Điều phối quy trình, thiết lập giao diện &amp; hợp đồng <code>window.AfinApp</code>, điều phối song song 4 agent và duyệt phát hành.' +
+      '  <strong>Team Leader (Lead Orchestrator)</strong> — Điều phối kiến trúc không phụ thuộc thư viện nặng, thiết kế hệ thống <code>window.AfinApp</code>, tối ưu 60–240Hz cho Vở ghi &amp; Giấy thi viết tay và kiểm định phát hành.' +
       '</div>' +
       '<div class="agent-grid">' +
-      '  <div class="agent-card"><span class="tag tag-cyan">ContentArchitect</span><h4 style="margin:8px 0 6px">Giáo trình Ch.I &amp; II</h4><p style="margin:0;font-size:0.82rem;color:var(--text-muted)">Biên soạn 18 chuyên đề sách Nguyễn Mộng Hy, bảng tổng hợp trọng tâm, thí dụ mẫu và bẫy thi.</p></div>' +
-      '  <div class="agent-card"><span class="tag tag-rose">ExamMaster</span><h4 style="margin:8px 0 6px">Đề thi &amp; Bài tập</h4><p style="margin:0;font-size:0.82rem;color:var(--text-muted)">Biên soạn 180 bài tập 4 dạng, 68 câu trắc nghiệm, 36 flashcards, Đề ĐHSP TP.HCM 2026 &amp; 2 đề thi thử.</p></div>' +
-      '  <div class="agent-card"><span class="tag tag-amber">VisualLabEngineer</span><h4 style="margin:8px 0 6px">Phòng Lab &amp; 13 Mô hình 3D</h4><p style="margin:0;font-size:0.82rem;color:var(--text-muted)">Phát triển 4 phòng thí nghiệm kéo thả, 13 mô hình Canvas 3D xoay 360°, Cây Thông Hình Học 3D và Giấy Viết Tay Bút Điện Tử.</p></div>' +
-      '  <div class="agent-card"><span class="tag tag-violet">GameActivityDev</span><h4 style="margin:8px 0 6px">5 Mini-Games &amp; Vòng quay</h4><p style="margin:0;font-size:0.82rem;color:var(--text-muted)">Xây dựng Thợ Săn Bất Biến, Lắp Ráp Chứng Minh, Speedrun Tọa Độ, Flashcards SRS, Xưởng Biến Hình &amp; Thử thách Hằng ngày.</p></div>' +
+      '  <div class="agent-card"><span class="tag tag-cyan">ContentArchitect</span><h4 style="margin:8px 0 6px">18 Bài Tự học &amp; 493 Slide PPT</h4><p style="margin:0;font-size:0.82rem;color:var(--text-muted)">Biên soạn 18 chuyên đề sách Nguyễn Mộng Hy, 60 thẻ chứng minh định lí, sơ đồ tư duy và tích hợp 10 bộ slide bài giảng.</p></div>' +
+      '  <div class="agent-card"><span class="tag tag-rose">ExamMaster</span><h4 style="margin:8px 0 6px">17 Đề thi, 51 Azota &amp; 346 Bài tập</h4><p style="margin:0;font-size:0.82rem;color:var(--text-muted)">Xây dựng 8 đề chuẩn cấu trúc 2025, 8 đề bám sát ảnh Đề minh họa, 1 đề CBT OMR, 51 bài Azota và 176 câu trắc nghiệm.</p></div>' +
+      '  <div class="agent-card"><span class="tag tag-amber">VisualLabEngineer</span><h4 style="margin:8px 0 6px">13 Mô hình 3D &amp; Vở Viết Tay</h4><p style="margin:0;font-size:0.82rem;color:var(--text-muted)">Phát triển 13 mô hình 3D Blinn-Phong, 4 phòng Lab, chế độ chiếu đôi PPT 1/4·1/4·1/2 và bàn giấy sáng/kem/tối tốc độ cao.</p></div>' +
+      '  <div class="agent-card"><span class="tag tag-violet">GameActivityDev</span><h4 style="margin:8px 0 6px">5 Mini-Games &amp; Giáng Sinh</h4><p style="margin:0;font-size:0.82rem;color:var(--text-muted)">Xây dựng 5 trò chơi tương tác, vòng quay Noel, hộp nhạc celesta offline, bầu trời Bắc Cực Quang &amp; chế độ Giảm lag (N).</p></div>' +
       '</div>';
+  }
+
+  /* ---------- Keyboard Shortcuts (?) & Full Study Backup/Restore Modal ---------- */
+  function collectBackupPayload() {
+    const data = {};
+    let totalChars = 0;
+    let keyCount = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf('afin_') === 0) {
+          const val = localStorage.getItem(k);
+          data[k] = val;
+          totalChars += (k.length + (val ? val.length : 0));
+          keyCount++;
+        }
+      }
+    } catch (e) {}
+    return {
+      app: 'afin-mastery-web',
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      keyCount: keyCount,
+      approxKB: Math.max(1, Math.round((totalChars * 2) / 1024)),
+      storage: data
+    };
+  }
+
+  function renderShortcutsBackupModal() {
+    const body = document.getElementById('shortcuts-modal-body');
+    if (!body) return;
+    const snap = collectBackupPayload();
+    const shortcuts = [
+      ['V', 'Bật / Tắt Vở ghi (tự chia 1/4·1/4·1/2 khi đang chiếu PPT)'],
+      ['M', 'Mở thẳng Vở ghi toàn màn hình (nhấn lại M để đóng / thu về)'],
+      ['H', 'Ẩn / Hiện toàn bộ thanh công cụ trong Vở ghi'],
+      ['N', 'Bật / Tắt chế độ Giảm lag (tắt hiệu ứng nặng để viết siêu mượt)'],
+      ['F', 'Phóng / Thoát toàn màn hình khi đang xem Slide PPT'],
+      ['E / B', 'Chuyển nhanh sang Gôm xóa (E) hoặc quay về Bút mực (B)'],
+      ['Ctrl + Z / Y', 'Hoàn tác / Làm lại nét viết tay trên Vở ghi & Giấy thi'],
+      ['Ctrl + K  hoặc  /', 'Tìm kiếm nhanh bài học, slide, công thức, bài Azota, đề thi'],
+      ['← / →', 'Lật trang Slide PPT (lật 2 trang một lượt khi chia đôi vở)'],
+      ['Alt + ← / →', 'Chuyển nhanh Bài trước / Bài tiếp trong Bàn làm bài tập'],
+      ['Alt + S / Alt + Z', 'Mở Bảng nháp hình học nhanh / Chế độ Zen ẩn thanh bên'],
+      ['?', 'Mở nhanh bảng Phím tắt & Sao lưu dữ liệu này']
+    ];
+
+    let h = '<div class="sc-grid">';
+    shortcuts.forEach(function (it) {
+      h += '<div class="sc-row"><kbd class="sc-kbd">' + escapeHtml(it[0]) + '</kbd><span>' + escapeHtml(it[1]) + '</span></div>';
+    });
+    h += '</div>';
+
+    h += '<div class="backup-card">';
+    h += '  <div class="backup-info">';
+    h += '    <h4>Sao lưu &amp; Khôi phục dữ liệu học tập (.json)</h4>';
+    h += '    <p>Lưu an toàn toàn bộ <strong>Vở ghi viết tay</strong>, <strong>nháp Bài tập &amp; Đề thi</strong>, <strong>XP/Huy hiệu</strong>, <strong>Sổ lỗi sai</strong> và <strong>lịch sử điểm thi</strong> đang có trên trình duyệt (' + snap.keyCount + ' mục · ~' + snap.approxKB + ' KB).</p>';
+    h += '  </div>';
+    h += '  <div class="backup-actions">';
+    h += '    <button type="button" class="btn btn-sm btn-primary" id="btn-export-backup">' + App.icon('fileText', 14) + '<span>Tải file Sao lưu (.json)</span></button>';
+    h += '    <label class="btn btn-sm" for="inp-import-backup" style="cursor:pointer;margin:0">' + App.icon('refresh', 14) + '<span>Khôi phục từ file</span></label>';
+    h += '    <input type="file" id="inp-import-backup" accept=".json,application/json" style="display:none" />';
+    h += '  </div>';
+    h += '</div>';
+
+    body.innerHTML = h;
+
+    const expBtn = document.getElementById('btn-export-backup');
+    if (expBtn) {
+      expBtn.addEventListener('click', function () {
+        const payload = collectBackupPayload();
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const d = new Date();
+        const stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'afin-noel-backup-' + stamp + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        showToast('Đã tải bản sao lưu dữ liệu học tập (.json)!');
+      });
+    }
+
+    const impInp = document.getElementById('inp-import-backup');
+    if (impInp) {
+      impInp.addEventListener('change', function (ev) {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            const store = (parsed && parsed.storage && typeof parsed.storage === 'object') ? parsed.storage : null;
+            if (!store) {
+              showToast('File không đúng định dạng sao lưu Afin Noel!', 'warn');
+              return;
+            }
+            let restored = 0;
+            Object.keys(store).forEach(function (k) {
+              if (k.indexOf('afin_') === 0 && typeof store[k] === 'string') {
+                localStorage.setItem(k, store[k]);
+                restored++;
+              }
+            });
+            showToast('Đã khôi phục ' + restored + ' mục dữ liệu! Đang tải lại...');
+            setTimeout(function () { window.location.reload(); }, 650);
+          } catch (err) {
+            showToast('Không thể đọc file JSON sao lưu!', 'warn');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+    }
   }
 
   /* ---------- Exclusive Christmas Theme & Global Listeners ---------- */
@@ -2066,8 +2283,41 @@
       aiModal.addEventListener('click', function (e) { if (e.target === aiModal) closeAiModal(); });
     }
 
+    // Shortcuts & Backup Modal (?)
+    const scModal = document.getElementById('shortcuts-modal');
+    const openSc = document.getElementById('open-shortcuts-btn');
+    const closeSc = document.getElementById('close-shortcuts-btn');
+    function openShortcutsModal() {
+      if (App.ExamRoom && typeof App.ExamRoom.isExamLocked === 'function' && App.ExamRoom.isExamLocked()) return;
+      if (!scModal) return;
+      renderShortcutsBackupModal();
+      scModal.classList.add('open');
+      scModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeShortcutsModal() {
+      if (!scModal) return;
+      scModal.classList.remove('open');
+      scModal.setAttribute('aria-hidden', 'true');
+    }
+    App.openShortcutsBackupModal = openShortcutsModal;
+    if (openSc && scModal) openSc.addEventListener('click', openShortcutsModal);
+    if (closeSc && scModal) {
+      closeSc.addEventListener('click', closeShortcutsModal);
+      scModal.addEventListener('click', function (e) { if (e.target === scModal) closeShortcutsModal(); });
+    }
+
     document.addEventListener('keydown', function (e) {
+      const tgt = e.target;
+      const tag = (tgt && tgt.tagName) ? tgt.tagName.toUpperCase() : '';
+      const inEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(tgt && tgt.isContentEditable);
+      if (e.key === '?' && !inEditable && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        e.preventDefault();
+        if (scModal && scModal.classList.contains('open')) closeShortcutsModal();
+        else openShortcutsModal();
+        return;
+      }
       if (e.key === 'Escape') {
+        if (scModal && scModal.classList.contains('open')) closeShortcutsModal();
         if (lessonPickerOpen) {
           lessonPickerOpen = false;
           const pop = document.getElementById('lesson-popover');

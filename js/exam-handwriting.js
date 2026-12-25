@@ -742,6 +742,15 @@
     let lastPenTimestamp = 0;       // Smart automatic palm rejection when hardware pen is active
     let cachedRect = null;
     let rafLiveId = null;
+    const liveCtx = liveCanvas.getContext('2d');
+    // O(1) incremental live-segment state (zero full-canvas clear per frame!)
+    let liveScaleX = 1;
+    let liveScaleY = 1;
+    let liveLastMidX = 0;
+    let liveLastMidY = 0;
+    let liveCurW = 2.9;
+    let liveColor = '#1842a8';
+    let curStyleKey = '';
 
     function getCurrentPage() {
       return doc.pages[activePageIdx];
@@ -835,8 +844,9 @@
       if (!bgCanvas || !inkCanvas || !liveCanvas) return;
       const paperMode = getPaperMode();
       const isDim = isDimPaperMode(paperMode);
+      const isPerf = document.body.classList.contains('perf-mode');
       const dims = getLogicalDims();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.25);
+      const dpr = isPerf ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.55);
       const targetW = Math.round(dims.w * dpr);
       const targetH = Math.round(dims.h * dpr);
 
@@ -846,6 +856,8 @@
           cv.height = targetH;
         }
       });
+      liveScaleX = targetW / dims.w;
+      liveScaleY = targetH / dims.h;
 
       if (sheetEl) {
         sheetEl.style.aspectRatio = dims.w + ' / ' + dims.h;
@@ -888,10 +900,47 @@
       }
     }
 
+    function drawLiveDotFast(rx, ry, pr, st) {
+      const baseW = st.w || 2.9;
+      liveCurW = baseW * (st.t === 'fine' ? 0.92 : (0.52 + 0.66 * (pr || 0.55)));
+      liveLastMidX = rx;
+      liveLastMidY = ry;
+      liveColor = resolveInkColor(st.c || '#1842a8', Boolean(getDimPaper()));
+      liveCtx.setTransform(liveScaleX, 0, 0, liveScaleY, 0, 0);
+      liveCtx.fillStyle = liveColor;
+      liveCtx.strokeStyle = liveColor;
+      liveCtx.lineCap = 'round';
+      liveCtx.lineJoin = 'round';
+      liveCtx.beginPath();
+      liveCtx.arc(rx, ry, Math.max(0.85, liveCurW * 0.5), 0, Math.PI * 2);
+      liveCtx.fill();
+    }
+
+    function drawIncrementalLiveSegFast(cx, cy, cp, nx, ny, st) {
+      const baseW = st.w || 2.9;
+      const midX = (cx + nx) * 0.5;
+      const midY = (cy + ny) * 0.5;
+      const targetW = st.t === 'fine'
+        ? Math.max(0.9, baseW * 0.92)
+        : Math.max(0.85, baseW * (0.50 + 0.68 * (cp || 0.55)));
+      liveCurW = liveCurW * 0.62 + targetW * 0.38;
+      liveCtx.lineWidth = liveCurW;
+      liveCtx.beginPath();
+      liveCtx.moveTo(liveLastMidX, liveLastMidY);
+      liveCtx.quadraticCurveTo(cx, cy, midX, midY);
+      liveCtx.stroke();
+      liveLastMidX = midX;
+      liveLastMidY = midY;
+    }
+
     function updateCursorRing(e, visible) {
       if (!cursorEl || !liveCanvas) return;
-      if (!visible) {
-        cursorEl.classList.remove('visible');
+      const isEr = visible ? (getEffectiveTool(isHardwareEraserEvent(e)) === 'eraser') : false;
+      if (!visible || (drawing && !isEr)) {
+        if (curStyleKey !== 'hidden') {
+          cursorEl.classList.remove('visible');
+          curStyleKey = 'hidden';
+        }
         return;
       }
       const rect = cachedRect || liveCanvas.getBoundingClientRect();
@@ -899,22 +948,28 @@
       const cssX = e.clientX - rect.left;
       const cssY = e.clientY - rect.top;
       if (cssX < 0 || cssY < 0 || cssX > rect.width || cssY > rect.height) {
-        cursorEl.classList.remove('visible');
+        if (curStyleKey !== 'hidden') {
+          cursorEl.classList.remove('visible');
+          curStyleKey = 'hidden';
+        }
         return;
       }
       const dims = getLogicalDims();
       const scale = rect.width / dims.w;
-      const isEr = getEffectiveTool(isHardwareEraserEvent(e)) === 'eraser';
       const logicalDiam = isEr
         ? (toolState.eraserMode === 'stroke' ? Math.max(18, toolState.width * 5.2) : toolState.width * 6.0)
         : Math.max(4, toolState.width * 1.2);
       const pxSize = Math.max(5, Math.round(logicalDiam * scale));
+      const nextKey = (isEr ? 'E' : 'P') + '|' + pxSize;
 
-      cursorEl.style.width = pxSize + 'px';
-      cursorEl.style.height = pxSize + 'px';
+      if (nextKey !== curStyleKey) {
+        curStyleKey = nextKey;
+        cursorEl.style.width = pxSize + 'px';
+        cursorEl.style.height = pxSize + 'px';
+        cursorEl.classList.toggle('is-eraser', isEr);
+        cursorEl.classList.add('visible');
+      }
       cursorEl.style.transform = 'translate3d(' + (cssX - pxSize * 0.5).toFixed(1) + 'px,' + (cssY - pxSize * 0.5).toFixed(1) + 'px,0)';
-      cursorEl.classList.toggle('is-eraser', isEr);
-      cursorEl.classList.add('visible');
     }
 
     function updatePageTabsUI() {
@@ -1051,6 +1106,8 @@
         // Pixel eraser previews directly onto inkCanvas for true WYSIWYG erase
         const dims = getLogicalDims();
         commitStrokeToCanvas(inkCanvas, liveStroke, Boolean(getDimPaper()), dims.w, dims.h);
+      } else if (effTool === 'pen' || effTool === 'fine') {
+        drawLiveDotFast(rx, ry, liveStroke.p[2], liveStroke);
       } else {
         renderLiveFrame();
       }
@@ -1101,24 +1158,39 @@
         return;
       }
 
-      // Adaptive Streamline Stabilization (eliminates jitter while preserving sharp subscripts)
-      const smoothAlpha = isPenDev ? 0.68 : 0.56;
-      const minStep = 0.85;
+      // Ultra-snappy O(1) incremental live ink (95% raw pointer tip -> zero rubber-band lag!)
+      const isFastInk = liveStroke.t === 'pen' || liveStroke.t === 'fine';
+      const smoothAlpha = isFastInk ? 0.95 : (isPenDev ? 0.80 : 0.72);
+      const minStepSq = 0.25; // 0.5 logical px
       let addedPoint = false;
+
+      if (isFastInk) {
+        liveCtx.setTransform(liveScaleX, 0, 0, liveScaleY, 0, 0);
+        liveCtx.strokeStyle = liveColor;
+        liveCtx.lineCap = 'round';
+        liveCtx.lineJoin = 'round';
+      }
 
       for (let i = 0; i < events.length; i++) {
         const ev = events[i];
         const raw = getRawLogicalCoords(ev);
         const sx = lastPtX + (raw[0] - lastPtX) * smoothAlpha;
         const sy = lastPtY + (raw[1] - lastPtY) * smoothAlpha;
-        const dist = Math.hypot(sx - lastPtX, sy - lastPtY);
-        if (dist >= minStep) {
+        const dx = sx - lastPtX, dy = sy - lastPtY;
+        const distSq = dx * dx + dy * dy;
+        if (distSq >= minStepSq) {
+          const dist = Math.sqrt(distSq);
           const nowT = ev.timeStamp || performance.now();
           const dt = Math.max(1, nowT - lastPtTime);
           const pr = computeDynamicPressure(ev, dist, dt, isPenDev);
           const rx = Math.round(sx * 10) / 10;
           const ry = Math.round(sy * 10) / 10;
-          liveStroke.p.push(rx, ry, pr);
+          const pts = liveStroke.p;
+          const len = pts.length;
+          if (isFastInk && len >= 3) {
+            drawIncrementalLiveSegFast(pts[len - 3], pts[len - 2], pts[len - 1], rx, ry, liveStroke);
+          }
+          pts.push(rx, ry, pr);
           lastPtX = sx;
           lastPtY = sy;
           lastPtTime = nowT;
@@ -1140,7 +1212,7 @@
           const dims = getLogicalDims();
           commitStrokeToCanvas(inkCanvas, seg, Boolean(getDimPaper()), dims.w, dims.h);
         }
-      } else {
+      } else if (!isFastInk) {
         scheduleLiveRender();
       }
     }
@@ -1260,8 +1332,9 @@
     }
 
     function onKeyDown(e) {
+      if (document.body.classList.contains('nb-is-open')) return;
       const tag = document.activeElement ? document.activeElement.tagName : '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       const key = String(e.key || '').toLowerCase();
       if ((e.ctrlKey || e.metaKey) && key === 'z' && !e.shiftKey) {
         e.preventDefault();
@@ -1276,6 +1349,7 @@
         e.preventDefault();
         setActiveTool(toolState.lastDrawTool || 'pen');
       } else if (e.key === 'Escape' && toolState.expanded) {
+        e.stopImmediatePropagation();
         toolState.expanded = false;
         document.body.classList.remove('er-hw-is-expanded');
         if (shell) shell.classList.remove('expanded');
@@ -1435,7 +1509,7 @@
     const exportBtn = hostEl.querySelector('#er-hw-export');
     if (exportBtn) {
       exportBtn.addEventListener('click', function () {
-        const dataUrl = renderPageToDataUrl(getCurrentPage(), Boolean(getDimPaper()));
+        const dataUrl = renderPageToDataUrl(getCurrentPage(), getPaperMode());
         const a = document.createElement('a');
         a.href = dataUrl;
         a.download = 'bai-' + probNum + '-trang-' + (activePageIdx + 1) + '.png';

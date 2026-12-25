@@ -3249,12 +3249,16 @@
           '</div>' +
           '<button class="btn btn-sm btn-primary" id="' + uid + '-expand">Mở toàn màn hình 3D</button>' +
         '</div>' +
-        '<div class="m3d-embed-canvas-wrap">' +
-          '<canvas class="m3d-embed-canvas" id="' + uid + '-canvas"></canvas>' +
-          toolbarHtml(inst.autoRotate) +
+        '<div class="m3d-embed-body">' +
+          '<div class="m3d-embed-canvas-wrap">' +
+            '<canvas class="m3d-embed-canvas" id="' + uid + '-canvas"></canvas>' +
+            toolbarHtml(inst.autoRotate) +
+          '</div>' +
+          '<div class="m3d-embed-side">' +
+            '<div class="m3d-embed-controls" id="' + uid + '-controls"></div>' +
+            '<div class="m3d-embed-readout" id="' + uid + '-readout"></div>' +
+          '</div>' +
         '</div>' +
-        '<div class="m3d-embed-controls" id="' + uid + '-controls"></div>' +
-        '<div id="' + uid + '-readout" style="margin-top:8px;"></div>' +
       '</div>';
 
     inst.canvas = document.getElementById(uid + '-canvas');

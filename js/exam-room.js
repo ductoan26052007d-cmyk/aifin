@@ -2167,6 +2167,11 @@
     unmount();
     rootEl = container;
     opts = opts || {};
+    if (opts.track) {
+      lobbyTrackFilter = opts.track;
+    } else if (opts.examId) {
+      lobbyTrackFilter = 'all';
+    }
     if (opts.examId) {
       selectedExamId = opts.examId;
     }

@@ -45,7 +45,8 @@
     eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
     eyeOff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
     shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>',
-    alertCircle: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
+    alertCircle: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>'
   };
 
   App.icon = function (name, size) {
@@ -84,6 +85,7 @@
     models3d: 'Bảo tàng Mô hình 3D',
     games: 'Đấu trường Mini-Games',
     quiz: 'Ngân hàng Trắc nghiệm',
+    azota: 'Đề & Bài tập Azota',
     exams: 'Phòng Thi Thử Thực Tế'
   };
 
@@ -252,6 +254,10 @@
     if (quizCountEl && Array.isArray(App.QUIZ_BANK)) {
       quizCountEl.textContent = String(App.QUIZ_BANK.length);
     }
+    const azCountEl = document.getElementById('nav-azota-count');
+    if (azCountEl && Array.isArray(App.AZOTA_PROBLEMS)) {
+      azCountEl.textContent = String(App.AZOTA_PROBLEMS.length);
+    }
     if (App.SmartStudy && typeof App.SmartStudy.updateNavCounter === 'function') {
       App.SmartStudy.updateNavCounter();
     }
@@ -390,6 +396,12 @@
     if (App.SelfStudy && typeof App.SelfStudy.unmount === 'function') {
       try { App.SelfStudy.unmount(); } catch (e) {}
     }
+    if (App.SlideViewer && typeof App.SlideViewer.unmount === 'function') {
+      try { App.SlideViewer.unmount(); } catch (e) {}
+    }
+    if (App.AzotaHub && typeof App.AzotaHub.unmount === 'function') {
+      try { App.AzotaHub.unmount(); } catch (e) {}
+    }
     if (App.ExamRoom && typeof App.ExamRoom.unmount === 'function') {
       try { App.ExamRoom.unmount(); } catch (e) {}
     }
@@ -455,6 +467,8 @@
 
     const isSelfStudyFs = view === 'theory';
     document.body.classList.toggle('self-study-fullscreen', isSelfStudyFs);
+    // Auto-collapse left sidebar when entering any specific study/activity view to maximize space
+    document.body.classList.toggle('sidebar-collapsed', view !== 'dashboard');
     if (isSelfStudyFs && opts.requestNativeFullscreen) {
       enterNativeFullscreen();
     } else if (!isSelfStudyFs && isNativeFullscreen()) {
@@ -523,6 +537,13 @@
       }
     } else if (view === 'quiz') {
       renderQuizView(stage, opts);
+    } else if (view === 'azota') {
+      stage.innerHTML = '<div id="azota-mount-root"></div>';
+      if (App.AzotaHub && typeof App.AzotaHub.mount === 'function') {
+        App.AzotaHub.mount(document.getElementById('azota-mount-root'), opts);
+      } else {
+        stage.innerHTML = '<div class="glass-card">Đang tải Kho đề &amp; Bài tập Azota...</div>';
+      }
     } else if (view === 'exams') {
       renderExamsView(stage, opts);
     }
@@ -557,10 +578,34 @@
       ? App.FunStudio.isDailyCompletedToday()
       : false;
 
+    const now = new Date();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+    let noelGreeting = 'Mùa Giáng Sinh';
+    if (m === 12 && d === 25) noelGreeting = 'Giáng Sinh An Lành · 25/12';
+    else if (m === 12 && d === 24) noelGreeting = 'Đêm Giáng Sinh · 24/12';
+    else if (m === 12 && d < 24) noelGreeting = 'Đếm ngược Noel: ' + (25 - d) + ' ngày';
+    else if (m === 12 && d > 25) noelGreeting = 'Mùa Lễ Hội Cuối Năm';
+
     let html = '';
     html += '<section class="hero-banner hero-kinetic">';
+    html += '  <div class="hero-sleigh-track" aria-hidden="true">';
+    html += '    <svg class="hero-sleigh-svg" viewBox="0 0 180 42" fill="none" xmlns="http://www.w3.org/2000/svg">';
+    html += '      <path class="sleigh-trail" d="M2,28 Q42,22 76,30" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.55" />';
+    html += '      <g fill="currentColor">';
+    html += '        <path d="M74,26 L98,26 Q104,26 105,21 L107,21 L107,29 Q107,32 102,32 L72,32 Q67,32 68,28 L72,28 L72,30 L74,30 Z" />';
+    html += '        <circle cx="88" cy="18" r="4.5" /><path d="M84,21 L93,21 L96,26 L80,26 Z" />';
+    html += '        <circle cx="86" cy="13.5" r="1.4" fill="#fff5d6" />';
+    html += '        <path d="M106,24 L132,20" stroke="currentColor" stroke-width="1.1" fill="none" opacity="0.7" />';
+    html += '        <path d="M128,22 Q132,16 140,18 L145,14 L147,16 L144,21 L148,27 L145,27 L142,22 L134,23 L132,28 L129,28 Z" />';
+    html += '        <circle cx="147.5" cy="15.2" r="1.5" fill="#f04d58" />';
+    html += '        <path d="M153,20 Q157,14 165,16 L170,12 L172,14 L169,19 L173,25 L170,25 L167,20 L159,21 L157,26 L154,26 Z" />';
+    html += '        <circle cx="172.5" cy="13.2" r="1.4" fill="#f8cf6e" />';
+    html += '      </g>';
+    html += '    </svg>';
+    html += '  </div>';
     html += '  <div class="hero-main">';
-    html += '    <div class="hero-noel-ribbon">' + App.icon('sparkles', 13) + '<span>Mùa Giáng Sinh · ' + escapeHtml(rankTitle) + '</span></div>';
+    html += '    <div class="hero-noel-ribbon">' + App.icon('sparkles', 13) + '<span>' + escapeHtml(noelGreeting) + ' · ' + escapeHtml(rankTitle) + '</span></div>';
     html += '    <h2 class="hero-title">Hình học Afin &amp; Ơclit</h2>';
     html += '    <p class="hero-desc" style="margin-bottom:0">Giáo trình Nguyễn Mộng Hy (Chương I &amp; II) · Tự học trực quan &amp; Luyện thi ĐHSP TP.HCM</p>';
 
@@ -589,7 +634,7 @@
     html += '  <div class="hero-3d-stage" title="Kéo chuột để xoay Cây Thông Hình Học 3D">';
     html += '    <canvas id="hero-3d-canvas" class="hero-3d-canvas"></canvas>';
     html += '    <button class="hero-3d-open-btn" id="dash-open-3d-btn" title="Mở Bảo tàng 3D">3D ↗</button>';
-    html += '    <span class="hero-3d-badge">Cây Thông E³ · Kéo xoay 360°</span>';
+    html += '    <span class="hero-3d-badge">Quả cầu Tuyết E³ · Kéo xoay 360°</span>';
     html += '  </div>';
     html += '</section>';
 
@@ -761,6 +806,8 @@
     return false;
   }
 
+  App.markExerciseDone = markExerciseDone;
+
   function getExFormat(ex) {
     if (ex.format) return ex.format;
     return ex.quickCheck ? 'calc' : 'proof';
@@ -799,22 +846,38 @@
     function renderExerciseCard(ex, displayIndex) {
       const isDone = state.completedExercises.indexOf(ex.id) !== -1;
       const fmt = getExFormat(ex);
+      const fmtText = fmtLabels[fmt] || 'Bài tập';
       const lvlLabel = ex.level === 'basic' ? 'Cơ bản' : (ex.level === 'intermediate' ? 'Vận dụng' : 'Nâng cao');
       const cs = checkStatus[ex.id];
       const tfs = tfStatus[ex.id];
       const mcs = mcqStatus[ex.id];
+      const exMeta = (App.ExerciseStudio && typeof App.ExerciseStudio.getExerciseMeta === 'function')
+        ? App.ExerciseStudio.getExerciseMeta(lessonId, ex.id)
+        : { status: null, hwPages: 0, hwStrokes: 0 };
+      const cleanSource = ex.source
+        ? String(ex.source).replace(new RegExp('^' + fmtText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*·\\s*', 'i'), '').trim()
+        : '';
 
       let c = '';
       const isSaved = App.SmartStudy && typeof App.SmartStudy.isBookmarked === 'function' && App.SmartStudy.isBookmarked(ex.id);
       c += '<article class="ex-card ' + (isDone ? 'done' : '') + '">';
       c += '  <div class="ex-card-head">';
-      c += '    <div>';
-      c += '      <div class="ex-meta-line">' + lvlLabel + ' · ' + (fmtLabels[fmt] || 'Bài tập') + (ex.source ? ' · ' + escapeHtml(ex.source) : '') + '</div>';
+      c += '    <div style="min-width:0;flex:1">';
+      c += '      <div class="ex-meta-line">' + lvlLabel + ' · ' + fmtText + (cleanSource && cleanSource.toLowerCase() !== fmtText.toLowerCase() ? ' · ' + escapeHtml(cleanSource) : '') + '</div>';
       c += '      <h4 class="ex-title">Bài ' + (displayIndex + 1) + ': ' + escapeHtml(ex.title) + '</h4>';
+      if (exMeta.hwStrokes > 0 || exMeta.status) {
+        c += '      <div class="ex-studio-badges">';
+        if (exMeta.hwStrokes > 0) c += '<span class="tag tag-cyan">' + App.icon('edit', 12) + '<span>Đã viết tay · ' + exMeta.hwPages + ' trang</span></span>';
+        if (exMeta.status === 'mastered') c += '<span class="tag tag-emerald">✓ Đúng hoàn toàn</span>';
+        else if (exMeta.status === 'partial') c += '<span class="tag tag-amber">◐ Đúng một phần</span>';
+        else if (exMeta.status === 'retry') c += '<span class="tag tag-rose">↻ Cần làm lại</span>';
+        c += '      </div>';
+      }
       c += '    </div>';
-      c += '    <div style="display:flex;gap:6px;flex-wrap:wrap">';
-      c += '      <button class="btn btn-sm ' + (isSaved ? 'btn-amber' : 'btn-ghost') + '" data-ex-bookmark="' + escapeHtml(ex.id) + '" title="Lưu vào Sổ lỗi sai để ôn lại">' + App.icon('bookmark', 13) + '<span>' + (isSaved ? 'Đã lưu ôn' : 'Lưu ôn lại') + '</span></button>';
-      c += '      <button class="btn btn-sm ' + (isDone ? 'btn-emerald' : '') + '" data-ex-done="' + escapeHtml(ex.id) + '">' + App.icon('check', 13) + '<span>' + (isDone ? 'Đã xong' : 'Đánh dấu xong') + '</span></button>';
+      c += '    <div class="ex-head-actions">';
+      c += '      <button class="btn btn-sm btn-primary" data-ex-open="' + escapeHtml(ex.id) + '">' + App.icon('edit', 13) + '<span>' + (exMeta.hwStrokes > 0 ? 'Tiếp tục làm bài' : 'Làm bài &amp; Ghi chép') + '</span></button>';
+      c += '      <button class="btn btn-sm ' + (isSaved ? 'btn-amber' : 'btn-ghost') + '" data-ex-bookmark="' + escapeHtml(ex.id) + '" title="Lưu vào Sổ lỗi sai để ôn lại">' + App.icon('bookmark', 13) + '<span>' + (isSaved ? 'Đã lưu' : 'Lưu ôn') + '</span></button>';
+      c += '      <button class="btn btn-sm ' + (isDone ? 'btn-emerald' : '') + '" data-ex-done="' + escapeHtml(ex.id) + '">' + App.icon('check', 13) + '<span>' + (isDone ? 'Đã xong' : 'Xong') + '</span></button>';
       c += '    </div>';
       c += '  </div>';
 
@@ -864,9 +927,17 @@
       }
 
       c += '  <div class="problem-actions">';
+      c += '    <button class="btn btn-sm" data-ex-toggle="ext-' + escapeHtml(ex.id) + '">' + App.icon('compass', 13) + '<span>Hướng tư duy &amp; Tiếp cận</span></button>';
       c += '    <button class="btn btn-sm" data-ex-toggle="exh-' + escapeHtml(ex.id) + '">' + App.icon('lightbulb', 13) + '<span>Gợi ý</span></button>';
       c += '    <button class="btn btn-sm btn-amber" data-ex-toggle="exs-' + escapeHtml(ex.id) + '">' + App.icon('book', 13) + '<span>Lời giải chi tiết</span></button>';
       c += '  </div>';
+
+      if (App.ExerciseStudio && typeof App.ExerciseStudio.getThinkingGuideHtml === 'function') {
+        c += '  <div class="problem-panel" id="ext-' + escapeHtml(ex.id) + '" style="display:none">';
+        c += '    <strong style="color:var(--cyan);display:block;margin-bottom:10px">Hướng tư duy &amp; Cách tiếp cận</strong>';
+        c +=      App.ExerciseStudio.getThinkingGuideHtml(ex, lessonId, true);
+        c += '  </div>';
+      }
 
       c += '  <div class="problem-panel" id="exh-' + escapeHtml(ex.id) + '" style="display:none">';
       c += '    <strong style="color:var(--gold)">Gợi ý tư duy</strong><ul style="margin:6px 0 0;padding-left:18px">';
@@ -992,6 +1063,21 @@
       const nextBtn = document.getElementById('ex-next-btn-' + lessonId);
       if (nextBtn) nextBtn.addEventListener('click', function () { if (currentIdx < filtered.length - 1) { currentIdx++; paint(); } });
 
+      containerEl.querySelectorAll('[data-ex-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const exId = btn.dataset.exOpen;
+          const openIdx = filtered.findIndex(function (x) { return x.id === exId; });
+          if (openIdx !== -1 && App.ExerciseStudio && typeof App.ExerciseStudio.open === 'function') {
+            App.ExerciseStudio.open({
+              lessonId: lessonId,
+              list: filtered,
+              index: openIdx,
+              onUpdate: function () { paint(); }
+            });
+          }
+        });
+      });
+
       containerEl.querySelectorAll('[data-ex-toggle]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const panel = document.getElementById(btn.dataset.exToggle);
@@ -1087,6 +1173,12 @@
     if (App.SelfStudy && typeof App.SelfStudy.unmount === 'function') {
       try { App.SelfStudy.unmount(); } catch (e) {}
     }
+    if (App.SlideViewer && typeof App.SlideViewer.unmount === 'function') {
+      try { App.SlideViewer.unmount(); } catch (e) {}
+    }
+    if (App.AzotaHub && typeof App.AzotaHub.unmount === 'function') {
+      try { App.AzotaHub.unmount(); } catch (e) {}
+    }
     const chObj = activeTheoryChapter === 2 ? App.CHAPTER2 : App.CHAPTER1;
     const secs = (chObj && chObj.sections) || [];
     const q = theorySearchQuery.trim().toLowerCase();
@@ -1152,6 +1244,7 @@
       html += '  <div class="ss-fs-center">';
       html += '    <div class="segmented-control" role="tablist">';
       html += '      <button class="seg-btn ' + (activeTheoryTab === 'content' ? 'active' : '') + '" data-theory-tab="content">' + App.icon('book', 13) + '<span>Tự học</span></button>';
+      html += '      <button class="seg-btn ' + (activeTheoryTab === 'slides' ? 'active' : '') + '" data-theory-tab="slides">' + App.icon('layers', 13) + '<span>Slide PPT</span></button>';
       html += '      <button class="seg-btn ' + (activeTheoryTab === 'model3d' ? 'active' : '') + '" data-theory-tab="model3d">' + App.icon('cube', 13) + '<span>3D</span></button>';
       html += '      <button class="seg-btn ' + (activeTheoryTab === 'exercises' ? 'active' : '') + '" data-theory-tab="exercises">' + App.icon('target', 13) + '<span>Bài tập</span></button>';
       html += '    </div>';
@@ -1174,7 +1267,7 @@
     html += '  </div>';
     html += '</header>';
 
-    html += '<div class="ss-fs-workspace ' + (activeTheoryTab === 'content' ? 'ss-fs-wide' : '') + '">';
+    html += '<div class="ss-fs-workspace ' + ((activeTheoryTab === 'content' || activeTheoryTab === 'slides') ? 'ss-fs-wide' : '') + '">';
 
     // Main Content
     if (!currentSec) {
@@ -1182,6 +1275,8 @@
     } else if (activeTheoryTab === 'content') {
       // Ultra-Clean Split-Screen Self-Study Canvas (Zero redundant title boxes!)
       html += '<section class="self-study-section tab-panel-enter" id="theory-selfstudy-root"></section>';
+    } else if (activeTheoryTab === 'slides') {
+      html += '<section class="slides-tab-section tab-panel-enter" id="theory-slides-root"></section>';
     } else {
       const isDone = state.completedSections.indexOf(currentSec.id) !== -1;
       const idx = secs.findIndex(function (s) { return s.id === currentSec.id; });
@@ -1236,6 +1331,11 @@
           let fallback = '<div class="theory-blocks">';
           (currentSec.blocks || []).forEach(function (blk) { fallback += renderTheoryBlock(blk); });
           ssRoot.innerHTML = fallback + '</div>';
+        }
+      } else if (activeTheoryTab === 'slides') {
+        const slRoot = document.getElementById('theory-slides-root');
+        if (slRoot && App.SlideViewer && typeof App.SlideViewer.mount === 'function') {
+          App.SlideViewer.mount(slRoot, { lessonId: currentSec.id });
         }
       } else if (activeTheoryTab === 'model3d') {
         const embedRoot = document.getElementById('theory-embed-3d-root');
@@ -1876,8 +1976,9 @@
     const backdrop = document.getElementById('sidebar-backdrop');
     if (mobileOpen && sidebar && backdrop) {
       mobileOpen.addEventListener('click', function () {
-        sidebar.classList.add('open');
-        backdrop.classList.add('open');
+        const isOpen = sidebar.classList.contains('open');
+        sidebar.classList.toggle('open', !isOpen);
+        backdrop.classList.toggle('open', !isOpen);
       });
       const closeMenu = function () {
         sidebar.classList.remove('open');
@@ -1976,6 +2077,10 @@
         }
         if (aiModal && aiModal.classList.contains('open')) closeAiModal();
         if (csOverlay && csOverlay.classList.contains('open')) closeCheatSheet();
+        if (sidebar && sidebar.classList.contains('open')) {
+          sidebar.classList.remove('open');
+          if (backdrop) backdrop.classList.remove('open');
+        }
       }
     });
 

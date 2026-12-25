@@ -1972,6 +1972,53 @@
     return null;
   }
 
+  function renderFocusedProofHTML(pf, activeStepIdx, showAll) {
+    if (!pf || !Array.isArray(pf.steps) || !pf.steps.length) return '';
+    const total = pf.steps.length;
+    const cur = Math.max(0, Math.min(total - 1, activeStepIdx || 0));
+
+    let h = '<div class="ss-proof-slide tab-panel-enter">';
+    h += '  <div class="ss-example-head">';
+    h += '    <span class="tag tag-violet">' + App.icon('sparkles', 12) + '<span>Chứng minh · Bước ' + (showAll ? ('1–' + total) : ((cur + 1) + '/' + total)) + '</span></span>';
+    h += '    <div class="ss-ex-dots">';
+    for (let i = 0; i < total; i++) {
+      h += '      <button type="button" class="ss-ex-dot ' + (!showAll && i === cur ? 'active' : (i < cur ? 'seen' : '')) + '" data-pf-goto="' + i + '" title="Bước ' + (i + 1) + '">' + (i + 1) + '</button>';
+    }
+    h += '      <button type="button" class="ss-ex-all-chip" data-pf-toggle-all="' + (showAll ? '0' : '1') + '">' + (showAll ? 'Từng bước' : 'Tất cả') + '</button>';
+    h += '    </div>';
+    h += '  </div>';
+    h += '  <h4 class="ss-ps-title">' + (pf.title || 'Chứng minh &amp; Cách chứng minh') + '</h4>';
+    if (pf.theorem) {
+      h += '  <div class="ss-ps-theorem"><span class="ss-ps-lbl">Cần chứng minh</span><div>' + pf.theorem + '</div></div>';
+    }
+    if (pf.method) {
+      h += '  <div class="ss-ps-method"><span class="ss-ps-lbl">Cách chứng minh</span><div>' + pf.method + '</div></div>';
+    }
+
+    if (showAll) {
+      h += '  <ol class="ss-steps-list">';
+      pf.steps.forEach(function (st, idx) {
+        h += '    <li class="ss-step-item"><span class="ss-step-num">' + (idx + 1) + '</span><div class="ss-step-body"><div class="ss-step-math">' + st.math + '</div>' + (st.why ? '<div class="ss-step-why"><strong>Vì sao?</strong> ' + st.why + '</div>' : '') + '</div></li>';
+      });
+      h += '  </ol>';
+    } else {
+      const st = pf.steps[cur];
+      h += '  <div class="ss-step-item ss-step-focus tab-panel-enter">';
+      h += '    <span class="ss-step-num">' + (cur + 1) + '</span>';
+      h += '    <div class="ss-step-body">';
+      h += '      <div class="ss-step-math">' + st.math + '</div>';
+      if (st.why) h += '      <div class="ss-step-why"><strong>Vì sao?</strong> ' + st.why + '</div>';
+      h += '    </div>';
+      h += '  </div>';
+    }
+
+    if (pf.examNote) {
+      h += '  <div class="ss-ps-note"><strong>Lưu ý khi trình bày thi:</strong> ' + pf.examNote + '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
   function renderFocusedExampleHTML(ex, activeStepIdx, showAll) {
     if (!ex || !ex.steps.length) {
       return '<div class="readout-box">Thao tác trực tiếp trên mô hình bên phải để quan sát!</div>';
@@ -2097,6 +2144,8 @@
     const exShowAll = {};      // { [unitId]: bool }
     const sgkOpenMap = {};     // { [blkKey]: bool }
     const proofOpenMap = {};   // { [blkKey]: bool }
+    const proofStepMap = {};   // { [unitId]: number }
+    const proofShowAll = {};   // { [unitId]: bool }
 
     function isUnitDone(unitId) {
       return getLessonRecord(sectionObj.id).passedUnits.indexOf(unitId) !== -1;
@@ -2132,6 +2181,10 @@
           blkKey: unit.id + '-b' + bi
         });
       });
+      const proofObj = (App.SELF_STUDY_PROOFS && App.SELF_STUDY_PROOFS[unit.id]) || null;
+      if (proofObj && Array.isArray(proofObj.steps) && proofObj.steps.length) {
+        deck.push({ kind: 'proof', label: 'Chứng minh', proofData: proofObj });
+      }
       if (exPayload && exPayload.steps && exPayload.steps.length) {
         deck.push({ kind: 'example', label: 'Ví dụ', ex: exPayload });
       }
@@ -2182,6 +2235,8 @@
           Boolean(sgkOpenMap[activeCard.blkKey]),
           Boolean(proofOpenMap[activeCard.blkKey])
         );
+      } else if (activeCard.kind === 'proof') {
+        h += renderFocusedProofHTML(activeCard.proofData, proofStepMap[unit.id] || 0, Boolean(proofShowAll[unit.id]));
       } else if (activeCard.kind === 'example') {
         h += renderFocusedExampleHTML(activeCard.ex, exStepMap[unit.id] || 0, Boolean(exShowAll[unit.id]));
       } else if (activeCard.kind === 'check') {
@@ -2190,10 +2245,13 @@
       h += '</div>';
 
       // Clean Slide Navigation Footer
+      const isProofMidStep = activeCard && activeCard.kind === 'proof' && !proofShowAll[unit.id] && ((proofStepMap[unit.id] || 0) < activeCard.proofData.steps.length - 1);
       const isExampleMidStep = activeCard && activeCard.kind === 'example' && !exShowAll[unit.id] && ((exStepMap[unit.id] || 0) < activeCard.ex.steps.length - 1);
       const isLastCard = cardIdx >= deck.length - 1;
       let nextLabel = 'Tiếp theo →';
-      if (isExampleMidStep) {
+      if (isProofMidStep) {
+        nextLabel = 'Bước CM ' + ((proofStepMap[unit.id] || 0) + 2) + ' / ' + activeCard.proofData.steps.length + ' →';
+      } else if (isExampleMidStep) {
         nextLabel = 'Bước ' + ((exStepMap[unit.id] || 0) + 2) + ' / ' + activeCard.ex.steps.length + ' →';
       } else if (isLastCard) {
         nextLabel = stepIdx < units.length - 1 ? ('Qua Chặng ' + (stepIdx + 2) + ' →') : 'Tổng kết & Sơ đồ →';
@@ -2201,7 +2259,9 @@
         nextLabel = 'Chốt câu hỏi →';
       }
 
-      const canGoPrev = cardIdx > 0 || stepIdx > 0 || (activeCard && activeCard.kind === 'example' && !exShowAll[unit.id] && (exStepMap[unit.id] || 0) > 0);
+      const canGoPrev = cardIdx > 0 || stepIdx > 0 ||
+        (activeCard && activeCard.kind === 'proof' && !proofShowAll[unit.id] && (proofStepMap[unit.id] || 0) > 0) ||
+        (activeCard && activeCard.kind === 'example' && !exShowAll[unit.id] && (exStepMap[unit.id] || 0) > 0);
 
       h += '<div class="ss-deck-footer">';
       h += canGoPrev
@@ -2305,6 +2365,15 @@
       const unit = units[stepIdx];
       const deck = buildUnitDeck(unit);
       const activeCard = deck[cardIdx];
+      if (activeCard && activeCard.kind === 'proof' && !proofShowAll[unit.id]) {
+        const curPf = proofStepMap[unit.id] || 0;
+        if (curPf < activeCard.proofData.steps.length - 1) {
+          proofStepMap[unit.id] = curPf + 1;
+          if (App.SoundFX) App.SoundFX.play('pop');
+          updateLeftPaneOnly();
+          return;
+        }
+      }
       if (activeCard && activeCard.kind === 'example' && !exShowAll[unit.id]) {
         const curEx = exStepMap[unit.id] || 0;
         if (curEx < activeCard.ex.steps.length - 1) {
@@ -2332,6 +2401,14 @@
       const unit = units[stepIdx];
       const deck = buildUnitDeck(unit);
       const activeCard = deck[cardIdx];
+      if (activeCard && activeCard.kind === 'proof' && !proofShowAll[unit.id]) {
+        const curPf = proofStepMap[unit.id] || 0;
+        if (curPf > 0) {
+          proofStepMap[unit.id] = curPf - 1;
+          updateLeftPaneOnly();
+          return;
+        }
+      }
       if (activeCard && activeCard.kind === 'example' && !exShowAll[unit.id]) {
         const curEx = exStepMap[unit.id] || 0;
         if (curEx > 0) {
@@ -2408,6 +2485,16 @@
         h += '<div class="theory-blocks">';
         (sectionObj.blocks || []).forEach(function (blk) { h += renderReadAllBlock(blk); });
         h += '</div>';
+        const lessonProofs = units.map(function (u) {
+          return (App.SELF_STUDY_PROOFS && App.SELF_STUDY_PROOFS[u.id]) ? { unit: u, pf: App.SELF_STUDY_PROOFS[u.id] } : null;
+        }).filter(Boolean);
+        if (lessonProofs.length) {
+          h += '<div class="ss-readall-proofs"><h3>Chứng minh &amp; Cách chứng minh chi tiết (' + lessonProofs.length + ' chuyên đề)</h3>';
+          lessonProofs.forEach(function (item) {
+            h += '<div class="ss-readall-proof-box">' + renderFocusedProofHTML(item.pf, 0, true) + '</div>';
+          });
+          h += '</div>';
+        }
         h += '<div class="ss-end-mindmap-section" id="ss-readall-mm-root"></div>';
         h += '</div>';
         containerEl.innerHTML = h + '</div>';
@@ -2592,6 +2679,21 @@
           if (App.SoundFX) App.SoundFX.play('click');
           updateLeftPaneOnly();
         });
+      });
+
+      leftEl.querySelectorAll('[data-pf-goto]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          proofStepMap[unit.id] = Number(b.dataset.pfGoto);
+          proofShowAll[unit.id] = false;
+          if (App.SoundFX) App.SoundFX.play('pop');
+          updateLeftPaneOnly();
+        });
+      });
+
+      const pfTogAll = leftEl.querySelector('[data-pf-toggle-all]');
+      if (pfTogAll) pfTogAll.addEventListener('click', function () {
+        proofShowAll[unit.id] = pfTogAll.dataset.pfToggleAll === '1';
+        updateLeftPaneOnly();
       });
 
       leftEl.querySelectorAll('[data-ex-goto]').forEach(function (b) {

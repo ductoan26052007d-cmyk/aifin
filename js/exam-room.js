@@ -18,9 +18,22 @@
   const MCQ_DURATION_MIN = 45;
 
   const EXAM_CODES = {
-    'exam-2026': 'MATH1404-2026',
-    'exam-mock-1': 'MATH1404-M01',
-    'exam-mock-2': 'MATH1404-M02',
+    'exam-2026': '2025-CHINH-THUC',
+    'exam-mock-1': '2025-M01',
+    'exam-mock-2': '2025-M02',
+    'exam-2025-3': '2025-M03',
+    'exam-2025-4': '2025-M04',
+    'exam-2025-5': '2025-M05',
+    'exam-2025-6': '2025-M06',
+    'exam-2025-7': '2025-M07',
+    'exam-azota-1': 'MH-01',
+    'exam-azota-2': 'MH-02',
+    'exam-azota-3': 'MH-03',
+    'exam-azota-4': 'MH-04',
+    'exam-azota-5': 'MH-05',
+    'exam-azota-6': 'MH-06',
+    'exam-azota-7': 'MH-07',
+    'exam-azota-8': 'MH-08',
     'exam-mcq-30': 'TN-AFIN-2026'
   };
 
@@ -43,6 +56,7 @@
   let rootEl = null;
   let phase = 'lobby'; // 'lobby' | 'active' | 'grading' | 'result'
   let selectedExamId = 'exam-2026';
+  let lobbyTrackFilter = 'all'; // 'all' | '2025' | 'azota-mh' | 'cbt'
   let strictMode = true;
   let essayDeskLayout = 'single'; // 'single' (Toàn màn hình từng câu) | 'split' (Đề trái · Viết phải)
   let preferredEssayEditor = 'draw'; // 'draw' (Viết tay) | 'write' (Soạn chữ) | 'split' | 'preview'
@@ -180,12 +194,14 @@
 
   function getExamCatalog() {
     const essayExams = (App.EXAMS || []).map(function (ex, idx) {
+      const track = ex.examTrack || (String(ex.id || '').indexOf('exam-azota-') === 0 ? 'azota-mh' : '2025');
       return {
         id: ex.id,
         kind: 'essay',
+        track: track,
         featured: idx === 0,
-        code: EXAM_CODES[ex.id] || ('MATH1404-0' + (idx + 1)),
-        badge: ex.badge || 'Đề tự luận 90 phút',
+        code: EXAM_CODES[ex.id] || ((track === 'azota-mh' ? 'MH-' : '2025-') + String(idx + 1).padStart(2, '0')),
+        badge: ex.badge || (track === 'azota-mh' ? 'Bám Đề MH' : 'Cấu trúc 2025'),
         title: ex.title,
         source: ex.source || 'Học phần Hình học Affine và Euclid — ĐHSP TP.HCM',
         description: ex.description || 'Gồm 5 bài tự luận chuẩn cấu trúc, mỗi bài 2,0 điểm.',
@@ -200,6 +216,7 @@
     essayExams.push({
       id: MCQ_EXAM_ID,
       kind: 'mcq',
+      track: 'cbt',
       featured: false,
       code: EXAM_CODES[MCQ_EXAM_ID],
       badge: 'Thi Trắc nghiệm CBT · Phiếu OMR',
@@ -713,7 +730,13 @@
      ========================================================= */
   function renderLobby() {
     const catalog = getExamCatalog();
-    const selected = catalog.find(function (c) { return c.id === selectedExamId; }) || catalog[0];
+    const count2025 = catalog.filter(function (c) { return c.track === '2025'; }).length;
+    const countMh = catalog.filter(function (c) { return c.track === 'azota-mh'; }).length;
+    const countCbt = catalog.filter(function (c) { return c.track === 'cbt'; }).length;
+    const visibleCatalog = lobbyTrackFilter === 'all'
+      ? catalog
+      : catalog.filter(function (c) { return c.track === lobbyTrackFilter; });
+    const selected = visibleCatalog.find(function (c) { return c.id === selectedExamId; }) || catalog.find(function (c) { return c.id === selectedExamId; }) || visibleCatalog[0] || catalog[0];
     selectedExamId = selected.id;
     const profile = loadProfile();
     const history = loadHistory();
@@ -746,18 +769,29 @@
     // Two-column Lobby Body: Exam Picker (Left) + Admission Slip (Right)
     html += '<div class="er-lobby-grid">';
 
-    // Left: Exam Cards
+    // Left: Exam Cards with 2-Track Classification Tabs
     html += '<div class="er-exam-list">';
-    html += '  <div class="er-section-label">1. Chọn Đề Thi Muốn Dự Thi</div>';
-    catalog.forEach(function (ex) {
+    html += '  <div class="er-section-label">1. Chọn Đề Thi Theo Cấu Trúc</div>';
+    html += '  <div class="er-track-tabs" role="tablist" aria-label="Phân loại kho đề">';
+    html += '    <button type="button" class="er-track-tab ' + (lobbyTrackFilter === 'all' ? 'active' : '') + '" data-er-track="all">Tất cả (' + catalog.length + ')</button>';
+    html += '    <button type="button" class="er-track-tab track-2025 ' + (lobbyTrackFilter === '2025' ? 'active' : '') + '" data-er-track="2025">Cấu trúc 2025 (' + count2025 + ')</button>';
+    html += '    <button type="button" class="er-track-tab track-mh ' + (lobbyTrackFilter === 'azota-mh' ? 'active' : '') + '" data-er-track="azota-mh">Theo ảnh Đề MH (' + countMh + ')</button>';
+    html += '    <button type="button" class="er-track-tab track-cbt ' + (lobbyTrackFilter === 'cbt' ? 'active' : '') + '" data-er-track="cbt">Trắc nghiệm CBT (' + countCbt + ')</button>';
+    html += '  </div>';
+    visibleCatalog.forEach(function (ex) {
       const isSel = ex.id === selected.id;
       const best = bestByExam[ex.id];
       const hasHwDraft = ex.kind === 'essay' && App.ExamHandwriting && App.ExamHandwriting.hasAnyInExam(ex.id);
       const hasDraft = (ex.kind === 'essay' && drafts[ex.id] && Object.keys(drafts[ex.id]).some(function (k) { return k !== '_updatedAt' && String(drafts[ex.id][k] || '').trim().length > 0; })) || hasHwDraft;
+      const tagCls = ex.track === 'cbt' ? 'tag-emerald' : (ex.track === 'azota-mh' ? 'tag-amber' : 'tag-cyan');
+      const trackLbl = ex.track === 'cbt' ? 'CBT OMR' : (ex.track === 'azota-mh' ? 'Form Ảnh Đề MH' : 'Form Đề 2025');
 
       html += '<div class="er-exam-card ' + (isSel ? 'selected' : '') + (ex.featured ? ' featured' : '') + '" data-er-pick="' + escapeHtml(ex.id) + '" role="button" tabindex="0">';
       html += '  <div class="er-exam-card-top">';
-      html += '    <span class="tag ' + (ex.kind === 'mcq' ? 'tag-emerald' : (ex.featured ? 'tag-amber' : 'tag-cyan')) + '">' + escapeHtml(ex.badge) + '</span>';
+      html += '    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">';
+      html += '      <span class="tag ' + tagCls + '">' + escapeHtml(ex.badge) + '</span>';
+      html += '      <span class="er-track-chip ' + (ex.track === 'azota-mh' ? 'mh' : (ex.track === 'cbt' ? 'cbt' : 'y25')) + '">' + trackLbl + '</span>';
+      html += '    </div>';
       html += '    <span class="er-exam-code">' + escapeHtml(ex.code) + '</span>';
       html += '  </div>';
       html += '  <h3 class="er-exam-card-title">' + escapeHtml(ex.title) + '</h3>';
@@ -882,8 +916,19 @@
 
     html += '</div>';
     rootEl.innerHTML = html;
+    if (App.renderMath) {
+      try { App.renderMath(rootEl); } catch (e) {}
+    }
 
     // Bind Lobby events
+    rootEl.querySelectorAll('[data-er-track]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        playSfx('click');
+        lobbyTrackFilter = tab.dataset.erTrack || 'all';
+        renderLobby();
+      });
+    });
+
     rootEl.querySelectorAll('[data-er-pick]').forEach(function (card) {
       function pick() {
         playSfx('click');

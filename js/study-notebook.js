@@ -54,6 +54,9 @@
 
   let prefs = loadPrefs();
   let isOpen = false;
+  let barsHidden = false;
+  let openedFullByM = false;
+  let prevModeBeforeM = null;
   let activeKey = 'general';
   let overlayEl = null;
   let drawerEl = null;
@@ -550,6 +553,10 @@
   }
 
   function getContextLessonId() {
+    if (App.SlideViewer && typeof App.SlideViewer.isVisible === 'function' && App.SlideViewer.isVisible()) {
+      const slvLid = App.SlideViewer.getActiveLessonId();
+      if (slvLid) return slvLid;
+    }
     if (App.SelfStudy && typeof App.SelfStudy.getCurrentLessonId === 'function') {
       const id = App.SelfStudy.getCurrentLessonId();
       if (id) return id;
@@ -603,24 +610,39 @@
     });
   }
 
+  function isPptSplitActive() {
+    return isOpen && prefs.mode === 'split' && Boolean(App.SlideViewer && typeof App.SlideViewer.isVisible === 'function' && App.SlideViewer.isVisible());
+  }
+
   function applyModeClasses() {
     if (!overlayEl || !drawerEl) return;
+    const pptSplit = isPptSplitActive();
     overlayEl.classList.toggle('open', isOpen);
     overlayEl.classList.toggle('mode-full', prefs.mode === 'full');
-    overlayEl.classList.toggle('mode-split', prefs.mode === 'split');
+    overlayEl.classList.toggle('mode-split', prefs.mode === 'split' && !pptSplit);
+    overlayEl.classList.toggle('mode-ppt-bottom', pptSplit);
+    overlayEl.classList.toggle('nb-bars-hidden', isOpen && barsHidden);
     overlayEl.setAttribute('aria-hidden', String(!isOpen));
 
     document.body.classList.toggle('nb-is-open', isOpen);
-    document.body.classList.toggle('nb-mode-split', isOpen && prefs.mode === 'split');
+    document.body.classList.toggle('nb-mode-split', isOpen && prefs.mode === 'split' && !pptSplit);
     document.body.classList.toggle('nb-mode-full', isOpen && prefs.mode === 'full');
+    document.body.classList.toggle('nb-ppt-bottom', pptSplit);
 
-    if (isOpen && prefs.mode === 'split' && window.innerWidth > 980) {
+    if (pptSplit) {
+      drawerEl.style.width = '';
+      document.documentElement.style.removeProperty('--nb-split-w');
+    } else if (isOpen && prefs.mode === 'split' && window.innerWidth > 980) {
       const targetW = prefs.splitWidth ? Math.min(window.innerWidth * 0.82, Math.max(440, prefs.splitWidth)) : Math.round(window.innerWidth * 0.50);
       drawerEl.style.width = targetW + 'px';
       document.documentElement.style.setProperty('--nb-split-w', targetW + 'px');
     } else {
       drawerEl.style.width = '';
       document.documentElement.style.removeProperty('--nb-split-w');
+    }
+
+    if (App.SlideViewer && typeof App.SlideViewer.syncNotebookSplit === 'function') {
+      App.SlideViewer.syncNotebookSplit();
     }
   }
 
@@ -684,9 +706,10 @@
       '    <select class="nb-lesson-select" id="nb-lesson-select" title="Chọn bài học để mở vở ghi">' + optHtml + '</select>' +
       '  </div>' +
       '  <div class="nb-header-right">' +
+      '    <button type="button" class="nb-hbtn' + (barsHidden ? ' active' : '') + '" id="nb-hide-bars-btn" title="Ẩn thanh công cụ để rộng vở (H)">Ẩn thanh (H)</button>' +
       '    <button type="button" class="nb-hbtn" id="nb-tone-btn" title="Đổi màu giấy (Giấy kem / Giấy tối)">' + (isDarkPaper ? 'Giấy kem' : 'Giấy tối') + '</button>' +
-      '    <button type="button" class="nb-hbtn' + (prefs.mode === 'full' ? ' active' : '') + '" id="nb-mode-btn" title="Chuyển giữa Chia đôi và Toàn màn hình">' + (prefs.mode === 'full' ? 'Chia đôi' : 'Phóng toàn màn') + '</button>' +
-      '    <button type="button" class="nb-close-btn" id="nb-close-btn" title="Đóng vở ghi (Esc / Alt+N)" aria-label="Đóng vở ghi">×</button>' +
+      '    <button type="button" class="nb-hbtn' + (prefs.mode === 'full' ? ' active' : '') + '" id="nb-mode-btn" title="Chuyển giữa Chia đôi và Toàn màn hình ghi chép (M)">' + (prefs.mode === 'full' ? 'Chia đôi (M)' : 'Toàn màn (M)') + '</button>' +
+      '    <button type="button" class="nb-close-btn" id="nb-close-btn" title="Đóng vở ghi (V / Esc / Alt+N)" aria-label="Đóng vở ghi">×</button>' +
       '  </div>' +
       '</div>' +
 
@@ -733,6 +756,7 @@
       '</div>' +
 
       '<div class="nb-float-dock" id="nb-float-dock" aria-label="Thao tác nhanh Gôm">' +
+      '  <button type="button" class="nb-fab-sub' + (barsHidden ? ' nb-fab-bars-active' : '') + '" id="nb-fab-bars" title="Ẩn / Hiện thanh công cụ vở (H)">' + (barsHidden ? 'Hiện thanh' : 'Ẩn thanh') + '</button>' +
       '  <button type="button" class="nb-fab-gom' + (toolState.tool === 'eraser' ? ' active' : '') + '" id="nb-fab-gom" title="Bật/Tắt nhanh Gôm (E)">Gôm</button>' +
       '  <button type="button" class="nb-fab-sub" id="nb-fab-mode" title="Đổi kiểu gôm">' + (toolState.eraserMode === 'stroke' ? 'Nét' : 'Điểm') + '</button>' +
       '  <button type="button" class="nb-fab-sub" id="nb-fab-undo" title="Hoàn tác (Ctrl+Z)">↺</button>' +
@@ -740,6 +764,10 @@
 
     // Bind Header Controls
     inner.querySelector('#nb-close-btn').addEventListener('click', close);
+    const hideBarsBtn = inner.querySelector('#nb-hide-bars-btn');
+    if (hideBarsBtn) hideBarsBtn.addEventListener('click', function () { toggleBars(); });
+    const fabBarsBtn = inner.querySelector('#nb-fab-bars');
+    if (fabBarsBtn) fabBarsBtn.addEventListener('click', function () { toggleBars(); });
     inner.querySelector('#nb-lesson-select').addEventListener('change', function (e) {
       activeKey = e.target.value;
       renderNotebook();
@@ -751,15 +779,7 @@
       renderNotebook();
     });
     inner.querySelector('#nb-mode-btn').addEventListener('click', function () {
-      prefs.mode = prefs.mode === 'full' ? 'split' : 'full';
-      savePrefs();
-      applyModeClasses();
-      const mb = inner.querySelector('#nb-mode-btn');
-      if (mb) {
-        mb.classList.toggle('active', prefs.mode === 'full');
-        mb.textContent = prefs.mode === 'full' ? 'Chia đôi' : 'Phóng toàn màn';
-      }
-      window.dispatchEvent(new Event('resize'));
+      toggleFullMode(false);
     });
 
     // Bind Canvas & Ink Pipeline
@@ -770,12 +790,8 @@
     const cursorEl = inner.querySelector('#nb-cursor');
     const hintEl = inner.querySelector('#nb-empty-hint');
     const viewportEl = inner.querySelector('#nb-viewport');
-    // Request low-latency desynchronized 2D context for instant stylus ink response
-    let liveCtx = null;
-    try {
-      liveCtx = liveCanvas.getContext('2d', { desynchronized: true });
-    } catch (e) {}
-    if (!liveCtx) liveCtx = liveCanvas.getContext('2d');
+    // Standard GPU-accelerated 2D context (avoids Windows Chromium desynchronized black-screen swapchain bug)
+    const liveCtx = liveCanvas.getContext('2d');
     const inkCtx = inkCanvas.getContext('2d');
 
     function getCurrentPage() {
@@ -806,6 +822,11 @@
     let liveLastMidY = 0;
     let liveCurW = 2.8;
     let liveSegCount = 0;
+    // Cached cursor style & canvas scaling state (zero per-pointermove DOM thrash!)
+    let curStyleKey = '';
+    let liveScaleX = 1;
+    let liveScaleY = 1;
+    let liveColor = '#1842a8';
 
     function scheduleSave() {
       if (saveTimer) clearTimeout(saveTimer);
@@ -877,13 +898,17 @@
       const pg = getCurrentPage();
       const W = (pg && pg.w) || DEFAULT_W;
       const H = (pg && pg.h) || DEFAULT_H;
-      // Smart DPR cap keeps crisp ink while cutting GPU fill-rate overhead in half
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      // Lower DPR cap in PPT split mode cuts GPU fill-rate by ~40% while staying razor crisp!
+      const isPerf = document.body.classList.contains('perf-mode');
+      const isPptBot = Boolean(overlayEl && overlayEl.classList.contains('mode-ppt-bottom'));
+      const dpr = isPerf ? 1.0 : Math.min(window.devicePixelRatio || 1, isPptBot ? 1.3 : 1.6);
       const tW = Math.round(W * dpr), tH = Math.round(H * dpr);
 
       [bgCanvas, inkCanvas, liveCanvas].forEach(function (cv) {
         if (cv.width !== tW || cv.height !== tH) { cv.width = tW; cv.height = tH; }
       });
+      liveScaleX = tW / W;
+      liveScaleY = tH / H;
       sheetEl.style.aspectRatio = W + ' / ' + H;
 
       const bgCtx = bgCanvas.getContext('2d');
@@ -931,8 +956,11 @@
 
     function updateCursor(e, show, forceEraser) {
       if (!cursorEl || !sheetEl) return;
-      if (!show || e.pointerType === 'touch') {
-        cursorEl.classList.remove('visible');
+      if (!show || e.pointerType === 'touch' || (drawing && !forceEraser && toolState.tool !== 'eraser')) {
+        if (curStyleKey !== 'hidden') {
+          cursorEl.classList.remove('visible');
+          curStyleKey = 'hidden';
+        }
         return;
       }
       const r = getCanvasRect();
@@ -940,60 +968,57 @@
       const pg = getCurrentPage();
       const W = (pg && pg.w) || DEFAULT_W;
       const pxScale = (r.width || 1) / W;
+      const inkCol = mapInkColor(toolState.color, isDarkPaper);
+      const styleKey = (isEr ? 'E' : toolState.tool) + '|' + toolState.width + '|' + inkCol + '|' + Math.round(pxScale * 100);
 
       let diam;
-      if (isEr) {
-        diam = Math.round(Math.max(12, Math.min(24, getEraserRadius() * 1.9 * pxScale)));
-        cursorEl.style.background = '';
-        cursorEl.style.borderColor = '';
-      } else if (toolState.tool === 'hi') {
-        diam = Math.round(Math.max(9, Math.min(16, toolState.width * 3.6 * pxScale)));
-        cursorEl.style.background = '';
-        cursorEl.style.borderColor = mapInkColor(toolState.color, isDarkPaper);
-      } else if (toolState.tool === 'line' || toolState.tool === 'arrow') {
-        diam = 7;
-        cursorEl.style.background = 'transparent';
-        cursorEl.style.borderColor = mapInkColor(toolState.color, isDarkPaper);
-      } else {
-        // Ultra-crisp tiny gel-pen nib dot before writing!
-        diam = Math.round(Math.max(4, Math.min(7, toolState.width * 1.9 * pxScale)));
-        cursorEl.style.background = mapInkColor(toolState.color, isDarkPaper);
-        cursorEl.style.borderColor = 'rgba(255, 255, 255, 0.85)';
-      }
+      if (isEr) diam = Math.round(Math.max(12, Math.min(24, getEraserRadius() * 1.9 * pxScale)));
+      else if (toolState.tool === 'hi') diam = Math.round(Math.max(9, Math.min(16, toolState.width * 3.6 * pxScale)));
+      else if (toolState.tool === 'line' || toolState.tool === 'arrow') diam = 7;
+      else diam = Math.round(Math.max(4, Math.min(7, toolState.width * 1.9 * pxScale)));
 
-      cursorEl.style.width = diam + 'px';
-      cursorEl.style.height = diam + 'px';
+      if (styleKey !== curStyleKey) {
+        curStyleKey = styleKey;
+        cursorEl.style.width = diam + 'px';
+        cursorEl.style.height = diam + 'px';
+        if (isEr || toolState.tool === 'hi') {
+          cursorEl.style.background = '';
+          cursorEl.style.borderColor = isEr ? '' : inkCol;
+        } else if (toolState.tool === 'line' || toolState.tool === 'arrow') {
+          cursorEl.style.background = 'transparent';
+          cursorEl.style.borderColor = inkCol;
+        } else {
+          cursorEl.style.background = inkCol;
+          cursorEl.style.borderColor = 'rgba(255, 255, 255, 0.85)';
+        }
+        cursorEl.classList.toggle('is-eraser', isEr);
+        cursorEl.classList.toggle('is-nib', !isEr && (toolState.tool === 'pen' || toolState.tool === 'fine'));
+        cursorEl.classList.toggle('is-hi', !isEr && toolState.tool === 'hi');
+        cursorEl.classList.add('visible');
+      }
       cursorEl.style.transform = 'translate3d(' + (e.clientX - r.left - diam * 0.5) + 'px,' + (e.clientY - r.top - diam * 0.5) + 'px,0)';
-      cursorEl.classList.toggle('is-eraser', isEr);
-      cursorEl.classList.toggle('is-nib', !isEr && (toolState.tool === 'pen' || toolState.tool === 'fine'));
-      cursorEl.classList.toggle('is-hi', !isEr && toolState.tool === 'hi');
-      cursorEl.classList.add('visible');
     }
 
     function drawLiveDot(pt, st) {
-      const pg = getCurrentPage();
-      const W = (pg && pg.w) || DEFAULT_W, H = (pg && pg.h) || DEFAULT_H;
-      const sx = liveCanvas.width / W, sy = liveCanvas.height / H;
       const baseW = st.w || 2.8;
       liveCurW = baseW * (st.t === 'fine' ? 0.92 : (0.52 + 0.66 * (pt.p || 0.55)));
       liveLastMidX = pt.x;
       liveLastMidY = pt.y;
       liveSegCount = 0;
+      liveColor = mapInkColor(st.c || '#1842a8', isDarkPaper);
 
-      liveCtx.save();
-      liveCtx.setTransform(sx, 0, 0, sy, 0, 0);
-      liveCtx.fillStyle = mapInkColor(st.c || '#1842a8', isDarkPaper);
+      liveCtx.setTransform(liveScaleX, 0, 0, liveScaleY, 0, 0);
+      liveCtx.fillStyle = liveColor;
+      liveCtx.lineCap = 'round';
+      liveCtx.lineJoin = 'round';
+      liveCtx.strokeStyle = liveColor;
       liveCtx.beginPath();
       liveCtx.arc(pt.x, pt.y, Math.max(0.85, liveCurW * 0.5), 0, Math.PI * 2);
       liveCtx.fill();
-      liveCtx.restore();
     }
 
-    /* O(1) immediate incremental segment draw — zero full-stroke clear, zero RAF lag! */
+    /* Ultra-fast O(1) immediate draw (transform & strokeStyle pre-bound outside loop!) */
     function drawIncrementalLiveSegment(cx, cy, cp, nx, ny, st) {
-      const pg = getCurrentPage();
-      const W = (pg && pg.w) || DEFAULT_W, H = (pg && pg.h) || DEFAULT_H;
-      const sx = liveCanvas.width / W, sy = liveCanvas.height / H;
       const baseW = st.w || 2.8;
       const midX = (cx + nx) * 0.5;
       const midY = (cy + ny) * 0.5;
@@ -1002,17 +1027,11 @@
         : Math.max(0.85, baseW * (0.50 + 0.68 * (cp || 0.55)));
       liveCurW = liveCurW * 0.62 + targetW * 0.38;
 
-      liveCtx.save();
-      liveCtx.setTransform(sx, 0, 0, sy, 0, 0);
-      liveCtx.strokeStyle = mapInkColor(st.c || '#1842a8', isDarkPaper);
-      liveCtx.lineCap = 'round';
-      liveCtx.lineJoin = 'round';
       liveCtx.lineWidth = liveCurW;
       liveCtx.beginPath();
       liveCtx.moveTo(liveLastMidX, liveLastMidY);
       liveCtx.quadraticCurveTo(cx, cy, midX, midY);
       liveCtx.stroke();
-      liveCtx.restore();
 
       liveLastMidX = midX;
       liveLastMidY = midY;
@@ -1032,7 +1051,26 @@
           liveCtx.save();
           liveCtx.setTransform(1, 0, 0, 1, 0, 0);
           liveCtx.scale(liveCanvas.width / W, liveCanvas.height / H);
-          drawStroke(liveCtx, liveStroke, isDarkPaper);
+          if (liveStroke.t === 'erase') {
+            // Show subtle translucent red erase trail on live overlay (never destination-out on empty live canvas)
+            liveCtx.strokeStyle = 'rgba(240, 77, 88, 0.32)';
+            liveCtx.fillStyle = 'rgba(240, 77, 88, 0.32)';
+            liveCtx.lineCap = 'round';
+            liveCtx.lineJoin = 'round';
+            liveCtx.lineWidth = liveStroke.w || 18;
+            const ePts = liveStroke.p;
+            const en = Math.floor(ePts.length / 3);
+            if (en === 1) {
+              liveCtx.beginPath();
+              liveCtx.arc(ePts[0], ePts[1], (liveStroke.w || 18) * 0.5, 0, Math.PI * 2);
+              liveCtx.fill();
+            } else if (en >= 2) {
+              traceSmoothMidpointPath(liveCtx, ePts, en);
+              liveCtx.stroke();
+            }
+          } else {
+            drawStroke(liveCtx, liveStroke, isDarkPaper);
+          }
           liveCtx.restore();
         }
       });
@@ -1097,9 +1135,17 @@
     }
 
     function onPointerMove(e) {
-      updateCursor(e, true, strokeEraserActive);
-      if (!drawing || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      if (!drawing || (activePointerId !== null && e.pointerId !== activePointerId)) {
+        updateCursor(e, true, strokeEraserActive);
+        return;
+      }
       e.preventDefault();
+      if (strokeEraserActive || (liveStroke && liveStroke.t === 'erase')) {
+        updateCursor(e, true, true);
+      } else if (curStyleKey !== 'hidden') {
+        cursorEl.classList.remove('visible');
+        curStyleKey = 'hidden';
+      }
 
       const evs = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
       const listEv = evs && evs.length ? evs : [e];
@@ -1118,17 +1164,24 @@
       const isFastInk = liveStroke.t === 'pen' || liveStroke.t === 'fine';
       let appended = false;
 
+      if (isFastInk) {
+        liveCtx.setTransform(liveScaleX, 0, 0, liveScaleY, 0, 0);
+        liveCtx.strokeStyle = liveColor;
+        liveCtx.lineCap = 'round';
+        liveCtx.lineJoin = 'round';
+      }
+
       for (let i = 0; i < listEv.length; i++) {
         const pt = toLogical(listEv[i]);
         const len = pts.length;
         const lx = pts[len - 3], ly = pts[len - 2];
-        const dist = Math.hypot(pt.x - lx, pt.y - ly);
-        if (dist < 0.35 && (isFastInk || liveStroke.t === 'hi' || liveStroke.t === 'erase')) {
+        const dx = pt.x - lx, dy = pt.y - ly;
+        if (dx * dx + dy * dy < 0.16 && (isFastInk || liveStroke.t === 'hi' || liveStroke.t === 'erase')) {
           continue;
         }
-        // Very light adaptive smoothing so ink sticks tightly to the stylus tip!
-        const sx = isFastInk ? (lx * 0.10 + pt.x * 0.90) : pt.x;
-        const sy = isFastInk ? (ly * 0.10 + pt.y * 0.90) : pt.y;
+        // Ultra-snappy tracking: 96% raw pointer tip for zero rubber-band lag!
+        const sx = isFastInk ? (lx * 0.04 + pt.x * 0.96) : pt.x;
+        const sy = isFastInk ? (ly * 0.04 + pt.y * 0.96) : pt.y;
         const rx = Math.round(sx * 10) / 10;
         const ry = Math.round(sy * 10) / 10;
         if (isFastInk && len >= 3) {
@@ -1359,6 +1412,9 @@
       } else if (e.key === 'b' || e.key === 'B') {
         e.preventDefault();
         setTool('pen');
+      } else if (!e.ctrlKey && !e.altKey && !e.metaKey && (e.key === 'h' || e.key === 'H')) {
+        e.preventDefault();
+        toggleBars();
       }
     }
 
@@ -1404,20 +1460,55 @@
     buildOverlay();
     opts = opts || {};
     if (opts.mode === 'full' || opts.mode === 'split') {
+      if (opts.transientMode) prevModeBeforeM = prefs.mode;
       prefs.mode = opts.mode;
-      savePrefs();
+      if (!opts.transientMode) savePrefs();
+    } else if (App.SlideViewer && typeof App.SlideViewer.isVisible === 'function' && App.SlideViewer.isVisible()) {
+      prefs.mode = 'split';
     }
     activeKey = lessonId || getContextLessonId();
     isOpen = true;
     applyModeClasses();
     renderNotebook();
     syncTriggerBadges(activeKey);
+    requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
     if (App.SoundFX) App.SoundFX.play('click');
+  }
+
+  function syncBarsUI() {
+    if (!overlayEl) return;
+    overlayEl.classList.toggle('nb-bars-hidden', isOpen && barsHidden);
+    const hb = overlayEl.querySelector('#nb-hide-bars-btn');
+    if (hb) {
+      hb.classList.toggle('active', barsHidden);
+      hb.textContent = barsHidden ? 'Hiện thanh (H)' : 'Ẩn thanh (H)';
+    }
+    const fb = overlayEl.querySelector('#nb-fab-bars');
+    if (fb) {
+      fb.classList.toggle('nb-fab-bars-active', barsHidden);
+      fb.textContent = barsHidden ? 'Hiện thanh' : 'Ẩn thanh';
+    }
+  }
+
+  function toggleBars(forceVal) {
+    barsHidden = typeof forceVal === 'boolean' ? forceVal : !barsHidden;
+    syncBarsUI();
+    requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
+    if (barsHidden && App.showToast) {
+      App.showToast('Đã ẩn thanh công cụ — nhấn H hoặc nút Hiện thanh góc dưới phải để mở lại');
+    }
+    return barsHidden;
   }
 
   function close() {
     if (!isOpen) return;
     isOpen = false;
+    barsHidden = false;
+    if (openedFullByM && prevModeBeforeM) {
+      prefs.mode = prevModeBeforeM;
+    }
+    prevModeBeforeM = null;
+    openedFullByM = false;
     cleanupStrokeListeners();
     applyModeClasses();
     syncTriggerBadges();
@@ -1428,16 +1519,48 @@
     if (isOpen && (!lessonId || lessonId === activeKey)) {
       close();
     } else {
+      openedFullByM = false;
       open(lessonId);
     }
+  }
+
+  function toggleFullMode(fromHotkey) {
+    if (!isOpen) {
+      openedFullByM = Boolean(fromHotkey);
+      open(undefined, { mode: 'full', transientMode: Boolean(fromHotkey) });
+      return;
+    }
+    if (fromHotkey && prefs.mode === 'full' && openedFullByM) {
+      close();
+      return;
+    }
+    openedFullByM = false;
+    prefs.mode = prefs.mode === 'full' ? 'split' : 'full';
+    savePrefs();
+    applyModeClasses();
+    const mb = overlayEl && overlayEl.querySelector('#nb-mode-btn');
+    if (mb) {
+      mb.classList.toggle('active', prefs.mode === 'full');
+      mb.textContent = prefs.mode === 'full' ? 'Chia đôi (M)' : 'Toàn màn (M)';
+    }
+    requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
   }
 
   function bindGlobalShortcuts() {
     if (keydownHandlerBound) return;
     keydownHandlerBound = function (e) {
+      const tgt = e.target;
+      const tag = (tgt && tgt.tagName) ? tgt.tagName.toUpperCase() : '';
+      const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(tgt && tgt.isContentEditable);
       if (e.altKey && (e.key === 'n' || e.key === 'N')) {
         e.preventDefault();
         toggle();
+      } else if (!isEditable && !e.ctrlKey && !e.altKey && !e.metaKey && (e.key === 'v' || e.key === 'V')) {
+        e.preventDefault();
+        toggle();
+      } else if (!isEditable && !e.ctrlKey && !e.altKey && !e.metaKey && (e.key === 'm' || e.key === 'M')) {
+        e.preventDefault();
+        toggleFullMode(true);
       } else if (e.key === 'Escape' && isOpen) {
         e.preventDefault();
         close();
@@ -1462,6 +1585,9 @@
     open: open,
     close: close,
     toggle: toggle,
+    toggleFullMode: toggleFullMode,
+    toggleBars: toggleBars,
+    isBarsHidden: function () { return barsHidden; },
     isOpen: function () { return isOpen; },
     syncTriggerBadges: syncTriggerBadges,
     getNoteStats: getNoteStats,

@@ -263,15 +263,21 @@
   }
 
   /* ---------- Paper Background & Calligraphic Stroke Rendering ---------- */
-  function drawPaperBackground(ctx, pattern, isDimPaper, logicalW, logicalH) {
+  function isDimPaperMode(mode) {
+    return mode === true || mode === 'dim';
+  }
+
+  function drawPaperBackground(ctx, pattern, paperMode, logicalW, logicalH) {
     const W = logicalW || DEFAULT_W;
     const H = logicalH || DEFAULT_H;
+    const isDimPaper = isDimPaperMode(paperMode);
+    const isBrightPaper = paperMode === 'bright';
     ctx.save();
-    ctx.fillStyle = isDimPaper ? '#1c2028' : '#fcfaf3';
+    ctx.fillStyle = isDimPaper ? '#1c2028' : (isBrightPaper ? '#ffffff' : '#fcfaf3');
     ctx.fillRect(0, 0, W, H);
 
     if (pattern === 'lined') {
-      ctx.strokeStyle = isDimPaper ? 'rgba(226, 232, 240, 0.11)' : 'rgba(92, 126, 180, 0.27)';
+      ctx.strokeStyle = isDimPaper ? 'rgba(226, 232, 240, 0.11)' : (isBrightPaper ? 'rgba(68, 124, 214, 0.26)' : 'rgba(92, 126, 180, 0.27)');
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let y = LINE_STEP; y < H; y += LINE_STEP) {
@@ -280,7 +286,7 @@
       }
       ctx.stroke();
 
-      ctx.strokeStyle = isDimPaper ? 'rgba(248, 113, 113, 0.28)' : 'rgba(212, 82, 82, 0.38)';
+      ctx.strokeStyle = isDimPaper ? 'rgba(248, 113, 113, 0.28)' : (isBrightPaper ? 'rgba(220, 62, 62, 0.44)' : 'rgba(212, 82, 82, 0.38)');
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(MARGIN_X + 0.5, 0);
@@ -288,7 +294,7 @@
       ctx.stroke();
     } else if (pattern === 'grid') {
       const step = 28;
-      ctx.strokeStyle = isDimPaper ? 'rgba(148, 163, 184, 0.13)' : 'rgba(92, 126, 180, 0.21)';
+      ctx.strokeStyle = isDimPaper ? 'rgba(148, 163, 184, 0.13)' : (isBrightPaper ? 'rgba(68, 124, 214, 0.22)' : 'rgba(92, 126, 180, 0.21)');
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = step; x < W; x += step) {
@@ -301,7 +307,7 @@
       }
       ctx.stroke();
 
-      ctx.strokeStyle = isDimPaper ? 'rgba(248, 113, 113, 0.22)' : 'rgba(212, 82, 82, 0.28)';
+      ctx.strokeStyle = isDimPaper ? 'rgba(248, 113, 113, 0.22)' : (isBrightPaper ? 'rgba(220, 62, 62, 0.34)' : 'rgba(212, 82, 82, 0.28)');
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(MARGIN_X + 0.5, 0);
@@ -309,7 +315,7 @@
       ctx.stroke();
     } else if (pattern === 'dots') {
       const step = 28;
-      ctx.fillStyle = isDimPaper ? 'rgba(165, 180, 202, 0.26)' : 'rgba(92, 126, 180, 0.38)';
+      ctx.fillStyle = isDimPaper ? 'rgba(165, 180, 202, 0.26)' : (isBrightPaper ? 'rgba(68, 124, 214, 0.42)' : 'rgba(92, 126, 180, 0.38)');
       for (let y = step; y < H; y += step) {
         for (let x = step; x < W; x += step) {
           ctx.fillRect(x - 0.8, y - 0.8, 1.8, 1.8);
@@ -540,7 +546,7 @@
   }
 
   /* ---------- Render Full Page Snapshot (for Grading Room & PNG Download) ---------- */
-  function renderPageToDataUrl(page, isDimPaper) {
+  function renderPageToDataUrl(page, paperMode) {
     const dims = getPageDims(page);
     const dpr = 1.5; // Crisp high-res proof snapshot for grading & PNG export
     const off = document.createElement('canvas');
@@ -549,18 +555,18 @@
     const ctx = off.getContext('2d');
     ctx.save();
     ctx.scale(dpr, dpr);
-    drawPaperBackground(ctx, (page && page.paper) || 'lined', Boolean(isDimPaper), dims.w, dims.h);
+    drawPaperBackground(ctx, (page && page.paper) || 'lined', paperMode, dims.w, dims.h);
     ctx.restore();
 
     const ink = document.createElement('canvas');
     ink.width = off.width;
     ink.height = off.height;
-    redrawBakedCanvas(ink, (page && page.strokes) || [], Boolean(isDimPaper), dims.w, dims.h);
+    redrawBakedCanvas(ink, (page && page.strokes) || [], isDimPaperMode(paperMode), dims.w, dims.h);
     ctx.drawImage(ink, 0, 0);
     return off.toDataURL('image/png');
   }
 
-  function getProblemPageSnapshots(examId, probNum, isDimPaper) {
+  function getProblemPageSnapshots(examId, probNum, paperMode) {
     const all = loadAll();
     const exam = all[examId];
     if (!exam || !exam[probNum] || !Array.isArray(exam[probNum].pages)) return [];
@@ -571,7 +577,7 @@
         snaps.push({
           pageNum: idx + 1,
           strokes: inkCount,
-          dataUrl: renderPageToDataUrl(pg, Boolean(isDimPaper))
+          dataUrl: renderPageToDataUrl(pg, paperMode)
         });
       }
     });
@@ -700,7 +706,10 @@
     const examId = opts.examId;
     const probNum = opts.probNum;
     const onChange = typeof opts.onChange === 'function' ? opts.onChange : function () {};
-    const getDimPaper = typeof opts.isDimPaper === 'function' ? opts.isDimPaper : function () { return false; };
+    const getPaperMode = typeof opts.getPaperTone === 'function'
+      ? opts.getPaperTone
+      : function () { return (typeof opts.isDimPaper === 'function' && opts.isDimPaper()) ? 'dim' : 'cream'; };
+    const getDimPaper = function () { return isDimPaperMode(getPaperMode()); };
 
     let activePageIdx = Math.max(0, opts.pageIdx || 0);
     let doc = getProblemDoc(examId, probNum);
@@ -824,7 +833,8 @@
 
     function refreshAllCanvas() {
       if (!bgCanvas || !inkCanvas || !liveCanvas) return;
-      const isDim = Boolean(getDimPaper());
+      const paperMode = getPaperMode();
+      const isDim = isDimPaperMode(paperMode);
       const dims = getLogicalDims();
       const dpr = Math.min(window.devicePixelRatio || 1, 2.25);
       const targetW = Math.round(dims.w * dpr);
@@ -840,13 +850,14 @@
       if (sheetEl) {
         sheetEl.style.aspectRatio = dims.w + ' / ' + dims.h;
         sheetEl.setAttribute('data-paper', (getCurrentPage() && getCurrentPage().paper) || 'lined');
+        sheetEl.setAttribute('data-tone', paperMode === 'bright' ? 'bright' : (isDim ? 'dim' : 'cream'));
       }
 
       const bgCtx = bgCanvas.getContext('2d');
       bgCtx.save();
       bgCtx.setTransform(1, 0, 0, 1, 0, 0);
       bgCtx.scale(targetW / dims.w, targetH / dims.h);
-      drawPaperBackground(bgCtx, (getCurrentPage() && getCurrentPage().paper) || 'lined', isDim, dims.w, dims.h);
+      drawPaperBackground(bgCtx, (getCurrentPage() && getCurrentPage().paper) || 'lined', paperMode, dims.w, dims.h);
       bgCtx.restore();
 
       redrawBakedCanvas(inkCanvas, (getCurrentPage() && getCurrentPage().strokes) || [], isDim, dims.w, dims.h);

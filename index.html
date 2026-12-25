@@ -20,37 +20,105 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Nordic Christmas Aurora & Geometric Snowflake Background -->
+  <!-- Nordic Christmas Aurora, Starry Sky & Alpine Pine Forest Backdrop -->
   <div class="bg-observatory" aria-hidden="true">
     <div class="bg-glow bg-glow-gold"></div>
     <div class="bg-glow bg-glow-jade"></div>
     <div class="bg-glow bg-glow-crimson"></div>
-    <svg class="noel-geometry-watermark" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <g fill="none" stroke="currentColor" stroke-width="1.1">
-        <!-- Large Geometric Snowflake Star Top-Right -->
-        <g transform="translate(1190, 210)" opacity="0.52">
-          <circle cx="0" cy="0" r="145" stroke-dasharray="3 7" opacity="0.45" />
-          <circle cx="0" cy="0" r="86" opacity="0.35" />
-          <line x1="-130" y1="0" x2="130" y2="0" />
-          <line x1="0" y1="-130" x2="0" y2="130" />
-          <line x1="-92" y1="-92" x2="92" y2="92" />
-          <line x1="-92" y1="92" x2="92" y2="-92" />
-          <polygon points="0,-54 16,-16 54,0 16,16 0,54 -16,16 -54,0 -16,-16" opacity="0.7" />
+    <!-- Drifting Northern Lights / Aurora Borealis Ribbons -->
+    <div class="aurora-layer">
+      <div class="aurora-ribbon aurora-ribbon-1"></div>
+      <div class="aurora-ribbon aurora-ribbon-2"></div>
+    </div>
+    <!-- Twinkling Starfield, Winter Moon & Geometric Bethlehem Star -->
+    <svg class="winter-sky-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.95" />
+          <stop offset="45%" stop-color="#f8cf6e" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#f8cf6e" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffeaa7" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#f8cf6e" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <!-- Glowing Winter Moon (Upper Right) -->
+      <g class="sky-moon" transform="translate(1248, 138)">
+        <circle cx="0" cy="0" r="108" fill="url(#moonHalo)" />
+        <circle cx="0" cy="0" r="34" fill="#fff3c9" opacity="0.92" />
+        <circle cx="11" cy="-8" r="29" fill="#081a20" class="moon-cutout" opacity="0.86" />
+      </g>
+      <!-- Subtle Geometric Snowflake Mandala -->
+      <g class="sky-mandala" transform="translate(1248, 138)" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.22">
+        <circle cx="0" cy="0" r="132" stroke-dasharray="3 8" />
+        <line x1="-112" y1="0" x2="112" y2="0" />
+        <line x1="0" y1="-112" x2="0" y2="112" />
+        <line x1="-79" y1="-79" x2="79" y2="79" />
+        <line x1="-79" y1="79" x2="79" y2="-79" />
+      </g>
+      <!-- Twinkling Stars -->
+      <g class="sky-stars">
+        <circle class="twinkle t1" cx="180" cy="96" r="1.8" /><circle class="twinkle t2" cx="315" cy="148" r="1.4" />
+        <circle class="twinkle t3" cx="445" cy="72" r="2.1" /><circle class="twinkle t4" cx="560" cy="182" r="1.3" />
+        <circle class="twinkle t2" cx="690" cy="64" r="1.9" /><circle class="twinkle t1" cx="812" cy="134" r="1.5" />
+        <circle class="twinkle t3" cx="930" cy="84" r="2.2" /><circle class="twinkle t4" cx="1040" cy="196" r="1.4" />
+        <circle class="twinkle t1" cx="1120" cy="78" r="1.7" /><circle class="twinkle t3" cx="1365" cy="240" r="1.9" />
+        <circle class="twinkle t2" cx="258" cy="262" r="1.6" /><circle class="twinkle t4" cx="490" cy="308" r="1.5" />
+        <circle class="twinkle t1" cx="760" cy="272" r="1.6" /><circle class="twinkle t3" cx="980" cy="322" r="1.7" />
+        <circle class="twinkle t2" cx="1320" cy="368" r="1.5" /><circle class="twinkle t4" cx="115" cy="318" r="1.8" />
+        <!-- Sparkling 4-Point Stars -->
+        <g class="twinkle-star t1" transform="translate(612, 118)">
+          <circle cx="0" cy="0" r="14" fill="url(#starHalo)" />
+          <path d="M0,-11 L2.2,-2.2 L11,0 L2.2,2.2 L0,11 L-2.2,2.2 L-11,0 L-2.2,-2.2 Z" fill="#fff5cf" />
         </g>
-        <!-- Subtle Winter Pine Silhouettes Bottom-Right -->
-        <g opacity="0.32" transform="translate(1060, 900)">
-          <polygon points="0,0 70,-170 140,0" />
-          <polygon points="15,-85 70,-215 125,-85" />
-          <polygon points="120,0 205,-220 290,0" />
-          <polygon points="140,-110 205,-275 270,-110" />
+        <g class="twinkle-star t3" transform="translate(1078, 128)">
+          <circle cx="0" cy="0" r="11" fill="url(#starHalo)" />
+          <path d="M0,-8 L1.7,-1.7 L8,0 L1.7,1.7 L0,8 L-1.7,1.7 L-8,0 L-1.7,-1.7 Z" fill="#fff5cf" />
         </g>
-        <!-- Small Geometric Crystal Left -->
-        <g transform="translate(340, 720)" opacity="0.34">
-          <line x1="-46" y1="0" x2="46" y2="0" />
-          <line x1="0" y1="-46" x2="0" y2="46" />
-          <line x1="-32" y1="-32" x2="32" y2="32" />
-          <line x1="-32" y1="32" x2="32" y2="-32" />
+        <g class="twinkle-star t2" transform="translate(362, 206)">
+          <circle cx="0" cy="0" r="9" fill="url(#starHalo)" />
+          <path d="M0,-6.5 L1.3,-1.3 L6.5,0 L1.3,1.3 L0,6.5 L-1.3,1.3 L-6.5,0 L-1.3,-1.3 Z" fill="#d8fff9" />
         </g>
+      </g>
+    </svg>
+    <!-- Layered Snow-Dusted Pine Forest Horizon & Warm Cozy Cabin Lights -->
+    <svg class="winter-horizon-svg" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Distant Snowy Hills -->
+      <path class="hill-far" d="M0,185 Q180,108 380,162 T780,140 T1180,152 T1440,124 L1440,240 L0,240 Z" />
+      <path class="hill-snow-cap" d="M0,185 Q180,108 380,162 T780,140 T1180,152 T1440,124 L1440,136 Q1180,162 780,150 T380,172 Q180,120 0,196 Z" />
+      <!-- Midground Evergreen Ridge -->
+      <g class="pine-forest-far">
+        <polygon points="48,240 82,126 116,240" /><polygon points="104,240 132,148 160,240" />
+        <polygon points="196,240 232,118 268,240" /><polygon points="248,240 278,150 308,240" />
+        <polygon points="354,240 390,134 426,240" /><polygon points="502,240 532,146 562,240" />
+        <polygon points="628,240 666,116 704,240" /><polygon points="690,240 722,142 754,240" />
+        <polygon points="846,240 878,136 910,240" /><polygon points="962,240 1002,112 1042,240" />
+        <polygon points="1028,240 1064,132 1100,240" /><polygon points="1116,240 1152,118 1188,240" />
+        <polygon points="1182,240 1222,94 1262,240" /><polygon points="1248,240 1290,120 1332,240" />
+        <polygon points="1318,240 1362,102 1406,240" /><polygon points="1378,240 1416,134 1454,240" />
+      </g>
+      <!-- Cozy Alpine Chalet Silhouette & Warm Glowing Windows -->
+      <g class="cabin-group" transform="translate(1078, 174)">
+        <polygon class="cabin-body" points="0,34 0,66 44,66 44,34 22,14" />
+        <polygon class="cabin-roof-snow" points="-6,36 22,10 50,36 44,39 22,19 -2,39" />
+        <rect class="cabin-win" x="9" y="38" width="9" height="10" rx="1.5" />
+        <rect class="cabin-win" x="26" y="38" width="9" height="10" rx="1.5" />
+        <rect class="cabin-win" x="18" y="25" width="7" height="6" rx="1" />
+      </g>
+      <!-- Near Foreground Snow Bank & Layered Pines -->
+      <path class="hill-near" d="M0,208 Q260,180 540,214 T1060,206 T1440,192 L1440,240 L0,240 Z" />
+      <g class="pine-forest-near">
+        <polygon points="1256,240 1304,116 1352,240" />
+        <polygon points="1264,186 1304,92 1344,186" />
+        <polygon points="1340,240 1388,136 1436,240" />
+        <polygon points="28,240 72,142 116,240" />
+        <polygon points="-14,240 28,158 70,240" />
+      </g>
+      <!-- Tiny Snow Caps on Hero Foreground Trees -->
+      <g class="pine-snow-caps">
+        <polygon points="1282,146 1304,92 1326,146 1314,142 1304,149 1294,142" />
+        <polygon points="52,188 72,142 92,188 82,184 72,190 62,184" />
       </g>
     </svg>
   </div>
@@ -153,6 +221,14 @@
           <span class="nav-label">Trắc nghiệm</span>
         </button>
 
+        <button class="nav-item" data-view="azota">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+          </span>
+          <span class="nav-label">Bài tập Azota</span>
+          <span class="nav-count" id="nav-azota-count">17</span>
+        </button>
+
         <button class="nav-item" data-view="exams">
           <span class="nav-icon">
             <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -199,21 +275,35 @@
       <!-- Festive Minimalist Topbar with Subtle String-Light Garland -->
       <header class="topbar">
         <div class="noel-garland" aria-hidden="true">
-          <span class="garland-bulb b-gold"></span>
-          <span class="garland-bulb b-red"></span>
-          <span class="garland-bulb b-green"></span>
-          <span class="garland-bulb b-ice"></span>
-          <span class="garland-bulb b-gold"></span>
-          <span class="garland-bulb b-red"></span>
-          <span class="garland-bulb b-green"></span>
-          <span class="garland-bulb b-ice"></span>
-          <span class="garland-bulb b-gold"></span>
-          <span class="garland-bulb b-red"></span>
-          <span class="garland-bulb b-green"></span>
-          <span class="garland-bulb b-ice"></span>
+          <svg class="noel-garland-svg" viewBox="0 0 1200 22" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="garland-wire" d="M0,2 Q100,18 200,2 T400,2 T600,2 T800,2 T1000,2 T1200,2" fill="none" />
+            <path class="garland-pine" d="M0,2 Q100,20 200,2 T400,2 T600,2 T800,2 T1000,2 T1200,2" fill="none" />
+            <!-- Holly Berries & Gold Swag Bows -->
+            <g class="garland-holly" transform="translate(200, 4)">
+              <circle cx="-4" cy="1" r="2.2" fill="#f04d58" /><circle cx="4" cy="1" r="2.2" fill="#f04d58" /><circle cx="0" cy="-2" r="2.2" fill="#f8cf6e" />
+            </g>
+            <g class="garland-holly" transform="translate(600, 4)">
+              <circle cx="-4" cy="1" r="2.2" fill="#f04d58" /><circle cx="4" cy="1" r="2.2" fill="#f04d58" /><circle cx="0" cy="-2" r="2.2" fill="#f8cf6e" />
+            </g>
+            <g class="garland-holly" transform="translate(1000, 4)">
+              <circle cx="-4" cy="1" r="2.2" fill="#f04d58" /><circle cx="4" cy="1" r="2.2" fill="#f04d58" /><circle cx="0" cy="-2" r="2.2" fill="#f8cf6e" />
+            </g>
+          </svg>
+          <span class="garland-bulb b-gold" style="left:4%"></span>
+          <span class="garland-bulb b-red" style="left:11%"></span>
+          <span class="garland-bulb b-green" style="left:19%"></span>
+          <span class="garland-bulb b-ice" style="left:27%"></span>
+          <span class="garland-bulb b-gold" style="left:36%"></span>
+          <span class="garland-bulb b-red" style="left:44%"></span>
+          <span class="garland-bulb b-green" style="left:53%"></span>
+          <span class="garland-bulb b-gold" style="left:62%"></span>
+          <span class="garland-bulb b-ice" style="left:70%"></span>
+          <span class="garland-bulb b-red" style="left:78%"></span>
+          <span class="garland-bulb b-gold" style="left:87%"></span>
+          <span class="garland-bulb b-green" style="left:95%"></span>
         </div>
         <div class="topbar-left">
-          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" title="Hiện / Ẩn thanh menu bên trái" aria-label="Mở hoặc đóng thanh menu">
             <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <div class="page-crumb">
@@ -230,7 +320,7 @@
           </button>
 
           <!-- Class Handwritten Notebook Button -->
-          <button class="tool-btn nb-trigger-btn" id="open-notebook-btn" data-nb-trigger="1" title="Vở ghi chép viết tay (Alt+N)">
+          <button class="tool-btn nb-trigger-btn" id="open-notebook-btn" data-nb-trigger="1" title="Vở ghi chép viết tay (V hoặc Alt+N)">
             <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.65" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
             <span class="hide-md">Vở ghi</span>
             <span class="nb-dot" aria-hidden="true"></span>
@@ -240,6 +330,18 @@
           <button class="tool-btn" id="open-cheatsheet-btn" title="Sổ tay Công thức nhanh">
             <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
             <span class="hide-md">Công thức</span>
+          </button>
+
+          <!-- Low-Lag Performance Mode Toggle (Hotkey: N) -->
+          <button class="tool-btn perf-toggle-btn" id="toggle-perf-btn" data-toggle-perf="1" title="Bật / Tắt chế độ Giảm lag (tạm tắt hiệu ứng để viết &amp; học siêu mượt · phím N)" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span class="hide-sm">Giảm lag</span>
+          </button>
+
+          <!-- Christmas Music Box Carol Toggle -->
+          <button class="tool-btn carol-toggle-btn" id="toggle-carol-btn" data-toggle-carol="1" title="Bật / Tắt hộp nhạc Giáng Sinh (Jingle Bells · offline)" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span class="hide-sm">Nhạc Noel</span>
           </button>
 
           <!-- Gentle Snowfall Effect Toggle -->
@@ -353,10 +455,19 @@
   <script src="js/data-exercises-more-ch2.js"></script>
   <script src="js/data-exercises-extra-ch1.js"></script>
   <script src="js/data-exercises-extra-ch2.js"></script>
+  <script src="js/data-exercises-sgk-ch1.js"></script>
+  <script src="js/data-exercises-sgk-ch2.js"></script>
+  <script src="js/data-slides.js"></script>
+  <script src="js/data-azota.js"></script>
+  <script src="js/data-azota-extra.js"></script>
   <script src="js/data-quizzes.js"></script>
   <script src="js/data-quizzes-more-ch1.js"></script>
   <script src="js/data-quizzes-more-ch2.js"></script>
   <script src="js/data-exams.js"></script>
+  <script src="js/data-exams-more.js"></script>
+  <script src="js/data-exams-azota.js"></script>
+  <script src="js/data-exams-2025.js"></script>
+  <script src="js/data-exams-mh-extra.js"></script>
   <script src="js/interactive-labs.js"></script>
   <script src="js/models-3d.js"></script>
   <script src="js/games-activities.js"></script>
@@ -366,12 +477,17 @@
   <script src="js/data-diagrams-ch1.js"></script>
   <script src="js/data-diagrams-ch2.js"></script>
   <script src="js/self-study.js"></script>
+  <script src="js/data-proofs-ch1.js"></script>
+  <script src="js/data-proofs-ch2.js"></script>
   <script src="js/self-study-visuals-ch1.js"></script>
   <script src="js/self-study-visuals-ch2.js"></script>
   <script src="js/sound-fx.js"></script>
   <script src="js/smart-study.js"></script>
   <script src="js/fun-studio.js"></script>
   <script src="js/exam-handwriting.js"></script>
+  <script src="js/exercise-studio.js"></script>
+  <script src="js/slide-viewer.js"></script>
+  <script src="js/azota-hub.js"></script>
   <script src="js/exam-room.js"></script>
   <script src="js/study-notebook.js"></script>
   <script src="js/app.js"></script>

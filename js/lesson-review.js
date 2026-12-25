@@ -488,20 +488,36 @@
       html += '<div style="display:grid;gap:16px">';
       essays.forEach(function (ex, idx) {
         const isDone = rState.essaysDone.indexOf(ex.id) !== -1;
-        html += '<section class="problem-card" style="margin-bottom:0">';
+        const exMeta = (App.ExerciseStudio && typeof App.ExerciseStudio.getExerciseMeta === 'function')
+          ? App.ExerciseStudio.getExerciseMeta(ls.id, ex.id)
+          : { status: null, hwPages: 0, hwStrokes: 0 };
+        html += '<section class="problem-card ' + (isDone || exMeta.status === 'mastered' ? 'done' : '') + '" style="margin-bottom:0">';
         html += '  <div class="problem-head">';
         html += '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">';
         html += '      <span class="tag tag-amber">Bài tự luận ' + (idx + 1) + '</span>';
         html += '      <span class="tag">' + escapeHtml(ex.difficulty || 'Thi cử') + '</span>';
-        html += '      <strong style="font-size:1rem">' + escapeHtml(ex.title) + '</strong>';
+        if (exMeta.hwStrokes > 0) html += '      <span class="tag tag-cyan">' + icon('edit', 12) + '<span>Đã viết ' + exMeta.hwPages + ' tr</span></span>';
+        if (exMeta.status === 'partial') html += '      <span class="tag tag-amber">Đúng một phần</span>';
+        else if (exMeta.status === 'retry') html += '      <span class="tag tag-rose">Cần làm lại</span>';
+        html += '      <strong class="ex-title">' + escapeHtml(ex.title) + '</strong>';
         html += '    </div>';
-        html += '    <button class="btn btn-sm ' + (isDone ? 'btn-emerald' : '') + '" data-essay-done="' + escapeHtml(ex.id) + '">' + icon('check', 13) + '<span>' + (isDone ? 'Đã tự giải' : 'Đánh dấu đã luyện (+15 XP)') + '</span></button>';
+        html += '    <div style="display:flex;gap:8px;flex-wrap:wrap">';
+        html += '      <button class="btn btn-sm btn-primary" data-guided-open="' + idx + '">' + icon('edit', 13) + '<span>' + (exMeta.hwStrokes > 0 ? 'Tiếp tục viết bài' : 'Làm bài &amp; Ghi chép') + '</span></button>';
+        html += '      <button class="btn btn-sm ' + (isDone || exMeta.status === 'mastered' ? 'btn-emerald' : '') + '" data-essay-done="' + escapeHtml(ex.id) + '">' + icon('check', 13) + '<span>' + (isDone || exMeta.status === 'mastered' ? 'Đã tự giải' : 'Đánh dấu xong') + '</span></button>';
+        html += '    </div>';
         html += '  </div>';
         html += '  <div class="problem-statement">' + ex.statement + '</div>';
         html += '  <div class="problem-actions">';
-        html += '    <button class="btn btn-sm" data-toggle-rpanel="rhint-' + escapeHtml(ex.id) + '">' + icon('lightbulb', 13) + '<span>Xem Gợi ý</span></button>';
+        html += '    <button class="btn btn-sm" data-toggle-rpanel="rguide-' + escapeHtml(ex.id) + '">' + icon('compass', 13) + '<span>Hướng tư duy &amp; Tiếp cận</span></button>';
+        html += '    <button class="btn btn-sm" data-toggle-rpanel="rhint-' + escapeHtml(ex.id) + '">' + icon('lightbulb', 13) + '<span>Gợi ý</span></button>';
         html += '    <button class="btn btn-sm btn-amber" data-toggle-rpanel="rsol-' + escapeHtml(ex.id) + '">' + icon('book', 13) + '<span>Lời giải chi tiết</span></button>';
         html += '  </div>';
+        if (App.ExerciseStudio && typeof App.ExerciseStudio.getThinkingGuideHtml === 'function') {
+          html += '  <div class="problem-panel" id="rguide-' + escapeHtml(ex.id) + '" style="display:none">';
+          html += '    <strong style="color:var(--cyan);display:block;margin-bottom:10px">Hướng tư duy &amp; Cách tiếp cận</strong>';
+          html +=      App.ExerciseStudio.getThinkingGuideHtml(ex, ls.id, true);
+          html += '  </div>';
+        }
         html += '  <div class="problem-panel" id="rhint-' + escapeHtml(ex.id) + '" style="display:none">';
         html += '    <strong style="color:var(--gold)">Gợi ý hướng đi</strong>';
         html += '    <ul style="margin:6px 0 0;padding-left:18px">';
@@ -664,6 +680,26 @@
     if (revExRoot && typeof App.renderExerciseBank === 'function') {
       App.renderExerciseBank(revExRoot, ls.id);
     }
+
+    rootEl.querySelectorAll('[data-guided-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const gIdx = Number(btn.dataset.guidedOpen) || 0;
+        if (App.ExerciseStudio && typeof App.ExerciseStudio.open === 'function') {
+          App.ExerciseStudio.open({
+            lessonId: ls.id,
+            list: essays,
+            index: gIdx,
+            onUpdate: function (exId, grade) {
+              if (grade === 'mastered' && exId && rState.essaysDone.indexOf(exId) === -1) {
+                rState.essaysDone.push(exId);
+                saveReviewState();
+              }
+              if (rootEl) render();
+            }
+          });
+        }
+      });
+    });
 
     rootEl.querySelectorAll('[data-toggle-rpanel]').forEach(function (btn) {
       btn.addEventListener('click', function () {

@@ -26,7 +26,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.1-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Tìm tham số để hai vectơ trực giao trong V_E^3',
+        title: 'Tìm tham số để hai vectơ trực giao trong $\\mathbf{V}_E^3$',
         source: 'Điền khuyết · Tự luyện',
         statement: '<p>Trong $\\mathbf{V}_E^3$ với cơ sở trực chuẩn, cho hai vectơ $\\vec{u} = (2, -3, 1)$ và $\\vec{v} = (m, 2, -4)$. Hai vectơ $\\vec{u}$ và $\\vec{v}$ vuông góc với nhau khi $m =$ [ ___ ].</p>',
         quickCheck: {
@@ -63,7 +63,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.1-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Tính tích kép có hướng trong V_E^3',
+        title: 'Tính tích kép có hướng trong $\\mathbf{V}_E^3$',
         source: 'Tính toán · Tự luyện',
         statement: '<p>Trong $\\mathbf{V}_E^3$ với cơ sở trực chuẩn thuận, cho ba vectơ $\\vec{a} = (1, 2, -1)$, $\\vec{b} = (2, -1, 1)$ và $\\vec{c} = (0, 3, 2)$. Hãy tính tọa độ của vectơ tích kép có hướng $(\\vec{a} \\wedge \\vec{b}) \\wedge \\vec{c}$.</p>',
         quickCheck: {
@@ -92,7 +92,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.2-1',
         format: 'truefalse',
         level: 'basic',
-        title: 'Dấu bằng trong bất đẳng thức tam giác của không gian E^n',
+        title: 'Dấu bằng trong bất đẳng thức tam giác của không gian $\\mathbf{E}^n$',
         source: 'Đúng / Sai · Tự luyện',
         statement: '<p>Xét mệnh đề sau: Trong không gian Ơclit $\\mathbf{E}^n$, với ba điểm bất kì $A, B, C$, đẳng thức $d(A, C) = d(A, B) + d(B, C)$ xảy ra khi và chỉ khi điểm $B$ nằm trên đoạn thẳng $AC$.</p>',
         isTrue: true,
@@ -108,7 +108,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.2-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Tính tích vô hướng từ độ dài ba cạnh tam giác trong E^n',
+        title: 'Tính tích vô hướng từ độ dài ba cạnh tam giác trong $\\mathbf{E}^n$',
         source: 'Điền khuyết · Tự luyện',
         statement: '<p>Trong không gian Ơclit $\\mathbf{E}^n$, cho tam giác $ABC$ có độ dài các cạnh $AB = 5$, $AC = 7$ và $BC = 8$. Giá trị tích vô hướng $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ bằng [ ___ ].</p>',
         quickCheck: {
@@ -144,7 +144,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.2-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Tính độ dài đoạn thẳng chia cạnh bằng hệ thức Stewart trong E^n',
+        title: 'Tính độ dài đoạn thẳng chia cạnh bằng hệ thức Stewart trong $\\mathbf{E}^n$',
         source: 'Tính toán · Tự luyện',
         statement: '<p>Trong không gian Ơclit $\\mathbf{E}^n$, cho tam giác $ABC$ có $AB = 10$, $AC = 10$, $BC = 12$. Điểm $D$ nằm trên đoạn thẳng $BC$ sao cho $BD = 3$ và $DC = 9$. Hãy tính giá trị $AD^2$.</p>',
         quickCheck: {
@@ -188,7 +188,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.3-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Khoảng cách Ơclit giữa hai điểm trong E^3',
+        title: 'Khoảng cách Ơclit giữa hai điểm trong $\\mathbf{E}^3$',
         source: 'Điền khuyết · Tự luyện',
         statement: '<p>Trong không gian $\\mathbf{E}^3$ gắn mục tiêu trực chuẩn, cho hai điểm $A(1, -2, 3)$ và $B(5, 2, 1)$. Khoảng cách $d(A, B)$ bằng [ ___ ].</p>',
         quickCheck: {
@@ -223,7 +223,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.3-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Bước trực giao hóa Gram–Schmidt trong V_E^3',
+        title: 'Bước trực giao hóa Gram–Schmidt trong $\\mathbf{V}_E^3$',
         source: 'Tính toán · Tự luyện',
         statement: '<p>Trong $\\mathbf{V}_E^3$ với cơ sở trực chuẩn, cho hai vectơ độc lập tuyến tính $\\vec{u}_1 = (1, 1, 0)$ và $\\vec{u}_2 = (2, 0, 1)$. Áp dụng quá trình trực giao hóa Gram–Schmidt, đặt $\\vec{v}_1 = \\vec{u}_1$ và $\\vec{v}_2 = \\vec{u}_2 - \\frac{\\vec{u}_2 \\cdot \\vec{v}_1}{|\\vec{v}_1|^2}\\vec{v}_1$. Hãy tìm tọa độ của vectơ $\\vec{v}_2$.</p>',
         quickCheck: {
@@ -267,7 +267,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.4-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Khoảng cách từ điểm đến mặt phẳng trong E^3',
+        title: 'Khoảng cách từ điểm đến mặt phẳng trong $\\mathbf{E}^3$',
         source: 'Điền khuyết · Tự luyện',
         statement: '<p>Trong không gian $\\mathbf{E}^3$ gắn mục tiêu trực chuẩn, khoảng cách từ điểm $M(3, -1, 4)$ đến mặt phẳng $(P): 2x - 2y + z - 6 = 0$ bằng [ ___ ].</p>',
         quickCheck: {
@@ -285,7 +285,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.4-3',
         format: 'mcq_mini',
         level: 'intermediate',
-        title: 'Hình chiếu vuông góc của điểm lên mặt phẳng trong E^3',
+        title: 'Hình chiếu vuông góc của điểm lên mặt phẳng trong $\\mathbf{E}^3$',
         source: 'Trắc nghiệm · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^3$ với mục tiêu trực chuẩn, tọa độ hình chiếu vuông góc $H$ của điểm $M(2, 1, -1)$ lên mặt phẳng $(P): x + 2y - 2z + 3 = 0$ là:</p>',
         options: ['$(1, -1, 1)$', '$(3, 3, -3)$', '$(1, 1, -1)$', '$(0, -1, 1)$'],
@@ -304,7 +304,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.4-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Khoảng cách từ điểm đến 2-phẳng trong E^4',
+        title: 'Khoảng cách từ điểm đến 2-phẳng trong $\\mathbf{E}^4$',
         source: 'Tính toán · Tự luyện',
         statement: '<p>Trong không gian $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho điểm $M(4, -1, 5, 0)$ và 2-phẳng $\\alpha$ đi qua $A(1, 0, 1, 0)$ có phương $\\vec{\\alpha}$ sinh bởi hai vectơ trực giao $\\vec{u}_1 = (1, 1, 0, 0)$ và $\\vec{u}_2 = (0, 0, 1, 1)$. Hãy tính khoảng cách $d(M, \\alpha)$.</p>',
         quickCheck: {
@@ -333,7 +333,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.5-1',
         format: 'truefalse',
         level: 'basic',
-        title: 'Miền giá trị của góc giữa hai phẳng trong E^n',
+        title: 'Miền giá trị của góc giữa hai phẳng trong $\\mathbf{E}^n$',
         source: 'Đúng / Sai · Tự luyện',
         statement: '<p>Xét mệnh đề sau: Trong không gian Ơclit $\\mathbf{E}^n$, theo định nghĩa chuẩn, góc giữa hai phẳng bất kì (có thể khác số chiều, ví dụ đường thẳng với phẳng hoặc hai siêu phẳng) luôn là một số thực thuộc đoạn $\\left[0, \\frac{\\pi}{2}\\right]$.</p>',
         isTrue: true,
@@ -346,7 +346,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.5-2',
         format: 'fillblank',
         level: 'intermediate',
-        title: 'Tính sin góc giữa đường thẳng và mặt phẳng trong E^3',
+        title: 'Tính sin góc giữa đường thẳng và mặt phẳng trong $\\mathbf{E}^3$',
         source: 'Điền khuyết · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^3$ (mục tiêu trực chuẩn), cho đường thẳng $d$ có vectơ chỉ phương $\\vec{u} = (2, 2, 1)$ và mặt phẳng $(P): 2x + y + 2z - 5 = 0$. Gọi $\\varphi = \\widehat{(d, (P))}$. Giá trị $\\sin\\varphi$ bằng [ ___ ].</p>',
         quickCheck: {
@@ -366,7 +366,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.5-3',
         format: 'mcq_mini',
         level: 'intermediate',
-        title: 'Góc giữa đường thẳng và 2-phẳng trong E^4',
+        title: 'Góc giữa đường thẳng và 2-phẳng trong $\\mathbf{E}^4$',
         source: 'Trắc nghiệm · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho đường thẳng $d$ có vectơ chỉ phương $\\vec{u} = (1, 1, 1, 1)$ và 2-phẳng $\\alpha$ có phương được sinh bởi hai vectơ trực chuẩn $\\vec{e}_1 = (1, 0, 0, 0)$, $\\vec{e}_2 = (0, 1, 0, 0)$. Số đo góc $\\varphi = \\widehat{(d, \\alpha)}$ bằng:</p>',
         options: ['$45^\\circ$', '$30^\\circ$', '$60^\\circ$', '$90^\\circ$'],
@@ -384,7 +384,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.5-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Góc giữa đường thẳng và 2-phẳng với cơ sở không trực giao trong E^4',
+        title: 'Góc giữa đường thẳng và 2-phẳng với cơ sở không trực giao trong $\\mathbf{E}^4$',
         source: 'Tính toán · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho đường thẳng $d$ có vectơ chỉ phương $\\vec{u} = (3, 0, 0, 1)$ và 2-phẳng $\\alpha$ có phương được sinh bởi cơ sở không trực giao $\\vec{a}_1 = (1, 1, 0, 0)$, $\\vec{a}_2 = (0, 1, 1, 0)$. Gọi $\\varphi = \\widehat{(d, \\alpha)}$. Hãy tính giá trị $\\cos^2\\varphi$.</p>',
         quickCheck: {
@@ -413,7 +413,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.6-1',
         format: 'truefalse',
         level: 'basic',
-        title: 'Hợp thành của hai phép đối xứng trục trong E^2',
+        title: 'Hợp thành của hai phép đối xứng trục trong $\\mathbf{E}^2$',
         source: 'Đúng / Sai · Tự luyện',
         statement: '<p>Xét mệnh đề sau: Trong mặt phẳng Ơclit $\\mathbf{E}^2$, hợp thành (tích) của hai phép đối xứng trục bất kì luôn là một phép đối xứng trục.</p>',
         isTrue: false,
@@ -469,7 +469,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.6-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Tìm vectơ trượt của phép đối xứng trượt trong E^2',
+        title: 'Tìm vectơ trượt của phép đối xứng trượt trong $\\mathbf{E}^2$',
         source: 'Tính toán · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, xét phép đối xứng trượt $f$ có phương trình:</p>' +
           '$$\\begin{cases} x\' = \\frac{3}{5}x + \\frac{4}{5}y + 1 \\\\ y\' = \\frac{4}{5}x - \\frac{3}{5}y + 3 \\end{cases}$$' +
@@ -638,7 +638,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.8-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Tìm điểm bất động duy nhất của phép đồng dạng trong E^3',
+        title: 'Tìm điểm bất động duy nhất của phép đồng dạng trong $\\mathbf{E}^3$',
         source: 'Tính toán · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^3$ gắn mục tiêu trực chuẩn, xét phép biến đổi đồng dạng $s(x, y, z) = (x\', y\', z\')$ cho bởi:</p>' +
           '$$\\begin{cases} x\' = 2x - 2y + z \\\\ y\' = x + 2y + 2z + 1 \\\\ z\' = -2x - y + 2z + 3 \\end{cases}$$' +
@@ -703,7 +703,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.9-3',
         format: 'mcq_mini',
         level: 'intermediate',
-        title: 'Nhận dạng đường bậc hai suy biến hay parabol trong E^2',
+        title: 'Nhận dạng đường bậc hai suy biến hay parabol trong $\\mathbf{E}^2$',
         source: 'Trắc nghiệm · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^2$ (mục tiêu trực chuẩn), xét đường bậc hai $(C\'): 2x^2 + 4xy + 2y^2 - 8x + 8y = 0$. Sau khi chéo hóa trực giao, $(C\')$ thuộc loại nào sau đây?</p>',
         options: ['Parabol', 'Hai đường thẳng song song', 'Elip', 'Hypebol'],
@@ -721,7 +721,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.9-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Chéo hóa trực giao mặt elipsoid trong E^3 và tính tổng ba bán trục',
+        title: 'Chéo hóa trực giao mặt elipsoid trong $\\mathbf{E}^3$ và tính tổng ba bán trục',
         source: 'Tính toán · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^3$ (mục tiêu trực chuẩn), xét mặt bậc hai $(S): 2x^2 + 2y^2 + 2z^2 + 2xy + 2xz + 2yz = 36$. Đưa $(S)$ về dạng chính tắc Ơclit $\\frac{X^2}{a^2} + \\frac{Y^2}{b^2} + \\frac{Z^2}{c^2} = 1$ ($a, b, c > 0$). Hãy tính tổng ba bán trục $a + b + c$.</p>',
         quickCheck: {
@@ -769,7 +769,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.10-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Tìm bán kính mặt cầu từ phương trình tổng quát trong E^3',
+        title: 'Tìm bán kính mặt cầu từ phương trình tổng quát trong $\\mathbf{E}^3$',
         source: 'Điền khuyết · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^3$ gắn mục tiêu trực chuẩn, cho mặt cầu $(S): x^2 + y^2 + z^2 - 4x + 6y - 2z - 11 = 0$. Bán kính $R$ của mặt cầu $(S)$ bằng [ ___ ].</p>',
         quickCheck: {
@@ -787,7 +787,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.10-3',
         format: 'mcq_mini',
         level: 'intermediate',
-        title: 'Độ dài đoạn tiếp tuyến từ phương tích trong E^3',
+        title: 'Độ dài đoạn tiếp tuyến từ phương tích trong $\\mathbf{E}^3$',
         source: 'Trắc nghiệm · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^3$ gắn mục tiêu trực chuẩn, cho điểm $M(1, 2, -2)$ và mặt cầu $(S): x^2 + y^2 + z^2 - 2x + 4y - 4z - 7 = 0$. Biết $M$ nằm ngoài $(S)$, độ dài đoạn tiếp tuyến $MT$ kẻ từ $M$ đến $(S)$ bằng:</p>',
         options: ['$4$', '$16$', '$2\\sqrt{2}$', '$5$'],
@@ -804,7 +804,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'x2-2.10-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Khoảng cách từ gốc tọa độ đến siêu phẳng đẳng phương trong E^4',
+        title: 'Khoảng cách từ gốc tọa độ đến siêu phẳng đẳng phương trong $\\mathbf{E}^4$',
         source: 'Tính toán · Tự luyện',
         statement: '<p>Trong $\\mathbf{E}^4$ gắn mục tiêu trực chuẩn, cho hai siêu cầu không đồng tâm:</p>' +
           '$$(S_1): x_1^2 + x_2^2 + x_3^2 + x_4^2 - 2x_1 - 4x_2 - 10 = 0$$' +

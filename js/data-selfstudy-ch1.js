@@ -105,7 +105,7 @@ window.AfinApp.SELF_STUDY['1.1'] = {
 };
 
 window.AfinApp.SELF_STUDY['1.2'] = {
-  goal: 'Thành thạo cách lập ma trận chuyển C (viết theo hàng), chuyển vị C* và áp dụng chuẩn xác công thức đổi mục tiêu [x] = C*[x\'] + [a_0].',
+  goal: 'Thành thạo cách lập ma trận chuyển C (viết theo hàng), chuyển vị C* và áp dụng chuẩn xác công thức đổi mục tiêu $[x] = C^*[x\'] + [a_0]$.',
   estMinutes: 6,
   units: [
     {

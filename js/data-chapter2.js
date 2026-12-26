@@ -10,11 +10,11 @@ window.AfinApp.CHAPTER2 = {
       id: '2.1',
       code: '§1',
       title: 'Tích vô hướng, Tích có hướng & Tích hỗn hợp',
-      summary: 'Hệ tiên đề tích vô hướng tạo nên không gian vectơ Ơclit V_E^n, mô-đun và góc; định nghĩa và tính chất tích có hướng, tích hỗn hợp trong V_E^3.',
+      summary: 'Hệ tiên đề tích vô hướng tạo nên không gian vectơ Ơclit $\\mathbf{V}_E^n$, mô-đun và góc; định nghĩa và tính chất tích có hướng, tích hỗn hợp trong $\\mathbf{V}_E^3$.',
       keyTakeaways: [
-        'Tích vô hướng trên V (trên R) thỏa mãn 4 tiên đề: giao hoán, phân phối, thuần nhất, xác định dương.',
-        'Trong V_E^3, tích có hướng a ^ b có độ dài bằng diện tích hình bình hành dựng trên a, b và tạo thành tam diện thuận (a, b, a ^ b).',
-        'Tích hỗn hợp (a, b, c) = (a ^ b) . c có trị tuyệt đối bằng thể tích hình hộp; ba vectơ đồng phẳng khi và chỉ khi (a, b, c) = 0.'
+        'Tích vô hướng trên $\\mathbf{V}$ (trên $\\mathbf{R}$) thỏa mãn $4$ tiên đề: giao hoán, phân phối, thuần nhất, xác định dương.',
+        'Trong $\\mathbf{V}_E^3$, tích có hướng $\\vec{a} \\wedge \\vec{b}$ có độ dài bằng diện tích hình bình hành dựng trên $\\vec{a}, \\vec{b}$ và tạo thành tam diện thuận $(\\vec{a}, \\vec{b}, \\vec{a} \\wedge \\vec{b})$.',
+        'Tích hỗn hợp $(\\vec{a}, \\vec{b}, \\vec{c}) = (\\vec{a} \\wedge \\vec{b}) \\cdot \\vec{c}$ có trị tuyệt đối bằng thể tích hình hộp; ba vectơ đồng phẳng khi và chỉ khi $(\\vec{a}, \\vec{b}, \\vec{c}) = 0$.'
       ],
       blocks: [
         {
@@ -29,7 +29,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'definition',
-          title: 'Tích có hướng & Tích hỗn hợp trong V_E^3',
+          title: 'Tích có hướng & Tích hỗn hợp trong $\\mathbf{V}_E^3$',
           content: '<p><strong>1. Tích có hướng</strong> của hai vectơ $\\vec{a}, \\vec{b} \\in \\mathbf{V}_E^3$, ký hiệu $\\vec{c} = \\vec{a} \\wedge \\vec{b}$ (hoặc $\\vec{a} \\times \\vec{b}$), là vectơ thỏa mãn:</p><ul><li>(i) $\\vec{c} \\perp \\vec{a}$ và $\\vec{c} \\perp \\vec{b}$;</li><li>(ii) $|\\vec{c}| = |\\vec{a}| |\\vec{b}| \\sin(\\widehat{\\vec{a}, \\vec{b}}) = S_{\\text{hbh}}(\\vec{a}, \\vec{b})$;</li><li>(iii) Bộ $(\\vec{a}, \\vec{b}, \\vec{c})$ lập thành một <em>tam diện thuận</em> (theo quy tắc vặn nút chai từ $\\vec{a}$ sang $\\vec{b}$).</li></ul><p><em>Tính chất:</em> $\\vec{a} \\wedge \\vec{b} = -\\vec{b} \\wedge \\vec{a}$ (phản giao hoán); $(p\\vec{a}) \\wedge \\vec{b} = p(\\vec{a} \\wedge \\vec{b})$; tính phân phối với phép cộng; và đẳng thức Lagrange $(\\vec{a} \\wedge \\vec{b})^2 + (\\vec{a} \\cdot \\vec{b})^2 = \\vec{a}^2 \\vec{b}^2$.</p><p><strong>2. Tích hỗn hợp</strong> của ba vectơ $\\vec{a}, \\vec{b}, \\vec{c} \\in \\mathbf{V}_E^3$ là số thực:</p>$$(\\vec{a}, \\vec{b}, \\vec{c}) = (\\vec{a} \\wedge \\vec{b}) \\cdot \\vec{c}$$<p><strong>Ý nghĩa hình học:</strong> $|(\\vec{a}, \\vec{b}, \\vec{c})| = V$ (thể tích hình hộp dựng trên $\\vec{a}, \\vec{b}, \\vec{c}$); số này dương nếu $(\\vec{a}, \\vec{b}, \\vec{c})$ là tam diện thuận, âm nếu là tam diện nghịch.</p><p><strong>Hệ quả:</strong> Ba vectơ $\\vec{a}, \\vec{b}, \\vec{c}$ đồng phẳng (phụ thuộc tuyến tính) $\\iff (\\vec{a}, \\vec{b}, \\vec{c}) = 0$. Hoán vị vòng quanh không đổi dấu: $(\\vec{a}, \\vec{b}, \\vec{c}) = (\\vec{b}, \\vec{c}, \\vec{a}) = (\\vec{c}, \\vec{a}, \\vec{b})$.</p>',
           proof: '<p>Đặt $\\vec{g} = \\vec{a} \\wedge \\vec{b}$ với $|\\vec{g}| = S$ (diện tích đáy). Gọi $\\varphi = (\\widehat{\\vec{g}, \\vec{c}})$ thì $(\\vec{a} \\wedge \\vec{b}) \\cdot \\vec{c} = |\\vec{g}| |\\vec{c}| \\cos\\varphi$. Khi $(\\vec{a}, \\vec{b}, \\vec{c})$ thuận, $\\varphi < \\frac{\\pi}{2}$ nên chiều cao $h = |\\vec{c}|\\cos\\varphi > 0 \\Rightarrow (\\vec{a},\\vec{b},\\vec{c}) = S \\cdot h = V$. Khi nghịch, $\\varphi > \\frac{\\pi}{2}$ nên $h = -|\\vec{c}|\\cos\\varphi \\Rightarrow (\\vec{a},\\vec{b},\\vec{c}) = -V$.</p>'
         },
@@ -43,27 +43,27 @@ window.AfinApp.CHAPTER2 = {
     {
       id: '2.2',
       code: '§2',
-      title: 'Không gian Ơclit E^n',
-      summary: 'Định nghĩa không gian Ơclit n-chiều E^n từ không gian afin liên kết với không gian vectơ Ơclit V_E^n, các mô hình tiêu chuẩn và không gian con cảm sinh.',
+      title: 'Không gian Ơclit $\\mathbf{E}^n$',
+      summary: 'Định nghĩa không gian Ơclit $n$-chiều $\\mathbf{E}^n$ từ không gian afin liên kết với không gian vectơ Ơclit $\\mathbf{V}_E^n$, các mô hình tiêu chuẩn và không gian con cảm sinh.',
       keyTakeaways: [
-        'Không gian Ơclit E^n là một không gian afin thực n-chiều liên kết với không gian vectơ Ơclit n-chiều V_E^n.',
-        'Mọi khái niệm và tính chất afin đều đúng trong E^n, đồng thời có thêm độ dài, khoảng cách, góc và sự vuông góc.',
-        'Mỗi m-phẳng alpha của E^n cũng là một không gian Ơclit m-chiều với tích vô hướng cảm sinh.'
+        'Không gian Ơclit $\\mathbf{E}^n$ là một không gian afin thực $n$-chiều liên kết với không gian vectơ Ơclit $n$-chiều $\\mathbf{V}_E^n$.',
+        'Mọi khái niệm và tính chất afin đều đúng trong $\\mathbf{E}^n$, đồng thời có thêm độ dài, khoảng cách, góc và sự vuông góc.',
+        'Mỗi $m$-phẳng $\\alpha$ của $\\mathbf{E}^n$ cũng là một không gian Ơclit $m$-chiều với tích vô hướng cảm sinh.'
       ],
       blocks: [
         {
           type: 'definition',
-          title: 'Định nghĩa Không gian Ơclit E^n',
+          title: 'Định nghĩa Không gian Ơclit $\\mathbf{E}^n$',
           content: '<p><strong>Không gian Ơclit</strong> là một không gian afin thực $\\mathbf{E}$ liên kết với một không gian vectơ Ơclit hữu hạn chiều $\\mathbf{V}_E$ (còn ký hiệu $\\overline{\\mathbf{E}}$). Khi $\\dim \\mathbf{V}_E = n$, ta gọi đó là <strong>không gian Ơclit $n$-chiều</strong>, ký hiệu $\\mathbf{E}^n$.</p>'
         },
         {
           type: 'example',
-          title: 'Các mô hình và tính chất thừa kế của E^n',
+          title: 'Các mô hình và tính chất thừa kế của $\\mathbf{E}^n$',
           content: '<ul><li><strong>Mô hình phổ thông $\\mathbf{E}^2, \\mathbf{E}^3$:</strong> Mặt phẳng và không gian Ơclit thông thường với tích vô hướng $\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos(\\widehat{\\vec{a}, \\vec{b}})$.</li><li><strong>Mô hình số học $\\mathbf{R}^n$:</strong> Không gian afin $\\mathbf{R}^n$ với tích vô hướng chính tắc $\\vec{a} \\cdot \\vec{b} = \\sum_{i=1}^n a_i b_i$ là một không gian Ơclit $\\mathbf{E}^n$.</li><li><strong>Phẳng con của $\\mathbf{E}^n$:</strong> Mọi $m$-phẳng $\\alpha$ của $\\mathbf{E}^n$ (phương $\\vec{\\alpha}$) đều trở thành một không gian Ơclit $m$-chiều liên kết với $\\vec{\\alpha}_E$ nhờ tích vô hướng cảm sinh từ $\\overline{\\mathbf{E}^n}$.</li></ul>'
         },
         {
           type: 'tip',
-          title: 'Bẫy thi: Phân biệt giả thiết A^n và E^n',
+          title: 'Bẫy thi: Phân biệt giả thiết $\\mathbf{A}^n$ và $\\mathbf{E}^n$',
           content: '<p>Vì $\\mathbf{E}^n$ trước hết là một không gian afin thực, mọi định lí đã chứng minh trong Chương I (tâm tỉ cự, tỉ số đơn, Ménélaus, Céva, giao hai phẳng) đều dùng được trong $\\mathbf{E}^n$. Ngược lại, trong $\\mathbf{A}^n$ thuần túy thì <strong>không có</strong> khái niệm độ dài, góc hay vuông góc.</p>'
         }
       ]
@@ -74,9 +74,9 @@ window.AfinApp.CHAPTER2 = {
       title: 'Mục tiêu trực chuẩn & Khoảng cách d(M, N)',
       summary: 'Mục tiêu trực chuẩn (hệ tọa độ Đề-các vuông góc), ma trận chuyển trực giao, định nghĩa và công thức tọa độ của khoảng cách d(M, N), tích vô hướng, có hướng, hỗn hợp.',
       keyTakeaways: [
-        'Mục tiêu trực chuẩn {O; e_1,...,e_n} thỏa mãn e_i . e_j = delta_ij.',
-        'Ma trận chuyển C giữa hai mục tiêu trực chuẩn là ma trận trực giao (C*C = I, C^-1 = C*, det C = +-1).',
-        'Trong mục tiêu trực chuẩn: d(M,N) = sqrt(sum((y_i - x_i)^2)), a.b = sum(a_i b_i).'
+        'Mục tiêu trực chuẩn $\\{O; \\vec{e}_1, \\dots, \\vec{e}_n\\}$ thỏa mãn $\\vec{e}_i \\cdot \\vec{e}_j = \\delta_{ij}$.',
+        'Ma trận chuyển $C$ giữa hai mục tiêu trực chuẩn là ma trận trực giao ($C^*C = I$, $C^{-1} = C^*$, $\\det C = \\pm 1$).',
+        'Trong mục tiêu trực chuẩn: $d(M, N) = \\sqrt{\\sum (y_i - x_i)^2}$, $\\vec{a} \\cdot \\vec{b} = \\sum a_i b_i$.'
       ],
       blocks: [
         {
@@ -111,17 +111,17 @@ window.AfinApp.CHAPTER2 = {
     {
       id: '2.4',
       code: '§4',
-      title: 'Các phẳng trong E^n, Bù vuông góc & Khoảng cách',
-      summary: 'Quan hệ vuông góc và bù vuông góc giữa hai phẳng, đường vuông góc chung của hai phẳng chéo nhau, công thức khoảng cách điểm-siêu phẳng và ví dụ giải chi tiết trong E^4.',
+      title: 'Các phẳng trong $\\mathbf{E}^n$, Bù vuông góc & Khoảng cách',
+      summary: 'Quan hệ vuông góc và bù vuông góc giữa hai phẳng, đường vuông góc chung của hai phẳng chéo nhau, công thức khoảng cách điểm–siêu phẳng và ví dụ giải chi tiết trong $\\mathbf{E}^4$.',
       keyTakeaways: [
-        'alpha vuông góc beta khi vec(alpha) trực giao vec(beta); chúng bù vuông góc khi vec(alpha) (+) vec(beta) = E^n_vec (tức vuông góc và dim alpha + dim beta = n).',
+        '$\\alpha \\perp \\beta$ khi $\\vec{\\alpha}$ trực giao $\\vec{\\beta}$; chúng bù vuông góc khi $\\vec{\\alpha} \\oplus \\vec{\\beta} = \\overline{\\mathbf{E}^n}$ (tức vuông góc và $\\dim\\alpha + \\dim\\beta = n$).',
         'Hai phẳng vuông góc có không quá 1 điểm chung; hai phẳng bù vuông góc có ĐÚNG 1 điểm chung duy nhất.',
         'Hai phẳng chéo nhau hoàn toàn có một đường vuông góc chung duy nhất; d(alpha, beta) = d(I, J).'
       ],
       blocks: [
         {
           type: 'definition',
-          title: 'Hai phẳng vuông góc & Bù vuông góc trong E^n',
+          title: 'Hai phẳng vuông góc & Bù vuông góc trong $\\mathbf{E}^n$',
           content: '<p>Trong $\\mathbf{E}^n$ cho phẳng $\\alpha$ (phương $\\vec{\\alpha}$) và phẳng $\\beta$ (phương $\\vec{\\beta}$):</p><ul><li>$\\alpha$ và $\\beta$ gọi là <strong>vuông góc với nhau</strong> ($\\alpha \\perp \\beta$) nếu $\\vec{\\alpha} \\perp \\vec{\\beta}$ (mọi vectơ thuộc $\\vec{\\alpha}$ đều trực giao mọi vectơ thuộc $\\vec{\\beta}$).</li><li>$\\alpha$ và $\\beta$ gọi là <strong>bù vuông góc với nhau</strong> nếu $\\vec{\\alpha}$ và $\\vec{\\beta}$ bù trực giao trong $\\overline{\\mathbf{E}^n}$, nghĩa là $\\vec{\\alpha} \\perp \\vec{\\beta}$ và $\\vec{\\alpha} \\oplus \\vec{\\beta} = \\overline{\\mathbf{E}^n}$ (tương đương $\\dim \\alpha + \\dim \\beta = n$).</li></ul><p><em>Lưu ý quan trọng:</em> Khái niệm "hai mặt phẳng vuông góc" ở phổ thông trong $\\mathbf{E}^3$ (có $\\dim\\alpha + \\dim\\beta = 4 > 3$) không phải là vuông góc hoàn toàn ở đây!</p>'
         },
         {
@@ -138,12 +138,12 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'formula',
-          title: 'Khoảng cách từ điểm đến siêu phẳng & khoảng cách trong E^3',
+          title: 'Khoảng cách từ điểm đến siêu phẳng & khoảng cách trong $\\mathbf{E}^3$',
           content: '<p><strong>1. Khoảng cách từ điểm $I(x_1^0, \\dots, x_n^0)$ đến siêu phẳng $\\alpha: \\sum_{i=1}^n a_i x_i + a_0 = 0$</strong> (trong mục tiêu trực chuẩn, vectơ pháp tuyến $\\vec{n} = (a_1, \\dots, a_n) \\neq \\vec{0}$):</p>$$d(I, \\alpha) = \\frac{\\left| \\sum_{i=1}^{n} a_i x_i^0 + a_0 \\right|}{\\sqrt{\\sum_{i=1}^{n} a_i^2}}$$<p><strong>2. Hai công thức nhanh trong $\\mathbf{E}^3$:</strong></p><ul><li>Khoảng cách từ $M$ đến đường thẳng $\\Delta$ (qua $A$, chỉ phương $\\vec{u}$): $d(M, \\Delta) = \\frac{|\\vec{u} \\wedge \\overrightarrow{AM}|}{|\\vec{u}|}$.</li><li>Khoảng cách giữa hai đường thẳng chéo nhau $\\Delta_1(M_1, \\vec{a}_1)$ và $\\Delta_2(M_2, \\vec{a}_2)$: $d(\\Delta_1, \\Delta_2) = \\frac{|(\\vec{a}_1, \\vec{a}_2, \\overrightarrow{M_1M_2})|}{|\\vec{a}_1 \\wedge \\vec{a}_2|}$.</li></ul>'
         },
         {
           type: 'example',
-          title: 'Ví dụ kinh điển trong E^4: Khoảng cách điểm M đến 2-phẳng alpha (SGK tr.101-103)',
+          title: 'Ví dụ kinh điển trong $\\mathbf{E}^4$: Khoảng cách điểm $M$ đến $2$-phẳng $\\alpha$ (SGK tr.101–103)',
           content: '<p>Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho $2$-phẳng $\\alpha: \\begin{cases} x_1 + x_2 + x_3 - x_4 + 1 = 0 \\\\ 2x_1 + x_2 - 2x_3 + x_4 + 2 = 0 \\end{cases}$ và điểm $M(2, -1, 3, 1)$. Tính $d(M, \\alpha)$.</p>',
           steps: [
             'Từ PT tổng quát của $\\alpha$, mọi điểm $P, X \\in \\alpha$ đều thỏa mãn $\\vec{n}_1 \\cdot \\overrightarrow{PX} = 0$ và $\\vec{n}_2 \\cdot \\overrightarrow{PX} = 0$ với $\\vec{n}_1 = (1, 1, 1, -1)$, $\\vec{n}_2 = (2, 1, -2, 1)$.',
@@ -156,7 +156,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'tip',
-          title: 'Bẫy thi ở E^4 và công thức Gram tổng quát',
+          title: 'Bẫy thi ở $\\mathbf{E}^4$ và công thức Gram tổng quát',
           content: '<p><strong>1.</strong> Trong $\\mathbf{E}^4$, hai $2$-phẳng $\\alpha, \\beta$ có thể bù vuông góc và cắt nhau tại <strong>đúng 1 điểm</strong> (điều không bao giờ có trong $\\mathbf{E}^3$), đồng thời đường thẳng và $2$-phẳng có thể <em>chéo nhau hoàn toàn</em>!</p><p><strong>2. Công thức định thức Gram (Bài 2.38):</strong> Nếu không muốn lập phẳng bù $\\beta$, có thể tính trực tiếp khoảng cách từ $I$ đến $m$-phẳng $\\alpha$ (qua $S$, cơ sở $\\vec{u}_1,\\dots,\\vec{u}_m$) bằng: $d^2(I, \\alpha) = \\frac{\\det G(\\vec{u}_1,\\dots,\\vec{u}_m, \\overrightarrow{SI})}{\\det G(\\vec{u}_1,\\dots,\\vec{u}_m)}$.</p>'
         }
       ]
@@ -164,8 +164,8 @@ window.AfinApp.CHAPTER2 = {
     {
       id: '2.5',
       code: '§5',
-      title: 'Góc trong E^n',
-      summary: 'Định nghĩa và công thức tính góc giữa hai vectơ, góc giữa hai đường thẳng, góc giữa hai siêu phẳng và góc giữa đường thẳng và siêu phẳng trong E^n.',
+      title: 'Góc trong $\\mathbf{E}^n$',
+      summary: 'Định nghĩa và công thức tính góc giữa hai vectơ, góc giữa hai đường thẳng, góc giữa hai siêu phẳng và góc giữa đường thẳng và siêu phẳng trong $\\mathbf{E}^n$.',
       keyTakeaways: [
         'Góc giữa hai vectơ thuộc [0, pi]: cos(phi) = (u . v) / (|u| |v|).',
         'Góc giữa hai đường thẳng hoặc hai siêu phẳng thuộc [0, pi/2]: cos(phi) = |u . v| / (|u| |v|) (hoặc dùng pháp tuyến).',
@@ -174,12 +174,12 @@ window.AfinApp.CHAPTER2 = {
       blocks: [
         {
           type: 'formula',
-          title: 'Hệ thống công thức tính Góc trong E^n',
+          title: 'Hệ thống công thức tính Góc trong $\\mathbf{E}^n$',
           content: '<p><strong>1. Góc giữa hai vectơ $\\vec{u}, \\vec{v} \\neq \\vec{0}$:</strong> là số $\\varphi \\in [0, \\pi]$ thỏa mãn:</p>$$\\cos\\varphi = \\frac{\\vec{u} \\cdot \\vec{v}}{|\\vec{u}| |\\vec{v}|}$$<p><em>Hệ quả:</em> Định lí hàm số côsin cho $\\triangle ABC$ bất kỳ: $BC^2 = AB^2 + AC^2 - 2AB\\cdot AC \\cos\\widehat{A}$.</p><p><strong>2. Góc giữa hai đường thẳng $\\Delta, \\Delta\'$</strong> (vectơ chỉ phương $\\vec{a}, \\vec{b}$): là $\\varphi \\in [0, \\frac{\\pi}{2}]$ thỏa mãn:</p>$$\\cos\\varphi = \\frac{|\\vec{a} \\cdot \\vec{b}|}{|\\vec{a}| |\\vec{b}|}$$<p><strong>3. Góc giữa hai siêu phẳng $\\alpha, \\beta$</strong> (vectơ pháp tuyến $\\vec{n}_1, \\vec{n}_2$): được định nghĩa là góc giữa hai đường thẳng $a \\perp \\alpha$ và $b \\perp \\beta$, nên $\\varphi \\in [0, \\frac{\\pi}{2}]$ thỏa mãn:</p>$$\\cos\\varphi = \\frac{|\\vec{n}_1 \\cdot \\vec{n}_2|}{|\\vec{n}_1| |\\vec{n}_2|}$$<p><strong>4. Góc giữa đường thẳng $a$ và siêu phẳng $\\beta$</strong> (chỉ phương $\\vec{u}$ của $a$, pháp tuyến $\\vec{n}$ của $\\beta$): nếu $\\varphi$ là góc giữa $a$ và đường thẳng $a\' \\perp \\beta$ thì góc giữa $a$ và $\\beta$ là $\\theta = \\frac{\\pi}{2} - \\varphi \\in [0, \\frac{\\pi}{2}]$, do đó:</p>$$\\sin\\theta = \\sin\\left(\\frac{\\pi}{2} - \\varphi\\right) = \\cos\\varphi = \\frac{|\\vec{u} \\cdot \\vec{n}|}{|\\vec{u}| |\\vec{n}|}, \\qquad \\cos\\theta = \\sqrt{1 - \\frac{(\\vec{u}\\cdot\\vec{n})^2}{\\vec{u}^2\\vec{n}^2}}$$'
         },
         {
           type: 'example',
-          title: 'Ví dụ: Tính góc trong E^4',
+          title: 'Ví dụ: Tính góc trong $\\mathbf{E}^4$',
           content: '<p>Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho đường thẳng $d$ có vectơ chỉ phương $\\vec{u} = (1, 1, 0, 0)$ và siêu phẳng $\\beta: x_1 + x_2 + x_3 + x_4 - 5 = 0$. Tính góc $\\theta$ giữa $d$ và $\\beta$.</p>',
           steps: [
             'Siêu phẳng $\\beta$ có vectơ pháp tuyến $\\vec{n} = (1, 1, 1, 1)$.',
@@ -190,7 +190,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'tip',
-          title: 'Bẫy thi về Góc trong E^n',
+          title: 'Bẫy thi về Góc trong $\\mathbf{E}^n$',
           content: '<p><strong>1. Nhầm $\\sin$ và $\\cos$:</strong> Góc giữa 2 đường thẳng hoặc 2 siêu phẳng dùng <strong>$\\cos\\varphi$</strong>; còn góc giữa đường thẳng và siêu phẳng dùng <strong>$\\sin\\theta$</strong>!</p><p><strong>2. Quên dấu giá trị tuyệt đối $|\\vec{u}\\cdot\\vec{v}|$:</strong> Góc giữa hai vectơ nằm trong $[0, \\pi]$ (không lấy trị tuyệt đối), nhưng góc giữa đường thẳng/siêu phẳng bắt buộc nằm trong $[0, \\frac{\\pi}{2}]$ nên <strong>phải có dấu giá trị tuyệt đối</strong> ở tử số.</p>'
         }
       ]
@@ -198,12 +198,12 @@ window.AfinApp.CHAPTER2 = {
     {
       id: '2.6',
       code: '§6',
-      title: 'Ánh xạ đẳng cự, Phép dời hình & Phân loại E^2',
-      summary: 'Định nghĩa ánh xạ đẳng cự, chứng minh định lí hai chiều đẳng cự <-> bảo toàn khoảng cách, phương trình phép dời hình [x\'] = A[x] + [b] (A trực giao) và phân loại 4 dạng phép dời hình trong E^2.',
+      title: 'Ánh xạ đẳng cự, Phép dời hình & Phân loại $\\mathbf{E}^2$',
+      summary: 'Định nghĩa ánh xạ đẳng cự, chứng minh định lí hai chiều đẳng cự $\\iff$ bảo toàn khoảng cách, phương trình phép dời hình $[x\'] = A[x] + [b]$ ($A$ trực giao) và phân loại $4$ dạng phép dời hình trong $\\mathbf{E}^2$.',
       keyTakeaways: [
         'Ánh xạ đẳng cự là ánh xạ afin có ánh xạ tuyến tính liên kết là ánh xạ trực giao.',
-        'Định lí cơ bản: f: E -> E\' là ánh xạ đẳng cự khi và chỉ khi f bảo toàn khoảng cách giữa hai điểm bất kỳ d(f(M), f(N)) = d(M, N).',
-        'Trong mục tiêu trực chuẩn, phép dời hình có PT [x\'] = A[x] + [b] với A trực giao (det A = +1 là loại 1/thuận, det A = -1 là loại 2/nghịch). Trong E^2 có đúng 4 loại phép dời hình.'
+        'Định lí cơ bản: $f: \\mathbf{E} \\to \\mathbf{E}\'$ là ánh xạ đẳng cự khi và chỉ khi $f$ bảo toàn khoảng cách giữa hai điểm bất kỳ $d(f(M), f(N)) = d(M, N)$.',
+        'Trong mục tiêu trực chuẩn, phép dời hình có PT $[x\'] = A[x] + [b]$ với $A$ trực giao ($\\det A = +1$ là loại $1$/thuận, $\\det A = -1$ là loại $2$/nghịch). Trong $\\mathbf{E}^2$ có đúng $4$ loại phép dời hình.'
       ],
       blocks: [
         {
@@ -213,7 +213,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'theorem',
-          title: 'Định lí hai chiều: Ánh xạ đẳng cự <-> Bảo toàn khoảng cách',
+          title: 'Định lí hai chiều: Ánh xạ đẳng cự $\\iff$ Bảo toàn khoảng cách',
           content: '<p>Ánh xạ $f: \\mathbf{E} \\rightarrow \\mathbf{E}\'$ giữa các không gian Ơclit là một <strong>ánh xạ đẳng cự khi và chỉ khi $f$ bảo toàn khoảng cách</strong> giữa hai điểm bất kỳ, tức là:</p>$$d(f(M), f(N)) = d(M, N) \\qquad \\forall M, N \\in \\mathbf{E}$$',
           proof: '<p><strong>Chiều thuận ($\\Rightarrow$):</strong> Nếu $f$ là ánh xạ đẳng cự liên kết với $\\varphi$ trực giao, thì $d^2(M\', N\') = |\\overrightarrow{M\'N\'}|^2 = |\\varphi(\\overrightarrow{MN})|^2 = \\varphi(\\overrightarrow{MN})\\cdot\\varphi(\\overrightarrow{MN}) = \\overrightarrow{MN}\\cdot\\overrightarrow{MN} = d^2(M, N)$.</p><p><strong>Chiều đảo ($\\Leftarrow$):</strong> Giả sử $d(f(M), f(N)) = d(M, N)$ với mọi $M, N \\in \\mathbf{E}$ (chú ý chưa giả thiết $f$ là ánh xạ afin!). Chọn điểm cố định $I \\in \\mathbf{E}$, đặt $I\' = f(I)$. Định nghĩa $\\varphi: \\overline{\\mathbf{E}} \\rightarrow \\overline{\\mathbf{E}\'}$ bởi: với mỗi $\\vec{u} \\in \\overline{\\mathbf{E}}$, lấy $M \\in \\mathbf{E}$ sao cho $\\overrightarrow{IM} = \\vec{u}$ và đặt $\\varphi(\\vec{u}) = \\overrightarrow{I\'M\'}$ ($M\' = f(M)$).</p><p>Với mọi $\\vec{u} = \\overrightarrow{IM}, \\vec{v} = \\overrightarrow{IN}$, do $f$ bảo toàn khoảng cách nên $\\overrightarrow{MN}^2 = \\overrightarrow{M\'N\'}^2$, tức $(\\overrightarrow{IN} - \\overrightarrow{IM})^2 = (\\overrightarrow{I\'N\'} - \\overrightarrow{I\'M\'})^2$, khai triển:</p>$$\\overrightarrow{IN}^2 + \\overrightarrow{IM}^2 - 2\\overrightarrow{IN}\\cdot\\overrightarrow{IM} = \\overrightarrow{I\'N\'}^2 + \\overrightarrow{I\'M\'}^2 - 2\\overrightarrow{I\'N\'}\\cdot\\overrightarrow{I\'M\'}$$<p>Vì $d(I,N) = d(I\',N\')$ và $d(I,M) = d(I\',M\')$, ta rút gọn được $\\overrightarrow{IN}\\cdot\\overrightarrow{IM} = \\overrightarrow{I\'N\'}\\cdot\\overrightarrow{I\'M\'}$, tức là:</p>$$\\varphi(\\vec{u}) \\cdot \\varphi(\\vec{v}) = \\vec{u} \\cdot \\vec{v} \\qquad \\forall \\vec{u}, \\vec{v} \\in \\overline{\\mathbf{E}}$$<p>Vì $\\varphi$ bảo toàn tích vô hướng của mọi cặp vectơ trên toàn $\\overline{\\mathbf{E}}$ nên $\\varphi$ tự động là một ánh xạ tuyến tính trực giao! (Thật vậy, lấy cơ sở trực chuẩn $\\{\\vec{e}_i\\}$ của $\\overline{\\mathbf{E}}$ thì $\\{\\varphi(\\vec{e}_i)\\}$ là hệ trực chuẩn của $\\overline{\\mathbf{E}\'}$, và với $\\vec{x} = \\sum x_i \\vec{e}_i$ ta có $\\varphi(\\vec{x})\\cdot\\varphi(\\vec{e}_i) = \\vec{x}\\cdot\\vec{e}_i = x_i$). Và với mọi $M, N$, $\\overrightarrow{M\'N\'} = \\overrightarrow{I\'N\'} - \\overrightarrow{I\'M\'} = \\varphi(\\vec{v}) - \\varphi(\\vec{u}) = \\varphi(\\vec{v} - \\vec{u}) = \\varphi(\\overrightarrow{MN})$. Vậy $f$ là ánh xạ đẳng cự.</p>'
         },
@@ -224,7 +224,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'table',
-          title: 'Phân loại 4 dạng phép dời hình trong E^2 (SGK tr.110-112)',
+          title: 'Phân loại $4$ dạng phép dời hình trong $\\mathbf{E}^2$ (SGK tr.110–112)',
           content: '<p>Bằng cách chọn mục tiêu trực chuẩn thích hợp, ma trận $A$ của phép dời hình trong $\\mathbf{E}^2$ đưa về một trong ba dạng chuẩn: $I_2$, $R(\\varphi) = \\begin{pmatrix}\\cos\\varphi & -\\sin\\varphi\\\\ \\sin\\varphi & \\cos\\varphi\\end{pmatrix}$ ($0<\\varphi\\le\\pi$), hoặc $\\begin{pmatrix}1 & 0\\\\ 0 & -1\\end{pmatrix}$. Từ đó có đúng <strong>4 dạng hình học</strong>:</p>',
           headers: ['Loại & Tên phép dời hình', 'Dạng chuẩn tắc phương trình', 'Đặc điểm hình học & Điểm kép'],
           rows: [
@@ -236,7 +236,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'example',
-          title: 'Ví dụ: Nhận dạng phép dời hình trong E^2 (Bài 2.42)',
+          title: 'Ví dụ: Nhận dạng phép dời hình trong $\\mathbf{E}^2$ (Bài 2.42)',
           content: '<p>Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, xét tính chất của phép biến đổi $f: \\begin{cases} x\'_1 = \\frac{\\sqrt{2}}{2}x_1 - \\frac{\\sqrt{2}}{2}x_2 + 1 \\\\ x\'_2 = \\frac{\\sqrt{2}}{2}x_1 + \\frac{\\sqrt{2}}{2}x_2 \\end{cases}$.</p>',
           steps: [
             'Ma trận $A = \\begin{pmatrix} \\sqrt{2}/2 & -\\sqrt{2}/2 \\\\ \\sqrt{2}/2 & \\sqrt{2}/2 \\end{pmatrix}$ thỏa $A^*A = I$ và $\\det A = \\frac{1}{2} + \\frac{1}{2} = 1$, nên $f$ là phép dời hình loại 1 (phép quay góc $\\varphi = \\frac{\\pi}{4}$).',
@@ -256,10 +256,10 @@ window.AfinApp.CHAPTER2 = {
       id: '2.7',
       code: '§7',
       title: 'Hình học Ơclit & Phương pháp hình tương đương afin',
-      summary: 'Hình học Ơclit n-chiều là hình học của nhóm dời D^n; mối quan hệ D^n subset A^n; kỹ thuật dùng hình đặc biệt (tam giác đều, hình vuông) để giải bài toán afin.',
+      summary: 'Hình học Ơclit $n$-chiều là hình học của nhóm dời $\\mathscr{D}^n$; mối quan hệ $\\mathscr{D}^n \\subset \\mathscr{A}^n$; kỹ thuật dùng hình đặc biệt (tam giác đều, hình vuông) để giải bài toán afin.',
       keyTakeaways: [
-        'Hình học Ơclit nghiên cứu các bất biến của nhóm dời D^n; hai hình tương đương qua D^n gọi là bằng nhau.',
-        'Vì D^n subset A^n nên Hình học afin là một bộ phận của Hình học Ơclit (mọi bất biến afin đều là bất biến Ơclit).',
+        'Hình học Ơclit nghiên cứu các bất biến của nhóm dời $\\mathscr{D}^n$; hai hình tương đương qua $\\mathscr{D}^n$ gọi là bằng nhau.',
+        'Vì $\\mathscr{D}^n \\subset \\mathscr{A}^n$ nên Hình học afin là một bộ phận của Hình học Ơclit (mọi bất biến afin đều là bất biến Ơclit).',
         'Phương pháp hình tương đương afin: muốn chứng minh tính chất afin alpha cho hình H, ta chọn hình H\' đặc biệt (tam giác đều, hình vuông...) tương đương afin với H để giải bằng công cụ Ơclit.'
       ],
       blocks: [
@@ -295,12 +295,12 @@ window.AfinApp.CHAPTER2 = {
     {
       id: '2.8',
       code: '§8',
-      title: 'Hình học đồng dạng D^n subset S^n subset A^n',
-      summary: 'Ánh xạ tuyến tính đồng dạng, phép đồng dạng tỉ số k, chứng minh phép đồng dạng là phép afin, nhóm đồng dạng S^n và chuỗi bao hàm D^n subset S^n subset A^n.',
+      title: 'Hình học đồng dạng $\\mathscr{D}^n \\subset \\mathscr{S}^n \\subset \\mathscr{A}^n$',
+      summary: 'Ánh xạ tuyến tính đồng dạng, phép đồng dạng tỉ số $k$, chứng minh phép đồng dạng là phép afin, nhóm đồng dạng $\\mathscr{S}^n$ và chuỗi bao hàm $\\mathscr{D}^n \\subset \\mathscr{S}^n \\subset \\mathscr{A}^n$.',
       keyTakeaways: [
-        'Ánh xạ tuyến tính đồng dạng phi: phi(x) . phi(y) = k (x . y) (với k > 0 nếu dim E > 0).',
-        'Phép đồng dạng f: E^n -> E^n tỉ số k > 0 thỏa d(M\', N\') = k d(M, N) luôn là một phép biến đổi afin.',
-        'Chuỗi nhóm: D^n subset S^n subset A^n, kéo theo Hình học afin subset Hình học đồng dạng subset Hình học Ơclit.'
+        'Ánh xạ tuyến tính đồng dạng $\\varphi$: $\\varphi(\\vec{x}) \\cdot \\varphi(\\vec{y}) = k\\,(\\vec{x} \\cdot \\vec{y})$ (với $k > 0$ nếu $\\dim \\mathbf{E} > 0$).',
+        'Phép đồng dạng $f: \\mathbf{E}^n \\to \\mathbf{E}^n$ tỉ số $k > 0$ thỏa $d(M\', N\') = k\\,d(M, N)$ luôn là một phép biến đổi afin.',
+        'Chuỗi nhóm: $\\mathscr{D}^n \\subset \\mathscr{S}^n \\subset \\mathscr{A}^n$, kéo theo Hình học afin $\\subset$ Hình học đồng dạng $\\subset$ Hình học Ơclit.'
       ],
       blocks: [
         {
@@ -310,7 +310,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'theorem',
-          title: 'Định lí: Mọi phép đồng dạng đều là phép biến đổi afin & Nhóm đồng dạng S^n',
+          title: 'Định lí: Mọi phép đồng dạng đều là phép biến đổi afin & Nhóm đồng dạng $\\mathscr{S}^n$',
           content: '<p><strong>1.</strong> Mọi phép đồng dạng $f: \\mathbf{E}^n \\to \\mathbf{E}^n$ tỉ số $k > 0$ đều là một <strong>phép biến đổi afin</strong>, với phép biến đổi tuyến tính liên kết $\\varphi$ thỏa mãn $|\\varphi(\\vec{x})| = k|\\vec{x}|$ (hay $\\varphi(\\vec{x})\\cdot\\varphi(\\vec{y}) = k^2 \\vec{x}\\cdot\\vec{y}$, tức ma trận $B^*B = k^2 I$ trong mục tiêu trực chuẩn).</p><p><strong>2.</strong> Tập hợp các phép đồng dạng của $\\mathbf{E}^n$ lập thành <strong>nhóm đồng dạng $\\mathscr{S}^n$</strong>. Ta có chuỗi bao hàm nhóm:</p>$$\\mathscr{D}^n \\subset \\mathscr{S}^n \\subset \\mathscr{A}^n$$<p>Do đó: <strong>Hình học afin $\\subset$ Hình học đồng dạng $\\subset$ Hình học Ơclit</strong>.</p>',
           proof: '<p>Cố định $O \\in \\mathbf{E}^n$, đặt $O\' = f(O)$ và $\\varphi(\\vec{x}) = \\overrightarrow{O\'M\'}$ với $\\overrightarrow{OM} = \\vec{x}, M\' = f(M)$. Dùng $d^2(M,N) = d^2(O,N) + d^2(O,M) - 2\\overrightarrow{ON}\\cdot\\overrightarrow{OM}$ và tương tự cho $M\', N\'$, kết hợp $d(M\',N\') = k\\,d(M,N)$, ta suy ra $\\overrightarrow{O\'M\'}\\cdot\\overrightarrow{O\'N\'} = k^2 \\overrightarrow{OM}\\cdot\\overrightarrow{ON}$, tức $\\varphi(\\vec{x})\\cdot\\varphi(\\vec{y}) = k^2 \\vec{x}\\cdot\\vec{y}$. Theo định lí ở mục 1, $\\varphi$ là phép biến đổi tuyến tính và $\\overrightarrow{M\'N\'} = \\varphi(\\overrightarrow{MN})$, vậy $f$ là phép afin.</p><p>Tính nhóm của $\\mathscr{S}^n$: nếu $f, g$ có tỉ số $k_1, k_2$ thì $g \\circ f$ có tỉ số $k_2 k_1$ và $f^{-1}$ có tỉ số $\\frac{1}{k_1}$.</p>'
         },
@@ -325,7 +325,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'tip',
-          title: 'Bẫy thi: Hằng số k và k^2 & Kiểm tra phép đồng dạng từ phương trình',
+          title: 'Bẫy thi: Hằng số $k$ và $k^2$ & Kiểm tra phép đồng dạng từ phương trình',
           content: '<p><strong>1.</strong> Để nhận biết nhanh phương trình $[x\'] = B[x] + [b]$ trong mục tiêu trực chuẩn của $\\mathbf{E}^2$ có phải là phép đồng dạng hay không: kiểm tra các cột của $B$ có <strong>đôi một trực giao</strong> và <strong>cùng độ dài $k > 0$</strong> không (tức $B^*B = k^2 I$). Ví dụ $\\begin{cases} x\'_1 = 8x_1 - x_2 + 1 \\\\ x\'_2 = x_1 + 8x_2 \\end{cases}$ (Bài 2.62) có cột $(8,1)$ và $(-1,8)$ trực giao, độ dài $\\sqrt{65}$ $\\Rightarrow$ phép đồng dạng tỉ số $k = \\sqrt{65}$!</p>'
         }
       ]
@@ -333,17 +333,17 @@ window.AfinApp.CHAPTER2 = {
     {
       id: '2.9',
       code: '§9',
-      title: 'Siêu mặt bậc hai trong E^n: Chéo hóa trực giao & Phương chính',
-      summary: 'Đưa siêu mặt bậc hai về 3 dạng chính tắc Ơclit bằng chéo hóa trực giao và biến đổi mục tiêu trực chuẩn; định nghĩa phương chính, siêu phẳng kính chính và ví dụ chi tiết trong E^3.',
+      title: 'Siêu mặt bậc hai trong $\\mathbf{E}^n$: Chéo hóa trực giao & Phương chính',
+      summary: 'Đưa siêu mặt bậc hai về $3$ dạng chính tắc Ơclit bằng chéo hóa trực giao và biến đổi mục tiêu trực chuẩn; định nghĩa phương chính, siêu phẳng kính chính và ví dụ chi tiết trong $\\mathbf{E}^3$.',
       keyTakeaways: [
-        'Bằng phép đổi mục tiêu trực chuẩn (chéo hóa trực giao A bằng B trực giao: B*AB = diag, rồi tịnh tiến/quay phần bậc nhất), mọi siêu mặt bậc hai trong E^n đưa về 1 trong 3 dạng chính tắc Ơclit.',
+        'Bằng phép đổi mục tiêu trực chuẩn (chéo hóa trực giao $A$ bằng $B$ trực giao: $B^*AB = \\operatorname{diag}$, rồi tịnh tiến/quay phần bậc nhất), mọi siêu mặt bậc hai trong $\\mathbf{E}^n$ đưa về $1$ trong $3$ dạng chính tắc Ơclit.',
         'Hai siêu mặt bậc hai bằng nhau (tương đương Ơclit) khi và chỉ khi có cùng phương trình chính tắc.',
         'Vectơ c != 0 là phương chính của (S) khi và chỉ khi A[c] = lambda[c] (vectơ riêng của A); siêu phẳng kính liên hợp với phương chính là siêu phẳng đối xứng vuông góc.'
       ],
       blocks: [
         {
           type: 'theorem',
-          title: '3 dạng chính tắc Ơclit của Siêu mặt bậc hai trong E^n',
+          title: '$3$ dạng chính tắc Ơclit của Siêu mặt bậc hai trong $\\mathbf{E}^n$',
           content: '<p>Đối với mọi siêu mặt bậc hai $(S)$ trong $\\mathbf{E}^n$: $[x]^*A[x] + 2[a]^*[x] + a_0 = 0$, luôn tìm được một <strong>mục tiêu trực chuẩn</strong> sao cho phương trình của $(S)$ có một trong ba <strong>dạng chính tắc Ơclit</strong>:</p><ul><li><strong>Dạng (I):</strong> $\\sum_{i=1}^{r} \\lambda_i X_i^2 = 1$ &nbsp; ($1 \\le r \\le n$, $\\lambda_i \\neq 0$)</li><li><strong>Dạng (II):</strong> $\\sum_{i=1}^{r} \\lambda_i X_i^2 = 0$ &nbsp; ($1 \\le r \\le n$, $\\lambda_i \\neq 0$)</li><li><strong>Dạng (III):</strong> $\\sum_{i=1}^{r} b_i X_i^2 + 2m X_{r+1} = 0$ &nbsp; ($1 \\le r < n$, $b_i \\neq 0, m \\neq 0$)</li></ul><p><strong>Hệ quả:</strong> Hai siêu mặt bậc hai trong $\\mathbf{E}^n$ <em>bằng nhau</em> khi và chỉ khi chúng có phương trình chính tắc giống nhau (tức các giá trị riêng khác $0$ và hệ số $m$ trùng khớp sau chuẩn hóa).</p>',
           proof: '<p><strong>Bước 1 (Chéo hóa trực giao phần bậc hai):</strong> Vì $A$ đối xứng thực, tồn tại ma trận trực giao $B$ ($B^*B = I$) sao cho $B^*AB = \\operatorname{diag}(b_1, \\dots, b_r, 0, \\dots, 0)$ với $b_i \\neq 0$. Phép đổi trực chuẩn $[x] = B[x\']$ khử hết các số hạng chữ nhật $x\'_i x\'_j$: $\\sum_{i=1}^r b_i {x\'_i}^2 + 2\\sum_{i=1}^n c_i x\'_i + d = 0$.</p><p><strong>Bước 2 (Tịnh tiến trực chuẩn):</strong> Đặt $x\'\'_i = x\'_i + \\frac{c_i}{b_i}$ ($i=1,\\dots,r$) và $x\'\'_j = x\'_j$ ($j>r$), thu được $\\sum_{i=1}^r b_i {x\'\'_i}^2 + 2\\sum_{j=r+1}^n c_j x\'\'_j + d\' = 0$.</p><p><strong>Bước 3 (Phân loại 3 dạng):</strong> Nếu $c_{r+1} = \\dots = c_n = 0$: khi $d\' \\neq 0$ chia cho $-d\'$ ra Dạng (I); khi $d\' = 0$ ra Dạng (II). Nếu có $c_j \\neq 0$ ($j > r$), tịnh tiến biến $x\'\'_{r+1}$ để khử $d\'$, đặt $m = \\sqrt{\\sum_{j=r+1}^n c_j^2}$ và xoay trực giao không gian con $(x\'\'_{r+1}, \\dots, x\'\'_n)$ với trục mới $X_{r+1} = \\sum_{j=r+1}^n \\frac{c_j}{m} x\'\'_j$ để đưa về Dạng (III).</p>'
         },
@@ -354,7 +354,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'example',
-          title: 'Ví dụ giải chi tiết: Chéo hóa trực giao mặt bậc hai trong E^3 (SGK tr.123-126)',
+          title: 'Ví dụ giải chi tiết: Chéo hóa trực giao mặt bậc hai trong $\\mathbf{E}^3$ (SGK tr.123–126)',
           content: '<p>Trong $\\mathbf{E}^3$ với mục tiêu trực chuẩn, đưa mặt $(S): x_1^2 + x_2^2 + 4x_3^2 + 2x_1x_2 + 4x_1x_3 + 4x_2x_3 - 6x_3 + 1 = 0$ về dạng chính tắc Ơclit và gọi tên.</p>',
           steps: [
             'Lập ma trận bậc hai: $A = \\begin{pmatrix} 1 & 1 & 2 \\\\ 1 & 1 & 2 \\\\ 2 & 2 & 4 \\end{pmatrix}$. Đa thức đặc trưng $\\det(A - \\lambda I) = -\\lambda^2(\\lambda - 6) = 0 \\Rightarrow$ giá trị riêng $\\lambda_1 = \\lambda_2 = 0$, $\\lambda_3 = 6$.',
@@ -377,9 +377,9 @@ window.AfinApp.CHAPTER2 = {
       title: 'Siêu cầu, Phương tích & Siêu phẳng đẳng phương',
       summary: 'Siêu cầu thực và siêu cầu tổng quát, miền trong/ngoài, siêu tiếp diện, phương tích P(M)/(S) qua định lí cát tuyến và siêu phẳng đẳng phương của hai siêu cầu.',
       keyTakeaways: [
-        'Siêu cầu tổng quát sum(x_i^2) + 2 sum(a_i x_i) + a_0 = 0 có tâm I(-a_1,...,-a_n) và là siêu cầu thực / điểm / ảo tùy theo dấu của sum(a_i^2) - a_0.',
-        'Phương tích của M_0 đối với (S): P(M_0)/(S) = f(x^0) = d^2(M_0, I) - r^2 = M_0M_1 . M_0M_2 (tích vô hướng trên cát tuyến).',
-        'Siêu phẳng đẳng phương của hai siêu cầu không đồng tâm (S_1), (S_2) có PT 2([a]-[b])*[x] + a_0 - b_0 = 0 và luôn vuông góc với đường thẳng nối tâm I_1 I_2.'
+        'Siêu cầu tổng quát $\\sum x_i^2 + 2\\sum a_i x_i + a_0 = 0$ có tâm $I(-a_1, \\dots, -a_n)$ và là siêu cầu thực / điểm / ảo tùy theo dấu của $\\sum a_i^2 - a_0$.',
+        'Phương tích của $M_0$ đối với $(S)$: $\\mathscr{P}(M_0)/(S) = f(x^0) = d^2(M_0, I) - r^2 = \\overrightarrow{M_0M_1} \\cdot \\overrightarrow{M_0M_2}$ (tích vô hướng trên cát tuyến).',
+        'Siêu phẳng đẳng phương của hai siêu cầu không đồng tâm $(S_1), (S_2)$ có PT $2([a]-[b])^*[x] + a_0 - b_0 = 0$ và luôn vuông góc với đường thẳng nối tâm $I_1I_2$.'
       ],
       blocks: [
         {
@@ -389,7 +389,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'theorem',
-          title: 'Phương tích P(M_0)/(S) & Định lí cát tuyến',
+          title: 'Phương tích $\\mathscr{P}(M_0)/(S)$ & Định lí cát tuyến',
           content: '<p>Cho siêu cầu $(S): f(x_1,\\dots,x_n) = \\sum_{i=1}^n x_i^2 + 2\\sum_{i=1}^n a_i x_i + a_0 = 0$ và điểm $M_0(x_1^0, \\dots, x_n^0) \\in \\mathbf{E}^n$. Giá trị:</p>$$\\mathscr{P}(M_0)/(S) = f(x_1^0, \\dots, x_n^0) = \\sum_{i=1}^{n} (x_i^0)^2 + 2\\sum_{i=1}^{n} a_i x_i^0 + a_0 = d^2(M_0, I) - r^2$$<p>được gọi là <strong>phương tích</strong> của điểm $M_0$ đối với siêu cầu $(S)$.</p><p><strong>Định lí:</strong> Nếu đường thẳng $\\Delta$ đi qua $M_0$ cắt siêu cầu $(S)$ tại hai điểm $M_1, M_2$ thì:</p>$$\\mathscr{P}(M_0)/(S) = \\overrightarrow{M_0M_1} \\cdot \\overrightarrow{M_0M_2}$$<p><em>Hệ quả dấu của phương tích:</em> $\\mathscr{P}(M_0)/(S) > 0$ khi $M_0$ ở miền ngoài; $= 0$ khi $M_0 \\in (S)$; $< 0$ khi $M_0$ ở miền trong.</p>',
           proof: '<p>Gọi $\\vec{u} = (u_1,\\dots,u_n) \\neq \\vec{0}$ là vectơ chỉ phương của $\\Delta$: $[x] = [x^0] + \\lambda [u]$. Giao điểm $M_1, M_2$ ứng với hai nghiệm $\\lambda_1, \\lambda_2$ của phương trình bậc hai:</p>$$([u]^*[u])\\lambda^2 + 2([u]^*[x^0] + [a]^*[u])\\lambda + f(x_1^0, \\dots, x_n^0) = 0$$<p>Theo định lí Viète: $\\lambda_1 \\lambda_2 = \\frac{f(x_1^0,\\dots,x_n^0)}{[u]^*[u]}$. Mặt khác $\\overrightarrow{M_0M_1} = \\lambda_1\\vec{u}$ và $\\overrightarrow{M_0M_2} = \\lambda_2\\vec{u}$, suy ra:</p>$$\\overrightarrow{M_0M_1} \\cdot \\overrightarrow{M_0M_2} = \\lambda_1 \\lambda_2 \\vec{u}^2 = \\lambda_1 \\lambda_2 ([u]^*[u]) = f(x_1^0, \\dots, x_n^0) = \\mathscr{P}(M_0)/(S)$$'
         },
@@ -401,7 +401,7 @@ window.AfinApp.CHAPTER2 = {
         },
         {
           type: 'example',
-          title: 'Ví dụ: Tìm tâm, bán kính, phương tích & siêu phẳng đẳng phương trong E^3',
+          title: 'Ví dụ: Tìm tâm, bán kính, phương tích & siêu phẳng đẳng phương trong $\\mathbf{E}^3$',
           content: '<p>Trong $\\mathbf{E}^3$ cho $(S_1): x_1^2 + x_2^2 + x_3^2 - 12x_1 + 4x_2 - 6x_3 = 0$ (Bài 2.64a) và $(S_2): 2x_1^2 + 2x_2^2 + 2x_3^2 - 12x_3 - 14 = 0$. Tìm tâm, bán kính của $(S_1), (S_2)$, tính $\\mathscr{P}(M_0)/(S_1)$ với $M_0(1, 0, 1)$, và lập PT mặt phẳng đẳng phương của $(S_1), (S_2)$.</p>',
           steps: [
             'Với $(S_1)$: $a_1 = -6, a_2 = 2, a_3 = -3, a_0 = 0 \\Rightarrow$ tâm $I_1(6, -2, 3)$, bán kính $r_1 = \\sqrt{36 + 4 + 9 - 0} = 7$.',

@@ -1661,20 +1661,29 @@
     activeKeyCleanup = null;
   }
 
-  function countDollars(str) {
-    let c = 0;
+  function scanMathState(str, initState) {
+    let inDisp = Boolean(initState && initState.inDisp);
+    let inInl = Boolean(initState && initState.inInl);
     for (let i = 0; i < str.length; i++) {
-      if (str[i] === '$' && (i === 0 || str[i - 1] !== '\\')) c++;
+      if (str[i] === '$' && (i === 0 || str[i - 1] !== '\\')) {
+        if (str[i + 1] === '$' && !inInl) {
+          inDisp = !inDisp;
+          i++;
+        } else if (!inDisp) {
+          inInl = !inInl;
+        }
+      }
     }
-    return c;
+    return { inDisp: inDisp, inInl: inInl };
   }
 
-  /* Math-safe, parenthesis-safe & HTML-tag-safe first-sentence extractor using DOM nodes */
+  /* Math-safe ($...$ and $$...$$), parenthesis-safe & HTML-tag-safe first-sentence extractor */
   function firstSentenceHTML(srcEl, maxChars) {
     const limit = maxChars || 205;
     const out = document.createElement('div');
     let len = 0;
-    let dollars = 0;
+    let inDisp = false;
+    let inInl = false;
     let parens = 0;
     let done = false;
 
@@ -1683,12 +1692,22 @@
       if (nd.nodeType === 3) {
         const txt = nd.nodeValue || '';
         let cutAt = -1;
-        let dRun = dollars;
+        let dDisp = inDisp;
+        let dInl = inInl;
         let pRun = parens;
         for (let i = 0; i < txt.length; i++) {
           const ch = txt[i];
-          if (ch === '$' && (i === 0 || txt[i - 1] !== '\\')) dRun++;
-          if (dRun % 2 === 0) {
+          if (ch === '$' && (i === 0 || txt[i - 1] !== '\\')) {
+            if (txt[i + 1] === '$' && !dInl) {
+              dDisp = !dDisp;
+              i++;
+              continue;
+            } else if (!dDisp) {
+              dInl = !dInl;
+              continue;
+            }
+          }
+          if (!dDisp && !dInl) {
             if (ch === '(') pRun++;
             else if (ch === ')' && pRun > 0) pRun--;
             if (pRun === 0 && (ch === '.' || ch === ':' || ch === ';') && (len + i >= 34) && (i + 1 >= txt.length || /\s/.test(txt[i + 1]))) {
@@ -1710,7 +1729,8 @@
         } else {
           out.appendChild(document.createTextNode(txt));
           len += txt.length;
-          dollars = dRun;
+          inDisp = dDisp;
+          inInl = dInl;
           parens = pRun;
         }
       } else if (nd.nodeType === 1) {
@@ -1718,12 +1738,14 @@
         const t = clone.textContent || '';
         out.appendChild(clone);
         len += t.length;
-        dollars += countDollars(t);
+        const st = scanMathState(t, { inDisp: inDisp, inInl: inInl });
+        inDisp = st.inDisp;
+        inInl = st.inInl;
         for (let k = 0; k < t.length; k++) {
           if (t[k] === '(') parens++;
           else if (t[k] === ')' && parens > 0) parens--;
         }
-        if (len >= limit && dollars % 2 === 0 && parens === 0) done = true;
+        if (len >= limit && !inDisp && !inInl && parens === 0) done = true;
       }
     });
     return { html: out.innerHTML, truncated: done };
@@ -1972,19 +1994,29 @@
     return null;
   }
 
-  function renderFocusedProofHTML(pf, activeStepIdx, showAll) {
+  function renderFocusedProofHTML(pf, activeStepIdx, modeOrShowAll, compactReadAll) {
     if (!pf || !Array.isArray(pf.steps) || !pf.steps.length) return '';
     const total = pf.steps.length;
     const cur = Math.max(0, Math.min(total - 1, activeStepIdx || 0));
+    const mode = modeOrShowAll === true ? 'all' : (modeOrShowAll === 'all' || modeOrShowAll === 'full' ? modeOrShowAll : 'step');
+    const hasFullProof = Boolean(pf.fullProof);
 
     let h = '<div class="ss-proof-slide tab-panel-enter">';
     h += '  <div class="ss-example-head">';
-    h += '    <span class="tag tag-violet">' + App.icon('sparkles', 12) + '<span>Chứng minh · Bước ' + (showAll ? ('1–' + total) : ((cur + 1) + '/' + total)) + '</span></span>';
+    const badgeTxt = mode === 'full'
+      ? 'Bài CM đầy đủ'
+      : ('Chứng minh · Bước ' + (mode === 'all' ? ('1–' + total) : ((cur + 1) + '/' + total)));
+    h += '    <span class="tag tag-violet">' + App.icon('sparkles', 12) + '<span>' + badgeTxt + '</span></span>';
     h += '    <div class="ss-ex-dots">';
-    for (let i = 0; i < total; i++) {
-      h += '      <button type="button" class="ss-ex-dot ' + (!showAll && i === cur ? 'active' : (i < cur ? 'seen' : '')) + '" data-pf-goto="' + i + '" title="Bước ' + (i + 1) + '">' + (i + 1) + '</button>';
+    if (!compactReadAll) {
+      for (let i = 0; i < total; i++) {
+        h += '      <button type="button" class="ss-ex-dot ' + (mode === 'step' && i === cur ? 'active' : (mode === 'step' && i < cur ? 'seen' : '')) + '" data-pf-goto="' + i + '" title="Bước ' + (i + 1) + '">' + (i + 1) + '</button>';
+      }
+      h += '      <button type="button" class="ss-ex-all-chip ' + (mode === 'all' ? 'active' : '') + '" data-pf-mode="' + (mode === 'all' ? 'step' : 'all') + '">' + (mode === 'all' ? 'Từng bước' : 'Tất cả') + '</button>';
+      if (hasFullProof) {
+        h += '      <button type="button" class="ss-ex-all-chip ss-pf-full-chip ' + (mode === 'full' ? 'active' : '') + '" data-pf-mode="' + (mode === 'full' ? 'step' : 'full') + '" title="Xem bài trình bày chứng minh đầy đủ chuẩn bài thi">' + App.icon('fileText', 12) + '<span>Bài CM đầy đủ</span></button>';
+      }
     }
-    h += '      <button type="button" class="ss-ex-all-chip" data-pf-toggle-all="' + (showAll ? '0' : '1') + '">' + (showAll ? 'Từng bước' : 'Tất cả') + '</button>';
     h += '    </div>';
     h += '  </div>';
     h += '  <h4 class="ss-ps-title">' + (pf.title || 'Chứng minh &amp; Cách chứng minh') + '</h4>';
@@ -1995,18 +2027,44 @@
       h += '  <div class="ss-ps-method"><span class="ss-ps-lbl">Cách chứng minh</span><div>' + pf.method + '</div></div>';
     }
 
-    if (showAll) {
+    if (mode === 'full' && hasFullProof) {
+      h += '  <div class="ss-fullproof-box tab-panel-enter">';
+      h += '    <div class="ss-fullproof-head">' + App.icon('book', 13) + '<span>Bản chứng minh chi tiết chuẩn trình bày bài thi</span></div>';
+      h += '    <div class="ss-fullproof-body">' + pf.fullProof + '</div>';
+      h += '  </div>';
+    } else if (mode === 'all') {
       h += '  <ol class="ss-steps-list">';
       pf.steps.forEach(function (st, idx) {
-        h += '    <li class="ss-step-item"><span class="ss-step-num">' + (idx + 1) + '</span><div class="ss-step-body"><div class="ss-step-math">' + st.math + '</div>' + (st.why ? '<div class="ss-step-why"><strong>Vì sao?</strong> ' + st.why + '</div>' : '') + '</div></li>';
+        h += '    <li class="ss-step-item"><span class="ss-step-num">' + (idx + 1) + '</span><div class="ss-step-body">';
+        h += '      <div class="ss-step-math">' + st.math + '</div>';
+        if (st.detail) {
+          h += '      <details class="ss-step-detail-fold"' + (compactReadAll ? '' : ' open') + '>';
+          h += '        <summary>' + App.icon('sparkles', 12) + '<span>Chứng minh chi tiết bước ' + (idx + 1) + '</span>' + App.icon('chevronDown', 12) + '</summary>';
+          h += '        <div class="ss-step-detail-body">' + st.detail + '</div>';
+          h += '      </details>';
+        }
+        if (st.why) h += '      <div class="ss-step-why"><strong>Vì sao?</strong> ' + st.why + '</div>';
+        h += '    </div></li>';
       });
       h += '  </ol>';
+      if (compactReadAll && hasFullProof) {
+        h += '  <details class="ss-fullproof-fold">';
+        h += '    <summary>' + App.icon('fileText', 13) + '<span>Xem bản trình bày chứng minh đầy đủ chuẩn bài thi</span>' + App.icon('chevronDown', 13) + '</summary>';
+        h += '    <div class="ss-fullproof-body">' + pf.fullProof + '</div>';
+        h += '  </details>';
+      }
     } else {
       const st = pf.steps[cur];
       h += '  <div class="ss-step-item ss-step-focus tab-panel-enter">';
       h += '    <span class="ss-step-num">' + (cur + 1) + '</span>';
       h += '    <div class="ss-step-body">';
       h += '      <div class="ss-step-math">' + st.math + '</div>';
+      if (st.detail) {
+        h += '      <div class="ss-step-detail">';
+        h += '        <div class="ss-step-detail-head">' + App.icon('sparkles', 12) + '<span>Chứng minh chi tiết bước ' + (cur + 1) + '</span></div>';
+        h += '        <div class="ss-step-detail-body">' + st.detail + '</div>';
+        h += '      </div>';
+      }
       if (st.why) h += '      <div class="ss-step-why"><strong>Vì sao?</strong> ' + st.why + '</div>';
       h += '    </div>';
       h += '  </div>';
@@ -2145,7 +2203,7 @@
     const sgkOpenMap = {};     // { [blkKey]: bool }
     const proofOpenMap = {};   // { [blkKey]: bool }
     const proofStepMap = {};   // { [unitId]: number }
-    const proofShowAll = {};   // { [unitId]: bool }
+    const proofViewMode = {};  // { [unitId]: 'step' | 'all' | 'full' }
 
     function isUnitDone(unitId) {
       return getLessonRecord(sectionObj.id).passedUnits.indexOf(unitId) !== -1;
@@ -2236,7 +2294,7 @@
           Boolean(proofOpenMap[activeCard.blkKey])
         );
       } else if (activeCard.kind === 'proof') {
-        h += renderFocusedProofHTML(activeCard.proofData, proofStepMap[unit.id] || 0, Boolean(proofShowAll[unit.id]));
+        h += renderFocusedProofHTML(activeCard.proofData, proofStepMap[unit.id] || 0, proofViewMode[unit.id] || 'step', false);
       } else if (activeCard.kind === 'example') {
         h += renderFocusedExampleHTML(activeCard.ex, exStepMap[unit.id] || 0, Boolean(exShowAll[unit.id]));
       } else if (activeCard.kind === 'check') {
@@ -2245,7 +2303,8 @@
       h += '</div>';
 
       // Clean Slide Navigation Footer
-      const isProofMidStep = activeCard && activeCard.kind === 'proof' && !proofShowAll[unit.id] && ((proofStepMap[unit.id] || 0) < activeCard.proofData.steps.length - 1);
+      const curPfMode = proofViewMode[unit.id] || 'step';
+      const isProofMidStep = activeCard && activeCard.kind === 'proof' && curPfMode === 'step' && ((proofStepMap[unit.id] || 0) < activeCard.proofData.steps.length - 1);
       const isExampleMidStep = activeCard && activeCard.kind === 'example' && !exShowAll[unit.id] && ((exStepMap[unit.id] || 0) < activeCard.ex.steps.length - 1);
       const isLastCard = cardIdx >= deck.length - 1;
       let nextLabel = 'Tiếp theo →';
@@ -2260,7 +2319,7 @@
       }
 
       const canGoPrev = cardIdx > 0 || stepIdx > 0 ||
-        (activeCard && activeCard.kind === 'proof' && !proofShowAll[unit.id] && (proofStepMap[unit.id] || 0) > 0) ||
+        (activeCard && activeCard.kind === 'proof' && curPfMode === 'step' && (proofStepMap[unit.id] || 0) > 0) ||
         (activeCard && activeCard.kind === 'example' && !exShowAll[unit.id] && (exStepMap[unit.id] || 0) > 0);
 
       h += '<div class="ss-deck-footer">';
@@ -2365,7 +2424,7 @@
       const unit = units[stepIdx];
       const deck = buildUnitDeck(unit);
       const activeCard = deck[cardIdx];
-      if (activeCard && activeCard.kind === 'proof' && !proofShowAll[unit.id]) {
+      if (activeCard && activeCard.kind === 'proof' && (proofViewMode[unit.id] || 'step') === 'step') {
         const curPf = proofStepMap[unit.id] || 0;
         if (curPf < activeCard.proofData.steps.length - 1) {
           proofStepMap[unit.id] = curPf + 1;
@@ -2401,7 +2460,7 @@
       const unit = units[stepIdx];
       const deck = buildUnitDeck(unit);
       const activeCard = deck[cardIdx];
-      if (activeCard && activeCard.kind === 'proof' && !proofShowAll[unit.id]) {
+      if (activeCard && activeCard.kind === 'proof' && (proofViewMode[unit.id] || 'step') === 'step') {
         const curPf = proofStepMap[unit.id] || 0;
         if (curPf > 0) {
           proofStepMap[unit.id] = curPf - 1;
@@ -2447,7 +2506,7 @@
         units.forEach(function (u, i) {
           const done = isUnitDone(u.id);
           const act = i === stepIdx;
-          h += '    <button type="button" class="ss-step-pill ' + (act ? 'active' : 'compact') + ' ' + (done ? 'done' : '') + '" data-ss-goto="' + i + '" title="Chặng ' + (i + 1) + ': ' + escapeHtml(u.title) + '">';
+          h += '    <button type="button" class="ss-step-pill ' + (act ? 'active' : 'compact') + ' ' + (done ? 'done' : '') + '" data-ss-goto="' + i + '" title="Chặng ' + (i + 1) + ': ' + escapeHtml(App.plainMathText ? App.plainMathText(u.title) : u.title) + '">';
           h += '      <span class="ss-pill-num">' + (done ? App.icon('check', 12) : (i + 1)) + '</span>';
           if (act) h += '      <span class="ss-pill-lbl">' + escapeHtml(u.title) + '</span>';
           h += '    </button>';
@@ -2529,7 +2588,7 @@
           h += '    <div class="ss-readall-proofs" id="ss-ra-proofs"><h3>Chứng minh &amp; Cách chứng minh chi tiết (' + lessonProofs.length + ' chuyên đề)</h3>';
           h += '      <div class="ss-readall-proofs-grid">';
           lessonProofs.forEach(function (item) {
-            h += '        <div class="ss-readall-proof-box">' + renderFocusedProofHTML(item.pf, 0, true) + '</div>';
+            h += '        <div class="ss-readall-proof-box">' + renderFocusedProofHTML(item.pf, 0, 'all', true) + '</div>';
           });
           h += '      </div>';
           h += '    </div>';
@@ -2731,16 +2790,18 @@
       leftEl.querySelectorAll('[data-pf-goto]').forEach(function (b) {
         b.addEventListener('click', function () {
           proofStepMap[unit.id] = Number(b.dataset.pfGoto);
-          proofShowAll[unit.id] = false;
+          proofViewMode[unit.id] = 'step';
           if (App.SoundFX) App.SoundFX.play('pop');
           updateLeftPaneOnly();
         });
       });
 
-      const pfTogAll = leftEl.querySelector('[data-pf-toggle-all]');
-      if (pfTogAll) pfTogAll.addEventListener('click', function () {
-        proofShowAll[unit.id] = pfTogAll.dataset.pfToggleAll === '1';
-        updateLeftPaneOnly();
+      leftEl.querySelectorAll('[data-pf-mode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          proofViewMode[unit.id] = b.dataset.pfMode;
+          if (App.SoundFX) App.SoundFX.play('click');
+          updateLeftPaneOnly();
+        });
       });
 
       leftEl.querySelectorAll('[data-ex-goto]').forEach(function (b) {

@@ -10,7 +10,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.1-1',
         format: 'truefalse',
         level: 'basic',
-        title: 'Tính chất kết hợp của phép nhân có hướng trong V_E^3',
+        title: 'Tính chất kết hợp của phép nhân có hướng trong $\\mathbf{V}_E^3$',
         source: 'Đúng / Sai bẫy thi',
         statement: 'Xét mệnh đề sau: Trong không gian vectơ Ơclit $\\mathbf{V}_E^3$, phép nhân có hướng có tính kết hợp, tức là với mọi $\\vec{a}, \\vec{b}, \\vec{c} \\in \\mathbf{V}_E^3$, ta luôn có $(\\vec{a} \\wedge \\vec{b}) \\wedge \\vec{c} = \\vec{a} \\wedge (\\vec{b} \\wedge \\vec{c})$.',
         isTrue: false,
@@ -27,7 +27,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.1-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Côsin góc giữa hai thanh xà vòm đá trong V_E^3',
+        title: 'Côsin góc giữa hai thanh xà vòm đá trong $\\mathbf{V}_E^3$',
         source: 'Điền khuyết nhanh',
         statement: 'Trong $\\mathbf{V}_E^3$ với cơ sở trực chuẩn, hai thanh xà của một vòm đá Cổ Thành được biểu diễn bởi $\\vec{u} = (2, -1, 2)$ và $\\vec{v} = (0, 3, 4)$. Giá trị $\\cos(\\widehat{\\vec{u}, \\vec{v}})$ bằng [ ___ ].',
         quickCheck: {
@@ -94,7 +94,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.2-1',
         format: 'truefalse',
         level: 'basic',
-        title: 'Tính duy nhất của cấu trúc Ơclit trên không gian afin A^n',
+        title: 'Tính duy nhất của cấu trúc Ơclit trên không gian afin $\\mathbf{A}^n$',
         source: 'Đúng / Sai bẫy thi',
         statement: 'Xét mệnh đề sau: Trên một không gian afin $\\mathbf{A}^n$ ($n \\ge 1$) cho trước, chỉ tồn tại duy nhất một tích vô hướng trên $\\overrightarrow{\\mathbf{A}^n}$ để biến $\\mathbf{A}^n$ thành không gian Ơclit $\\mathbf{E}^n$.',
         isTrue: false,
@@ -130,7 +130,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.2-3',
         format: 'mcq_mini',
         level: 'intermediate',
-        title: 'Điều kiện hai đường chéo tứ giác vuông góc trong E^n',
+        title: 'Điều kiện hai đường chéo tứ giác vuông góc trong $\\mathbf{E}^n$',
         source: 'Vận dụng nhanh',
         statement: 'Trong không gian Ơclit $\\mathbf{E}^n$, xét tứ giác $ABCD$ (không nhất thiết phẳng) có hai đường chéo $AC$ và $BD$ vuông góc với nhau ($\\overrightarrow{AC} \\cdot \\overrightarrow{BD} = 0$). Đẳng thức nào sau đây luôn đúng?',
         options: [
@@ -198,7 +198,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.3-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Khoảng cách giữa hai đèn hiệu trên tường thành E^4',
+        title: 'Khoảng cách giữa hai đèn hiệu trên tường thành $\\mathbf{E}^4$',
         source: 'Điền khuyết nhanh',
         statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, hai đèn hiệu trên tường thành cổ đặt tại $A(1, -2, 3, -1)$ và $B(3, -1, 1, 3)$. Khoảng cách $d(A, B)$ giữa hai đèn hiệu bằng [ ___ ].',
         quickCheck: {
@@ -266,7 +266,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.4-1',
         format: 'truefalse',
         level: 'basic',
-        title: 'Giao của hai 2-phẳng hoàn toàn vuông góc trong E^4',
+        title: 'Giao của hai 2-phẳng hoàn toàn vuông góc trong $\\mathbf{E}^4$',
         source: 'Đúng / Sai bẫy thi',
         statement: 'Xét mệnh đề sau: Trong không gian Ơclit $\\mathbf{E}^4$, hai $2$-phẳng $(P)$ và $(Q)$ hoàn toàn vuông góc với nhau (tức mọi vectơ thuộc $\\vec{P}$ đều vuông góc với mọi vectơ thuộc $\\vec{Q}$) luôn cắt nhau tại một điểm duy nhất.',
         isTrue: true,
@@ -282,7 +282,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.4-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Khoảng cách từ điểm quan sát đến siêu phẳng cổng thành trong E^4',
+        title: 'Khoảng cách từ điểm quan sát đến siêu phẳng cổng thành trong $\\mathbf{E}^4$',
         source: 'Điền khuyết nhanh',
         statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, bức tường cổng thành nằm trên siêu phẳng $(H): x_1 + 2x_2 - 2x_3 + 4x_4 - 3 = 0$. Khoảng cách từ điểm quan sát $M(2, 1, -1, 3)$ đến siêu phẳng $(H)$ bằng [ ___ ].',
         quickCheck: {
@@ -301,7 +301,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.4-3',
         format: 'mcq_mini',
         level: 'intermediate',
-        title: 'Lập phương trình phẳng bù vuông góc trong E^4',
+        title: 'Lập phương trình phẳng bù vuông góc trong $\\mathbf{E}^4$',
         source: 'Vận dụng nhanh',
         statement: 'Trong $\\mathbf{E}^4$ (mục tiêu trực chuẩn), cho $2$-phẳng $(P)$ đi qua $A(1, 0, -1, 2)$ có cặp vectơ chỉ phương $\\vec{u}_1 = (1, 1, 0, 1)$ và $\\vec{u}_2 = (0, 1, 1, -1)$. Phương trình tổng quát của phẳng $(Q)$ đi qua $M(2, 1, 0, 1)$ và bù vuông góc với $(P)$ (tức $\\vec{Q} = \\vec{P}^\\perp$) là:',
         options: [
@@ -325,7 +325,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.4-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Khoảng cách giữa hai cầu vòm chéo nhau trong E^4',
+        title: 'Khoảng cách giữa hai cầu vòm chéo nhau trong $\\mathbf{E}^4$',
         source: 'Thực chiến Cổ Thành',
         statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, hai thanh giằng của cầu tháp Cổ Thành nằm trên hai đường thẳng chéo nhau: $d_1$ đi qua $A(3, 2, 1, 1)$ có VTCP $\\vec{u}_1 = (1, 1, 0, 0)$ và $d_2$ đi qua $B(0, 1, -1, -3)$ có VTCP $\\vec{u}_2 = (0, 0, 1, 1)$. Tính khoảng cách $d(d_1, d_2)$ giữa hai đường thẳng này.',
         quickCheck: {
@@ -370,7 +370,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.5-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Góc giữa hai đường thẳng chiếu sáng trên vòm cổ thành E^4',
+        title: 'Góc giữa hai đường thẳng chiếu sáng trên vòm cổ thành $\\mathbf{E}^4$',
         source: 'Điền khuyết nhanh',
         statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, hai tia sáng trên vòm cổ thành đi dọc theo hai đường thẳng có VTCP lần lượt là $\\vec{u} = (1, 1, 0, 0)$ và $\\vec{v} = (1, 0, 1, 0)$. Góc giữa hai đường thẳng đó bằng [ ___ ] độ.',
         quickCheck: {
@@ -390,7 +390,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.5-3',
         format: 'mcq_mini',
         level: 'intermediate',
-        title: 'Góc giữa hai siêu phẳng trong E^4',
+        title: 'Góc giữa hai siêu phẳng trong $\\mathbf{E}^4$',
         source: 'Vận dụng nhanh',
         statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, tính góc giữa hai siêu phẳng $(H_1): x_1 + x_2 + x_3 + x_4 - 1 = 0$ và $(H_2): x_1 - x_2 + x_3 + x_4 + 5 = 0$.',
         options: ['$30^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$'],
@@ -409,7 +409,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.5-4',
         format: 'calc',
         level: 'advanced',
-        title: 'Góc giữa thanh dầm cầu tháp và 2-phẳng sàn cổng trong E^4',
+        title: 'Góc giữa thanh dầm cầu tháp và 2-phẳng sàn cổng trong $\\mathbf{E}^4$',
         source: 'Thực chiến Cổ Thành',
         statement: 'Trong $\\mathbf{E}^4$ (mục tiêu trực chuẩn), một thanh dầm cầu tháp nằm trên đường thẳng $d$ có VTCP $\\vec{u} = (1, 1, 1, -1)$ và mặt sàn cổng thành là $2$-phẳng $(P)$ đi qua $O$ có cặp VTCP trực giao $\\vec{v}_1 = (1, 1, 1, 1)$, $\\vec{v}_2 = (1, -1, 1, -1)$. Tính góc $\\varphi$ (theo đơn vị độ) giữa đường thẳng $d$ và $2$-phẳng $(P)$.',
         quickCheck: {
@@ -472,7 +472,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.6-3',
         format: 'mcq_mini',
         level: 'intermediate',
-        title: 'Nhận dạng phép quay, tìm tâm và góc quay trong E^2',
+        title: 'Nhận dạng phép quay, tìm tâm và góc quay trong $\\mathbf{E}^2$',
         source: 'Vận dụng nhanh',
         statement: 'Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, cho phép dời hình $f$ có biểu thức tọa độ $\\begin{cases} x\'_1 = -x_2 + 3 \\\\ x\'_2 = x_1 - 1. \\end{cases}$ Kết luận nào sau đây về $f$ là đúng?',
         options: [
@@ -623,7 +623,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.8-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Tỉ số đồng dạng của bản vẽ thu phóng Cổ Thành trong E^3',
+        title: 'Tỉ số đồng dạng của bản vẽ thu phóng Cổ Thành trong $\\mathbf{E}^3$',
         source: 'Điền khuyết nhanh',
         statement: 'Một mô hình Cổ Thành trong $\\mathbf{E}^3$ (mục tiêu trực chuẩn) được biến đổi bởi phép đồng dạng $f$ có phương trình: $x\'_1 = 2x_1 - 2x_2 + x_3 + 1$, $x\'_2 = x_1 + 2x_2 + 2x_3 - 3$, $x\'_3 = 2x_1 + x_2 - 2x_3 + 5$. Tỉ số đồng dạng $k$ của $f$ bằng [ ___ ].',
         quickCheck: {
@@ -643,7 +643,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.8-3',
         format: 'mcq_mini',
         level: 'intermediate',
-        title: 'Tìm tỉ số và điểm bất động của phép đồng dạng trong E^2',
+        title: 'Tìm tỉ số và điểm bất động của phép đồng dạng trong $\\mathbf{E}^2$',
         source: 'Vận dụng nhanh',
         statement: 'Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, xét phép biến đổi đồng dạng $f$ có phương trình $\\begin{cases} x\'_1 = 2x_1 - 2x_2 + 3 \\\\ x\'_2 = 2x_1 + 2x_2 - 4. \\end{cases}$ Tỉ số đồng dạng $k$ và tâm đồng dạng (điểm bất động) $I$ của $f$ là:',
         options: [
@@ -730,7 +730,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.9-3',
         format: 'mcq_mini',
         level: 'intermediate',
-        title: 'Tìm mặt phẳng kính chính của mặt bậc hai trong E^3',
+        title: 'Tìm mặt phẳng kính chính của mặt bậc hai trong $\\mathbf{E}^3$',
         source: 'Vận dụng nhanh',
         statement: 'Trong $\\mathbf{E}^3$ (mục tiêu trực chuẩn), cho mặt bậc hai $(S): 2x_1^2 + 2x_2^2 + 2x_3^2 + 2x_1x_2 + 2x_1x_3 + 2x_2x_3 - 4x_1 - 8x_2 - 4x_3 + 1 = 0$. Biết $\\vec{c} = (1, 1, 1)$ là một phương chính của $(S)$. Phương trình mặt phẳng kính chính (mặt phẳng đối xứng vuông góc) liên hợp với phương chính $\\vec{c}$ là:',
         options: [
@@ -799,7 +799,7 @@ window.AfinApp.LESSON_EXERCISES = window.AfinApp.LESSON_EXERCISES || {};
         id: 'more-2.10-2',
         format: 'fillblank',
         level: 'basic',
-        title: 'Tính phương tích của một điểm đối với siêu cầu trong E^4',
+        title: 'Tính phương tích của một điểm đối với siêu cầu trong $\\mathbf{E}^4$',
         source: 'Điền khuyết nhanh',
         statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho siêu cầu $(S): x_1^2 + x_2^2 + x_3^2 + x_4^2 - 2x_1 + 4x_2 - 6x_3 + 2x_4 - 10 = 0$. Phương tích $\\mathcal{P}_{M_0/(S)}$ của điểm $M_0(3, -1, 2, 0)$ đối với siêu cầu $(S)$ bằng [ ___ ].',
         quickCheck: {

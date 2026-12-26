@@ -86,7 +86,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.2-u1': {
-      title: 'Chứng minh tích vô hướng cảm sinh mêtric chuẩn trên E^n',
+      title: 'Chứng minh tích vô hướng cảm sinh mêtric chuẩn trên $\\mathbf{E}^n$',
       theorem: 'Nếu $\\mathbf{E}^n$ là không gian afin thực liên kết với $\\mathbf{V}_E^n$ (có dạng song tuyến tính đối xứng xác định dương $\\langle \\cdot, \\cdot \\rangle$), thì $d(M, N) = |\\overrightarrow{MN}| = \\sqrt{\\langle \\overrightarrow{MN}, \\overrightarrow{MN} \\rangle}$ thỏa mãn cả 3 tiên đề mêtric.',
       method: '<strong>Kỹ thuật kiểm chứng trực tiếp 3 tiên đề mêtric:</strong> Kết nối các tiên đề không gian afin (tác động tự do, hệ thức Chasles) với các tiên đề tích vô hướng (xác định dương, song tuyến tính đối xứng, bất đẳng thức tam giác).',
       steps: [
@@ -111,7 +111,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.2-u2': {
-      title: 'Chứng minh mọi m-phẳng trong E^n đều là không gian Ơclit E^m',
+      title: 'Chứng minh mọi $m$-phẳng trong $\\mathbf{E}^n$ đều là không gian Ơclit $\\mathbf{E}^m$',
       theorem: 'Với mọi $m$-phẳng $\\alpha$ trong $\\mathbf{E}^n$ ($0 \\le m \\le n$), phép thu hẹp tích vô hướng của $\\overline{\\mathbf{E}^n}$ xuống không gian vectơ phương $\\vec{\\alpha}$ là một tích vô hướng trên $\\vec{\\alpha}$, biến $\\alpha$ thành không gian Ơclit $\\mathbf{E}^m$.',
       method: '<strong>Kỹ thuật kiểm tra tiên đề trên phép thu hẹp:</strong> Dựa vào tính chất "đóng" của không gian vectơ con $\\vec{\\alpha}$ và tính phổ quát ($\\forall$) của cả 4 tiên đề tích vô hướng.',
       steps: [
@@ -236,7 +236,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.4-u1': {
-      title: 'Chứng minh phân tích trực giao V_E^n = α ⊕ α⊥ & tính cực tiểu của hình chiếu vuông góc',
+      title: 'Chứng minh phân tích trực giao $\\mathbf{V}_E^n = \\vec{\\alpha} \\oplus \\vec{\\alpha}^\\perp$ &amp; tính cực tiểu của hình chiếu vuông góc',
       theorem: 'Với mọi không gian vectơ con $\\vec{\\alpha} \\subseteq \\mathbf{V}_E^n$: (1) $\\mathbf{V}_E^n = \\vec{\\alpha} \\oplus \\vec{\\alpha}^\\perp$ và $\\dim\\vec{\\alpha}^\\perp = n - \\dim\\vec{\\alpha}$; (2) Hình chiếu vuông góc $H$ của $A$ lên phẳng $\\alpha = A_0 + \\vec{\\alpha}$ thỏa $d(A, H) \\le d(A, M)$ với mọi $M \\in \\alpha$.',
       method: '<strong>Kỹ thuật cơ sở trực chuẩn (Gram–Schmidt) + định lí Pitago:</strong> Trừ đi các thành phần chiếu lên cơ sở trực chuẩn của $\\vec{\\alpha}$ để chứng minh phân tích tổng trực tiếp, sau đó áp Pitago cho tam giác vuông $AHM$.',
       steps: [
@@ -452,7 +452,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.6-u2': {
-      title: 'Chứng minh điều kiện ma trận B^T B = I_n cho phép dời hình loại 1 & loại 2',
+      title: 'Chứng minh điều kiện ma trận $B^T B = I_n$ cho phép dời hình loại $1$ &amp; loại $2$',
       theorem: 'Trong mục tiêu trực chuẩn của $\\mathbf{E}^n$, ánh xạ afin $f: [x\'] = B[x] + [b]$ là phép dời hình $\\iff B^T B = I_n$; khi đó $\\det B = +1$ (loại 1 / thuận) hoặc $\\det B = -1$ (loại 2 / nghịch).',
       method: '<strong>Kỹ thuật dạng toàn phương đối xứng & phân cực:</strong> Biểu diễn $d^2(M\', N\') = d^2(M, N)$ thành $[u]^T(B^TB - I_n)[u] = 0$ với mọi $[u] \\in \\mathbf{R}^n$, rồi dùng tính đối xứng của $B^TB - I_n$ để ép toàn bộ ma trận bằng $0$.',
       steps: [
@@ -477,7 +477,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.6-u3': {
-      title: 'Phân loại 4 dạng phép dời hình trong E^2 bằng trị riêng của ma trận trực giao B',
+      title: 'Phân loại $4$ dạng phép dời hình trong $\\mathbf{E}^2$ bằng trị riêng của ma trận trực giao $B$',
       theorem: 'Mọi phép dời hình $f: [x\'] = B[x] + [b]$ trong $\\mathbf{E}^2$ ($B^TB = I_2$) thuộc đúng 1 trong 4 dạng: tịnh tiến ($\\det B = +1, B = I_2$), quay ($\\det B = +1, B \\neq I_2$), đối xứng trục ($\\det B = -1$, có điểm kép), hoặc đối xứng trượt ($\\det B = -1$, vô điểm kép).',
       method: '<strong>Kỹ thuật phân tích phổ của ma trận trực giao $2 \\times 2$:</strong> Mọi trị riêng phức $\\lambda$ của $B$ đều có môđun $|\\lambda| = 1$ và tích $\\lambda_1 \\lambda_2 = \\det B \\in \\{+1, -1\\}$; chia hai nhánh theo dấu $\\det B$ và số điểm kép.',
       steps: [
@@ -506,7 +506,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.6-u4': {
-      title: 'Chứng minh tồn tại và duy nhất trục bất biến của phép đối xứng trượt trong E^2',
+      title: 'Chứng minh tồn tại và duy nhất trục bất biến của phép đối xứng trượt trong $\\mathbf{E}^2$',
       theorem: 'Nếu phép dời hình $f: [x\'] = B[x] + [b]$ trong $\\mathbf{E}^2$ có $\\det B = -1$ và không có điểm kép, thì tồn tại duy nhất một đường thẳng $d$ thỏa $f(d) = d$, đồng thời $f = T_{\\vec{v}} \\circ s_d = s_d \\circ T_{\\vec{v}}$ với vectơ trượt $\\vec{v} \\neq \\vec{0}$ song song $d$ xác định duy nhất.',
       method: '<strong>Kỹ thuật dạng chuẩn tắc theo cơ sở riêng & kiểm tra mọi phương bất biến:</strong> Đưa $f$ về dạng $(X + c_1, -Y_1)$ với $c_1 \\neq 0$, chứng minh trục $Y_1 = 0$ bất biến, rồi dùng hai phương riêng của $B$ để loại sạch mọi đường thẳng khác.',
       steps: [
@@ -535,7 +535,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.7-u1': {
-      title: 'Chứng minh Isom(E^n) là nhóm con của GA(A^n) & tự động kế thừa bất biến afin',
+      title: 'Chứng minh $\\mathrm{Isom}(\\mathbf{E}^n)$ là nhóm con của $\\mathrm{GA}(\\mathbf{A}^n)$ &amp; tự động kế thừa bất biến afin',
       theorem: 'Nhóm các phép dời hình $\\mathscr{D}^n = \\mathrm{Isom}(\\mathbf{E}^n)$ là một nhóm con của nhóm afin $\\mathscr{A}^n = \\mathrm{GA}(\\mathbf{A}^n)$; do đó mọi phép dời hình tự động bảo toàn trung điểm, tỉ số đơn và tính song song.',
       method: '<strong>Kỹ thuật tiêu chuẩn nhóm con & nguyên lí Erlangen:</strong> Dựa vào kết quả mục 2.6-u1 ($\\mathscr{D}^n \\subseteq \\mathscr{A}^n$), kiểm tra tính đóng với $\\mathrm{id}$, phép hợp thành, phép nghịch đảo; rồi suy ra kế thừa bất biến.',
       steps: [
@@ -639,7 +639,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.8-u2': {
-      title: 'Chứng minh chuỗi nhóm con thực sự D^n ⊊ S^n ⊊ A^n & bất biến góc, tỉ số khoảng cách',
+      title: 'Chứng minh chuỗi nhóm con thực sự $\\mathscr{D}^n \\subsetneq \\mathscr{S}^n \\subsetneq \\mathscr{A}^n$ &amp; bất biến góc, tỉ số khoảng cách',
       theorem: 'Với $n \\ge 2$, ta có chuỗi bao hàm nhóm con thực sự $\\mathscr{D}^n \\subsetneq \\mathscr{S}^n \\subsetneq \\mathscr{A}^n$; mọi phép đồng dạng $f \\in \\mathscr{S}^n$ bảo toàn góc và tỉ số khoảng cách.',
       method: '<strong>Kỹ thuật kiểm tra cấu trúc nhóm + phản ví dụ phân tầng:</strong> Dùng vị tự $h_{O, 2}$ để tách $\\mathscr{D}^n \\subsetneq \\mathscr{S}^n$ và phép trượt để tách $\\mathscr{S}^n \\subsetneq \\mathscr{A}^n$; rút gọn $k$ và $k^2$ để chứng minh bất biến.',
       steps: [
@@ -664,7 +664,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.8-u3': {
-      title: 'Chứng minh dấu hiệu B^T B = k^2 I_n & tỉ lệ diện tích k^2, thể tích k^3',
+      title: 'Chứng minh dấu hiệu $B^T B = k^2 I_n$ &amp; tỉ lệ diện tích $k^2$, thể tích $k^3$',
       theorem: 'Trong mục tiêu trực chuẩn của $\\mathbf{E}^n$, phép biến đổi $f: [x\'] = B[x] + [b]$ là phép đồng dạng tỉ số $k > 0$ $\\iff B^T B = k^2 I_n$. Khi đó $|\\det B| = k^n$, diện tích ($2$-chiều) nhân $k^2$ và thể tích ($3$-chiều) nhân $k^3$.',
       method: '<strong>Kỹ thuật phân cực với $k^2 I_n$ & định thức ma trận ảnh:</strong> Chuyển điều kiện khoảng cách về $[u]^T(B^TB - k^2 I_n)[u] = 0$, lấy định thức suy ra $|\\det B| = k^n$ và áp công thức diện tích/thể tích.',
       steps: [
@@ -768,7 +768,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.10-u1': {
-      title: 'Chứng minh phương trình siêu tiếp diện tại M_0 ∈ (S)',
+      title: 'Chứng minh phương trình siêu tiếp diện tại $M_0 \\in (S)$',
       theorem: 'Với siêu cầu thực $(S): |\\overrightarrow{IM}|^2 = R^2$ ($R > 0$) trong $\\mathbf{E}^n$ và điểm $M_0 \\in (S)$, siêu tiếp diện của $(S)$ tại $M_0$ có phương trình $\\overrightarrow{IM_0} \\cdot \\overrightarrow{M_0M} = 0$ (tức vuông góc với bán kính $IM_0$).',
       method: '<strong>Kỹ thuật nghiệm kép của giao tuyến đường thẳng – siêu cầu:</strong> Tham số hóa mọi đường thẳng qua $M_0$ dưới dạng $M(t) = M_0 + t\\vec{u}$, xét phương trình bậc 2 theo $t$ và ép $t = 0$ là nghiệm bội hai.',
       steps: [
@@ -818,7 +818,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
     },
 
     '2.10-u3': {
-      title: 'Chứng minh siêu phẳng đẳng phương vuông góc với đường nối hai tâm I_1I_2',
+      title: 'Chứng minh siêu phẳng đẳng phương vuông góc với đường nối hai tâm $I_1I_2$',
       theorem: 'Cho hai siêu cầu tổng quát không đồng tâm $(S_1), (S_2)$ có tâm $I_1 \\neq I_2$ trong $\\mathbf{E}^n$. Tập hợp $\\mathscr{H} = \\{M \\in \\mathbf{E}^n : \\mathscr{P}(M/(S_1)) = \\mathscr{P}(M/(S_2))\\}$ là một siêu phẳng vuông góc với đường thẳng $I_1 I_2$.',
       method: '<strong>Kỹ thuật khử đồng loạt số hạng bậc hai $\\sum x_i^2$:</strong> Viết cả hai phương trình ở dạng chuẩn hóa (hệ số bậc hai bằng $1$), trừ vế để thu phương trình tuyến tính và đối chiếu vectơ pháp tuyến với $\\overrightarrow{I_1I_2}$.',
       steps: [

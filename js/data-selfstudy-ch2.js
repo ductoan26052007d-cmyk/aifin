@@ -2,7 +2,7 @@ window.AfinApp = window.AfinApp || {};
 window.AfinApp.SELF_STUDY = window.AfinApp.SELF_STUDY || {};
 
 window.AfinApp.SELF_STUDY['2.1'] = {
-  goal: 'Làm chủ 4 tiên đề tích vô hướng, công thức độ dài – góc – trực giao và thành thạo tích có hướng, tích hỗn hợp trong V_E^3 để tránh bẫy thi.',
+  goal: 'Làm chủ 4 tiên đề tích vô hướng, công thức độ dài – góc – trực giao và thành thạo tích có hướng, tích hỗn hợp trong $\\mathbf{V}_E^3$ để tránh bẫy thi.',
   estMinutes: 6,
   units: [
     {
@@ -40,7 +40,7 @@ window.AfinApp.SELF_STUDY['2.1'] = {
     },
     {
       id: '2.1-u2',
-      title: 'Tích có hướng & Tích hỗn hợp trong V_E^3',
+      title: 'Tích có hướng & Tích hỗn hợp trong $\\mathbf{V}_E^3$',
       coachGuide: 'Nhớ cặp hình ảnh kinh điển trong $\\mathbf{V}_E^3$: độ dài tích có hướng $|\\vec{a} \\wedge \\vec{b}|$ là <strong>diện tích</strong> hình bình hành, còn trị tuyệt đối tích hỗn hợp $|(\\vec{a}, \\vec{b}, \\vec{c})|$ là <strong>thể tích</strong> hình hộp. Đề thi rất thích kiểm tra quy tắc đổi dấu khi hoán vị hai vectơ!',
       blockIndices: [2],
       visualId: 'vis-2.1-u2',
@@ -108,17 +108,17 @@ window.AfinApp.SELF_STUDY['2.1'] = {
 };
 
 window.AfinApp.SELF_STUDY['2.2'] = {
-  goal: 'Hiểu đúng bản chất không gian Ơclit E^n = không gian afin thực + tích vô hướng, nắm cấu trúc Ơclit cảm sinh trên m-phẳng và phân biệt dứt khoát A^n với E^n.',
+  goal: 'Hiểu đúng bản chất không gian Ơclit $\\mathbf{E}^n$ = không gian afin thực + tích vô hướng, nắm cấu trúc Ơclit cảm sinh trên m-phẳng và phân biệt dứt khoát $\\mathbf{A}^n$ với $\\mathbf{E}^n$.',
   estMinutes: 5,
   units: [
     {
       id: '2.2-u1',
-      title: 'Định nghĩa Không gian Ơclit E^n',
+      title: 'Định nghĩa Không gian Ơclit $\\mathbf{E}^n$',
       coachGuide: 'Định nghĩa $\\mathbf{E}^n$ cực gọn nhưng chứa 2 từ khóa bắt buộc: phải là không gian afin <strong>thực</strong> (trên $\\mathbf{R}$) và có không gian vectơ liên kết là không gian vectơ Ơclit $\\mathbf{V}_E^n$ hữu hạn chiều. Đề trắc nghiệm lý thuyết rất hay gài bẫy trường số phức $\\mathbf{C}$ hoặc bỏ điều kiện xác định dương.',
       blockIndices: [0],
       visualId: 'vis-2.2-u1',
       workedExample: {
-        title: 'Ví dụ minh họa chi tiết: Trang bị tích vô hướng khác chính tắc trên R^2',
+        title: 'Ví dụ minh họa chi tiết: Trang bị tích vô hướng khác chính tắc trên $\\mathbf{R}^2$',
         prompt: 'Trên không gian vectơ $\\mathbf{R}^2$, xét $f(\\vec{a}, \\vec{b}) = 2a_1b_1 + 3a_2b_2$. Chứng minh $(\\mathbf{R}^2, f)$ tạo nên một không gian Ơclit $\\mathbf{E}^2$ và tính độ dài $\\vec{u} = (1, 1)$ theo tích vô hướng này.',
         steps: [
           {
@@ -150,7 +150,7 @@ window.AfinApp.SELF_STUDY['2.2'] = {
       blockIndices: [1],
       visualId: 'vis-2.2-u2',
       workedExample: {
-        title: 'Ví dụ minh họa chi tiết: Không gian Ơclit con trên 2-phẳng trong E^4',
+        title: 'Ví dụ minh họa chi tiết: Không gian Ơclit con trên 2-phẳng trong $\\mathbf{E}^4$',
         prompt: 'Trong mô hình số học $\\mathbf{E}^4$ ($\\mathbf{R}^4$ với tích vô hướng chính tắc), xét $2$-phẳng $\\alpha$ qua $A(1, 0, 0, 0)$ có phương sinh bởi $\\vec{u} = (1, 1, 0, 0)$ và $\\vec{v} = (0, 0, 1, 1)$. Hỏi $\\alpha$ là không gian Ơclit mấy chiều và góc giữa $\\vec{u}, \\vec{v}$ trong $\\alpha$ bằng bao nhiêu?',
         steps: [
           {
@@ -183,12 +183,12 @@ window.AfinApp.SELF_STUDY['2.2'] = {
     },
     {
       id: '2.2-u3',
-      title: 'Phân biệt rành mạch A^n và E^n',
+      title: 'Phân biệt rành mạch $\\mathbf{A}^n$ và $\\mathbf{E}^n$',
       coachGuide: 'Hãy bấm nút chuyển đổi ở khung minh họa bên dưới để thấy rõ "phép màu" khi bật tích vô hướng: hình bình hành trở thành hình vuông, elip phân biệt được với đường tròn. Trong trắc nghiệm, luôn đọc kỹ đề cho $\\mathbf{A}^n$ hay $\\mathbf{E}^n$ để lọc ngay các khái niệm hợp lệ!',
       blockIndices: [2],
       visualId: 'vis-2.2',
       workedExample: {
-        title: 'Ví dụ phân loại nhanh: Khái niệm nào sống được trong A^2, khái niệm nào cần E^2?',
+        title: 'Ví dụ phân loại nhanh: Khái niệm nào sống được trong $\\mathbf{A}^2$, khái niệm nào cần $\\mathbf{E}^2$?',
         prompt: 'Cho 4 khái niệm: (1) Trọng tâm $G$ của $\\triangle ABC$; (2) Tỉ số đơn $(ABC)$ của 3 điểm thẳng hàng; (3) Trực tâm $H$ của $\\triangle ABC$; (4) Đường trung trực đoạn $AB$. Phân loại chúng vào $\\mathbf{A}^2$ và $\\mathbf{E}^2$.',
         steps: [
           {
@@ -335,7 +335,7 @@ window.AfinApp.SELF_STUDY['2.3'] = {
 };
 
 window.AfinApp.SELF_STUDY['2.4'] = {
-  goal: 'Phân biệt chính xác vuông góc với bù vuông góc trong E^n, nắm định lí đường vuông góc chung, thành thạo tính khoảng cách điểm – siêu phẳng và giải bài toán khoảng cách trong E^4.',
+  goal: 'Phân biệt chính xác vuông góc với bù vuông góc trong $\\mathbf{E}^n$, nắm định lí đường vuông góc chung, thành thạo tính khoảng cách điểm – siêu phẳng và giải bài toán khoảng cách trong $\\mathbf{E}^4$.',
   estMinutes: 8,
   units: [
     {
@@ -410,12 +410,12 @@ window.AfinApp.SELF_STUDY['2.4'] = {
     },
     {
       id: '2.4-u3',
-      title: 'Công thức khoảng cách điểm – siêu phẳng & E^3',
+      title: 'Công thức khoảng cách điểm – siêu phẳng & $\\mathbf{E}^3$',
       coachGuide: 'Công thức $d(I, \\alpha) = \\frac{|\\sum a_i x_i^0 + a_0|}{\\sqrt{\\sum a_i^2}}$ tổng quát hóa hoàn hảo công thức điểm – mặt phẳng ở phổ thông sang mọi chiều $n$, nhưng nhớ 2 điều kiện: $\\alpha$ phải là <strong>siêu phẳng</strong> ($1$ phương trình) và mục tiêu phải <strong>trực chuẩn</strong>.',
       blockIndices: [3],
       visualId: 'vis-2.4-u3',
       workedExample: {
-        title: 'Ví dụ minh họa chi tiết: Khoảng cách từ điểm đến siêu phẳng trong E^4',
+        title: 'Ví dụ minh họa chi tiết: Khoảng cách từ điểm đến siêu phẳng trong $\\mathbf{E}^4$',
         prompt: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, tính khoảng cách từ điểm $I(1, -1, 2, 0)$ đến siêu phẳng $\\alpha: 2x_1 - x_2 + 2x_3 - 4x_4 + 3 = 0$.',
         steps: [
           {
@@ -443,7 +443,7 @@ window.AfinApp.SELF_STUDY['2.4'] = {
     },
     {
       id: '2.4-u4',
-      title: 'Chiến thuật trong E^4 & Định thức Gram',
+      title: 'Chiến thuật trong $\\mathbf{E}^4$ & Định thức Gram',
       coachGuide: 'Khi tính khoảng cách từ điểm đến $2$-phẳng trong $\\mathbf{E}^4$ (không phải siêu phẳng!), ta không dùng được công thức $1$ phương trình mà phải lập phẳng bù vuông góc $\\beta$ đi qua điểm đó (hoặc dùng công thức định thức Gram). Hãy bấm từng bước ví dụ SGK kinh điển bên dưới để thuộc nằm lòng quy trình 6 bước này!',
       blockIndices: [4, 5],
       visualId: 'vis-2.4-u4',
@@ -466,7 +466,7 @@ window.AfinApp.SELF_STUDY['2.4'] = {
 };
 
 window.AfinApp.SELF_STUDY['2.5'] = {
-  goal: 'Phân biệt rạch ròi 4 công thức tính góc trong E^n (miền giá trị, dấu trị tuyệt đối và sin vs cos) để giải nhanh trắc nghiệm trong E^3 và E^4 không bao giờ nhầm.',
+  goal: 'Phân biệt rạch ròi 4 công thức tính góc trong $\\mathbf{E}^n$ (miền giá trị, dấu trị tuyệt đối và sin vs cos) để giải nhanh trắc nghiệm trong $\\mathbf{E}^3$ và $\\mathbf{E}^4$ không bao giờ nhầm.',
   estMinutes: 5,
   units: [
     {
@@ -524,7 +524,7 @@ window.AfinApp.SELF_STUDY['2.5'] = {
       blockIndices: [2],
       visualId: 'vis-2.5-u3',
       workedExample: {
-        title: 'Ví dụ minh họa chi tiết: Góc giữa hai siêu phẳng trong E^4',
+        title: 'Ví dụ minh họa chi tiết: Góc giữa hai siêu phẳng trong $\\mathbf{E}^4$',
         prompt: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, tính góc $\\varphi$ giữa hai siêu phẳng $\\alpha: x_1 + x_2 + x_3 + x_4 = 0$ và $\\beta: x_1 + x_2 - x_3 + x_4 - 7 = 0$.',
         steps: [
           {
@@ -554,7 +554,7 @@ window.AfinApp.SELF_STUDY['2.5'] = {
 };
 
 window.AfinApp.SELF_STUDY['2.6'] = {
-  goal: 'Nắm chắc định lí hai chiều đẳng cự <-> bảo toàn khoảng cách, nhận diện nhanh phép dời hình loại 1/2 từ ma trận A và phân biệt chuẩn xác cả 4 dạng phép dời hình trong E^2.',
+  goal: 'Nắm chắc định lí hai chiều đẳng cự $\\iff$ bảo toàn khoảng cách, nhận diện nhanh phép dời hình loại 1/2 từ ma trận A và phân biệt chuẩn xác cả 4 dạng phép dời hình trong $\\mathbf{E}^2$.',
   estMinutes: 8,
   units: [
     {
@@ -564,7 +564,7 @@ window.AfinApp.SELF_STUDY['2.6'] = {
       blockIndices: [0, 1],
       visualId: 'vis-2.6-u1',
       workedExample: {
-        title: 'Ví dụ minh họa chi tiết: Kiểm tra ánh xạ bảo toàn khoảng cách trong E^2',
+        title: 'Ví dụ minh họa chi tiết: Kiểm tra ánh xạ bảo toàn khoảng cách trong $\\mathbf{E}^2$',
         prompt: 'Trong $\\mathbf{E}^2$ (mục tiêu trực chuẩn), xét ánh xạ $f(x_1, x_2) = (x_2 + 3,\\; -x_1 + 1)$. Chứng minh $f$ bảo toàn khoảng cách và xác định ánh xạ trực giao liên kết $\\varphi$.',
         steps: [
           {
@@ -629,7 +629,7 @@ window.AfinApp.SELF_STUDY['2.6'] = {
     },
     {
       id: '2.6-u3',
-      title: 'Phân loại 4 dạng phép dời hình trong E^2',
+      title: 'Phân loại 4 dạng phép dời hình trong $\\mathbf{E}^2$',
       coachGuide: 'Trong $\\mathbf{E}^2$ chỉ có đúng <strong>4 dạng</strong> phép dời hình, phân biệt cực nhanh bằng 2 bước: (1) dấu $\\det A$ và (2) số điểm kép! Hãy bấm lần lượt 4 nút ở mô phỏng bên dưới để quan sát hướng đỉnh $A \\to B \\to C$ và số điểm kép của từng dạng.',
       blockIndices: [3],
       visualId: 'vis-2.6',
@@ -690,7 +690,7 @@ window.AfinApp.SELF_STUDY['2.6'] = {
 };
 
 window.AfinApp.SELF_STUDY['2.7'] = {
-  goal: 'Hiểu đúng quan hệ ngược giữa bao hàm nhóm (D^n subset A^n) và bao hàm hình học, đồng thời biết áp dụng và kiểm tra điều kiện an toàn của phương pháp hình tương đương afin.',
+  goal: 'Hiểu đúng quan hệ ngược giữa bao hàm nhóm ($\\mathscr{D}^n \\subset \\mathscr{A}^n$) và bao hàm hình học, đồng thời biết áp dụng và kiểm tra điều kiện an toàn của phương pháp hình tương đương afin.',
   estMinutes: 6,
   units: [
     {
@@ -783,17 +783,17 @@ window.AfinApp.SELF_STUDY['2.7'] = {
 };
 
 window.AfinApp.SELF_STUDY['2.8'] = {
-  goal: 'Nắm vững phép đồng dạng tỉ số k, phân biệt rành mạch 3 cấp độ bất biến của chuỗi D^n subset S^n subset A^n và biết kiểm tra nhanh phương trình đồng dạng mà không nhầm k với k^2.',
+  goal: 'Nắm vững phép đồng dạng tỉ số k, phân biệt rành mạch 3 cấp độ bất biến của chuỗi $\\mathscr{D}^n \\subset \\mathscr{S}^n \\subset \\mathscr{A}^n$ và biết kiểm tra nhanh phương trình đồng dạng mà không nhầm k với $k^2$.',
   estMinutes: 6,
   units: [
     {
       id: '2.8-u1',
-      title: 'Phép đồng dạng tỉ số k & Tính afin của S^n',
+      title: 'Phép đồng dạng tỉ số k & Tính afin của $\\mathscr{S}^n$',
       coachGuide: 'Cũng giống phép dời hình, chỉ cần $d(M\', N\') = k\\,d(M, N)$ ($k > 0$) thì $f$ <strong>tự động</strong> là phép biến đổi afin! Điểm dễ mất điểm nhất trong trắc nghiệm là phân biệt bậc: độ dài nhân $k$ ($|\\varphi(\\vec{x})| = k|\\vec{x}|$), còn tích vô hướng và ma trận $B^*B$ nhân <strong>$k^2$</strong>!',
       blockIndices: [0, 1],
       visualId: 'vis-2.8-u1',
       workedExample: {
-        title: 'Ví dụ minh họa chi tiết: Tính tỉ số phép hợp thành và phép nghịch đảo trong S^n',
+        title: 'Ví dụ minh họa chi tiết: Tính tỉ số phép hợp thành và phép nghịch đảo trong $\\mathscr{S}^n$',
         prompt: 'Cho hai phép đồng dạng $f, g \\in \\mathscr{S}^2$ có tỉ số lần lượt là $k_1 = 3$ và $k_2 = \\frac{1}{2}$, và đoạn thẳng $AB$ có độ dài $4$. Tính độ dài ảnh của $AB$ qua $g \\circ f$ và qua $f^{-1}$.',
         steps: [
           {
@@ -826,7 +826,7 @@ window.AfinApp.SELF_STUDY['2.8'] = {
     },
     {
       id: '2.8-u2',
-      title: 'Chuỗi D^n subset S^n subset A^n & 3 cấp độ bất biến',
+      title: 'Chuỗi $\\mathscr{D}^n \\subset \\mathscr{S}^n \\subset \\mathscr{A}^n$ & 3 cấp độ bất biến',
       coachGuide: 'Hãy bấm lần lượt 3 nút $D^2, S^2, A^2$ ở mô phỏng bên dưới để thấy số phận của một hình vuông qua 3 tầng hình học. Mẹo lọc câu hỏi trắc nghiệm: nếu chỉ cần <strong>góc</strong>, <strong>vuông góc</strong>, hoặc <strong>tỉ số độ dài</strong> thì thuộc Hình học đồng dạng; nếu chốt con số <strong>độ dài/diện tích/bán kính cụ thể</strong> thì thuộc Hình học Ơclit!',
       blockIndices: [2],
       visualId: 'vis-2.8',
@@ -864,7 +864,7 @@ window.AfinApp.SELF_STUDY['2.8'] = {
     },
     {
       id: '2.8-u3',
-      title: 'Nhận diện phương trình đồng dạng & Bẫy k với k^2',
+      title: 'Nhận diện phương trình đồng dạng & Bẫy k với $k^2$',
       coachGuide: 'Trong mục tiêu trực chuẩn, dấu hiệu nhận biết $[x\'] = B[x] + [b]$ là phép đồng dạng cực nhanh: các cột của $B$ phải <strong>đôi một trực giao</strong> VÀ <strong>cùng độ dài $k > 0$</strong> (tức $B^*B = k^2 I$). Thiếu một trong hai điều kiện là loại ngay!',
       blockIndices: [3],
       visualId: 'vis-2.8-u3',
@@ -899,7 +899,7 @@ window.AfinApp.SELF_STUDY['2.8'] = {
 };
 
 window.AfinApp.SELF_STUDY['2.9'] = {
-  goal: 'Hiểu 3 dạng chính tắc Ơclit của siêu mặt bậc hai, xác định nhanh phương chính và siêu phẳng kính chính từ ma trận đối xứng A, và nắm chắc quy trình chéo hóa trực giao trong E^3.',
+  goal: 'Hiểu 3 dạng chính tắc Ơclit của siêu mặt bậc hai, xác định nhanh phương chính và siêu phẳng kính chính từ ma trận đối xứng A, và nắm chắc quy trình chéo hóa trực giao trong $\\mathbf{E}^3$.',
   estMinutes: 7,
   units: [
     {
@@ -909,7 +909,7 @@ window.AfinApp.SELF_STUDY['2.9'] = {
       blockIndices: [0],
       visualId: 'vis-2.9-u1',
       workedExample: {
-        title: 'Ví dụ minh họa chi tiết: Tương đương afin nhưng KHÔNG bằng nhau trong E^2',
+        title: 'Ví dụ minh họa chi tiết: Tương đương afin nhưng KHÔNG bằng nhau trong $\\mathbf{E}^2$',
         prompt: 'Trong $\\mathbf{E}^2$ (mục tiêu trực chuẩn), xét hai elip $(C_1): 4x_1^2 + 9x_2^2 = 36$ và $(C_2): x_1^2 + 9x_2^2 = 9$. Hỏi $(C_1)$ và $(C_2)$ có bằng nhau (tương đương Ơclit) không?',
         steps: [
           {
@@ -974,7 +974,7 @@ window.AfinApp.SELF_STUDY['2.9'] = {
     },
     {
       id: '2.9-u3',
-      title: 'Chéo hóa trực giao trong E^3 & Bẫy thi',
+      title: 'Chéo hóa trực giao trong $\\mathbf{E}^3$ & Bẫy thi',
       coachGuide: 'Hãy bấm từng bước ví dụ chéo hóa mặt trụ parabolic trong SGK bên dưới để nắm trình tự 5 bước chuẩn mực. Cẩn thận nhất ở tình huống có <strong>giá trị riêng bội</strong> (như $\\lambda = 0$ bội 2): hai vectơ riêng cùng một giá trị riêng KHÔNG tự động vuông góc, bạn bắt buộc phải chọn sao cho chúng trực giao rồi mới chuẩn hóa!',
       blockIndices: [2, 3],
       visualId: 'vis-2.9-u3',
@@ -1078,7 +1078,7 @@ window.AfinApp.SELF_STUDY['2.10'] = {
     },
     {
       id: '2.10-u3',
-      title: 'Siêu phẳng đẳng phương & Ví dụ tổng hợp E^3',
+      title: 'Siêu phẳng đẳng phương & Ví dụ tổng hợp $\\mathbf{E}^3$',
       coachGuide: 'Muốn viết phương trình siêu phẳng đẳng phương của hai siêu cầu không đồng tâm, chỉ cần lấy hiệu $(S_1) - (S_2) = 0$ sau khi đã đưa hệ số bậc hai của cả hai về $1$ để triệt tiêu toàn bộ $\\sum x_i^2$. Hãy bấm từng bước ví dụ SGK trong $\\mathbf{E}^3$ bên dưới để luyện trọn bộ 4 thao tác thi hay hỏi nhất!',
       blockIndices: [2, 3],
       visualId: 'vis-2.10-u3',

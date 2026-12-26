@@ -277,12 +277,12 @@
       approach: 'Nhận xét ngay mẫu biến đổi $(x_1, x_2, x_3) \\mapsto (-3x_2, 3x_1, 3x_3)$ rồi kiểm chứng bằng $\\det A = -2 \\neq 0$!',
       steps: [
         'Kiểm tra $\\det A = -2 \\neq 0$ (là cơ sở nên $\\varphi$ duy nhất).',
-        'Tìm ma trận $M = \\begin{pmatrix} 0 &amp; -3 &amp; 0 \\\\ 3 &amp; 0 &amp; 0 \\\\ 0 &amp; 0 &amp; 3 \\end{pmatrix}$.',
+        'Tìm ma trận $M = \\begin{pmatrix} 0 & -3 & 0 \\\\ 3 & 0 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix}$.',
         'Kiểm tra $M^TM = 9I_3$, $\\det M = +27 > 0 \\implies$ đồng dạng loại $1$, tỉ số $k = 3$.'
       ],
       pitfalls: ['Đừng nhầm $k = 9$! Vì $M^TM = k^2 I_3 = 9I_3$ nên tỉ số đồng dạng là $k = \\sqrt{9} = 3$.'],
       hints: ['$(1, 0, 1) \\mapsto (-3\\cdot 0, 3\\cdot 1, 3\\cdot 1) = (0, 3, 3)$.'],
-      solution: '<p>Đặt $A = \\begin{pmatrix} 1 &amp; 0 &amp; 1 \\\\ 0 &amp; 1 &amp; 1 \\\\ 1 &amp; 1 &amp; 0 \\end{pmatrix}$ ($\\det A = -2 \\neq 0$) nên $\\varphi$ tồn tại duy nhất. Xếp $A\' = \\begin{pmatrix} 0 &amp; -3 &amp; -3 \\\\ 3 &amp; 0 &amp; 3 \\\\ 3 &amp; 3 &amp; 0 \\end{pmatrix}$, ta kiểm chứng trực tiếp:</p>$$M = \\begin{pmatrix} 0 &amp; -3 &amp; 0 \\\\ 3 &amp; 0 &amp; 0 \\\\ 0 &amp; 0 &amp; 3 \\end{pmatrix} \\implies MA = A\'.$$<p>Do đó $\\varphi(x_1, x_2, x_3) = (-3x_2,\\; 3x_1,\\; 3x_3)$. Vì $M^TM = 9I_3$ và $\\det M = 27 &gt; 0$, $\\varphi$ là <strong>phép đồng dạng tuyến tính loại $1$</strong> tỉ số $k = 3$ (quay $90^\\circ$ quanh trục $Ox_3$ rồi vị tự tỉ số $3$).</p>'
+      solution: '<p>Đặt $A = \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 0 \\end{pmatrix}$ ($\\det A = -2 \\neq 0$) nên $\\varphi$ tồn tại duy nhất. Xếp $A\' = \\begin{pmatrix} 0 & -3 & -3 \\\\ 3 & 0 & 3 \\\\ 3 & 3 & 0 \\end{pmatrix}$, ta kiểm chứng trực tiếp:</p>$$M = \\begin{pmatrix} 0 & -3 & 0 \\\\ 3 & 0 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix} \\implies MA = A\'.$$<p>Do đó $\\varphi(x_1, x_2, x_3) = (-3x_2,\\; 3x_1,\\; 3x_3)$. Vì $M^TM = 9I_3$ và $\\det M = 27 > 0$, $\\varphi$ là <strong>phép đồng dạng tuyến tính loại $1$</strong> tỉ số $k = 3$ (quay $90^\\circ$ quanh trục $Ox_3$ rồi vị tự tỉ số $3$).</p>'
     },
     {
       id: 'azex-2-5',

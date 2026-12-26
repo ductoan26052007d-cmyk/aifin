@@ -53,6 +53,7 @@
   };
 
   let activeCleanup = null;
+  let activeFlushFn = null;
 
   /* ---------- Storage Helpers ---------- */
   function loadAll() {
@@ -133,6 +134,7 @@
   }
 
   function getProblemStats(examId, probNum) {
+    if (typeof activeFlushFn === 'function') { try { activeFlushFn(); } catch (e) {} }
     const all = loadAll();
     const exam = all[examId];
     if (!exam || !exam[probNum] || !Array.isArray(exam[probNum].pages)) {
@@ -155,6 +157,7 @@
   }
 
   function hasAnyInExam(examId) {
+    if (typeof activeFlushFn === 'function') { try { activeFlushFn(); } catch (e) {} }
     const all = loadAll();
     const exam = all[examId];
     if (!exam) return false;
@@ -423,7 +426,9 @@
     // Technical Monoline Fineliner ('Bút nét đều')
     const baseW = st.w || 2.9;
     if (st.t === 'fine') {
-      if (n === 1) {
+      if (App.InkEngine && typeof App.InkEngine.drawCalligraphicRibbon === 'function') {
+        App.InkEngine.drawCalligraphicRibbon(ctx, pts, baseW, ink, { monoline: true, nibAmt: 0 });
+      } else if (n === 1) {
         ctx.beginPath();
         ctx.arc(pts[0], pts[1], Math.max(0.9, baseW * 0.5), 0, Math.PI * 2);
         ctx.fill();
@@ -436,7 +441,13 @@
       return;
     }
 
-    // Calligraphic Gel / Fountain Pen ('Bút mực' — ultra-smooth subdivided quadratic Bézier w/ natural taper)
+    // Calligraphic Gel / Fountain Pen ('Bút mực') — single-pass smooth ribbon via InkEngine
+    if (App.InkEngine && typeof App.InkEngine.drawCalligraphicRibbon === 'function') {
+      App.InkEngine.drawCalligraphicRibbon(ctx, pts, baseW, ink, { monoline: false });
+      ctx.restore();
+      return;
+    }
+
     if (n === 1) {
       const r = Math.max(0.85, baseW * (0.42 + 0.52 * (pts[2] || 0.55)) * 0.5);
       ctx.beginPath();
@@ -567,6 +578,7 @@
   }
 
   function getProblemPageSnapshots(examId, probNum, paperMode) {
+    if (typeof activeFlushFn === 'function') { try { activeFlushFn(); } catch (e) {} }
     const all = loadAll();
     const exam = all[examId];
     if (!exam || !exam[probNum] || !Array.isArray(exam[probNum].pages)) return [];
@@ -627,6 +639,7 @@
     h += '    </div>';
 
     h += '    <div class="er-hw-group er-hw-actions">';
+    h += '      <button type="button" class="er-hw-act er-hw-beauty ' + ((App.InkEngine && App.InkEngine.getBeautyLevel() !== 'off') ? 'active' : '') + '" id="er-hw-beauty" title="Tự động chống rung và làm đẹp nét chữ (Cao / Chuẩn / Tắt)">' + (App.InkEngine ? App.InkEngine.getBeautyMeta().label : 'Đẹp nét: Cao') + '</button>';
     h += '      <button type="button" class="er-hw-act ' + (toolState.penOnly ? 'active' : '') + '" id="er-hw-palm" title="Chống tì tay trên màn hình cảm ứng: Khi bật, chỉ nhận Bút điện tử/Chuột để viết, dùng ngón tay để cuộn giấy">' + (toolState.penOnly ? 'Chỉ Bút: BẬT' : 'Chống tì tay') + '</button>';
     h += '      <button type="button" class="er-hw-act" id="er-hw-undo" title="Hoàn tác (Ctrl+Z)">↺</button>';
     h += '      <button type="button" class="er-hw-act" id="er-hw-redo" title="Làm lại (Ctrl+Y)">↻</button>';
@@ -692,6 +705,10 @@
   /* ---------- Interactive Canvas Binder ---------- */
   function unmount() {
     document.body.classList.remove('er-hw-is-expanded');
+    if (typeof activeFlushFn === 'function') {
+      try { activeFlushFn(); } catch (e) {}
+      activeFlushFn = null;
+    }
     if (typeof activeCleanup === 'function') {
       try { activeCleanup(); } catch (e) {}
       activeCleanup = null;
@@ -743,7 +760,12 @@
     let cachedRect = null;
     let rafLiveId = null;
     const liveCtx = liveCanvas.getContext('2d');
-    // O(1) incremental live-segment state (zero full-canvas clear per frame!)
+    // O(1) incremental live calligraphy, One-Euro stabilizer & debounced zero-stutter save
+    let inkFilter = null;
+    let liveDrawer = null;
+    let gotRawInStroke = false;
+    let saveTimer = null;
+    let dirtyUnsaved = false;
     let liveScaleX = 1;
     let liveScaleY = 1;
     let liveLastMidX = 0;
@@ -846,7 +868,7 @@
       const isDim = isDimPaperMode(paperMode);
       const isPerf = document.body.classList.contains('perf-mode');
       const dims = getLogicalDims();
-      const dpr = isPerf ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.55);
+      const dpr = isPerf ? 1.15 : Math.min(window.devicePixelRatio || 1, 1.75);
       const targetW = Math.round(dims.w * dpr);
       const targetH = Math.round(dims.h * dpr);
 
@@ -902,10 +924,16 @@
 
     function drawLiveDotFast(rx, ry, pr, st) {
       const baseW = st.w || 2.9;
+      liveColor = resolveInkColor(st.c || '#1842a8', Boolean(getDimPaper()));
+      if (App.InkEngine && typeof App.InkEngine.createLiveDrawer === 'function') {
+        liveDrawer = App.InkEngine.createLiveDrawer(liveCtx, baseW, liveColor, st.t === 'pen');
+        liveDrawer.begin(rx, ry, pr, liveScaleX, liveScaleY);
+        return;
+      }
+      liveDrawer = null;
       liveCurW = baseW * (st.t === 'fine' ? 0.92 : (0.52 + 0.66 * (pr || 0.55)));
       liveLastMidX = rx;
       liveLastMidY = ry;
-      liveColor = resolveInkColor(st.c || '#1842a8', Boolean(getDimPaper()));
       liveCtx.setTransform(liveScaleX, 0, 0, liveScaleY, 0, 0);
       liveCtx.fillStyle = liveColor;
       liveCtx.strokeStyle = liveColor;
@@ -917,6 +945,10 @@
     }
 
     function drawIncrementalLiveSegFast(cx, cy, cp, nx, ny, st) {
+      if (liveDrawer) {
+        liveDrawer.extend(cx, cy, cp, nx, ny, liveScaleX, liveScaleY);
+        return;
+      }
       const baseW = st.w || 2.9;
       const midX = (cx + nx) * 0.5;
       const midY = (cy + ny) * 0.5;
@@ -988,7 +1020,51 @@
       bindPageTabEvents();
     }
 
+    function updateActivePageBadgeInPlace() {
+      const tab = hostEl.querySelector('[data-hw-page="' + activePageIdx + '"]');
+      if (!tab) return;
+      const cnt = countVisibleStrokes(getCurrentPage());
+      let small = tab.querySelector('small');
+      if (cnt > 0) {
+        if (!small) {
+          small = document.createElement('small');
+          tab.appendChild(document.createTextNode(' '));
+          tab.appendChild(small);
+        }
+        small.textContent = '(' + cnt + ')';
+      } else if (small) {
+        small.remove();
+      }
+    }
+
+    function flushPendingSave(skipTabsRebuild) {
+      if (saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+      }
+      if (!dirtyUnsaved) return;
+      dirtyUnsaved = false;
+      const ts = saveProblemDoc(examId, probNum, doc);
+      if (!skipTabsRebuild) updateActivePageBadgeInPlace();
+      onChange(getProblemStats(examId, probNum), ts, activePageIdx);
+    }
+
+    function scheduleSaveAndNotify() {
+      dirtyUnsaved = true;
+      updateActivePageBadgeInPlace();
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        saveTimer = null;
+        if (!dirtyUnsaved) return;
+        dirtyUnsaved = false;
+        const ts = saveProblemDoc(examId, probNum, doc);
+        onChange(getProblemStats(examId, probNum), ts, activePageIdx);
+      }, 320);
+    }
+
     function notifySaved(ts) {
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+      dirtyUnsaved = false;
       updatePageTabsUI();
       onChange(getProblemStats(examId, probNum), ts, activePageIdx);
     }
@@ -1082,12 +1158,15 @@
       lastPtTime = e.timeStamp || performance.now();
       smoothSpeed = 0.3;
       smoothPressure = (e.pointerType === 'pen' && e.pressure > 0) ? e.pressure : 0.58;
+      gotRawInStroke = false;
 
       updateCursorRing(e, true);
       const effTool = getEffectiveTool(hwErase);
 
       if (effTool === 'eraser' && toolState.eraserMode === 'stroke') {
         liveStroke = null;
+        liveDrawer = null;
+        inkFilter = null;
         strokeEraseBatch = [];
         applyStrokeEraserAt(rx, ry, rx, ry);
         return;
@@ -1095,40 +1174,36 @@
 
       strokeEraseBatch = null;
       const isHi = effTool === 'hi';
+      const isInkTool = effTool === 'pen' || effTool === 'fine';
+      let startPt = { x: rx, y: ry, p: Math.round(smoothPressure * 100) / 100 };
+      if (isInkTool && App.InkEngine && typeof App.InkEngine.createFilter === 'function') {
+        inkFilter = App.InkEngine.createFilter();
+        startPt = inkFilter.reset(rx, ry, lastPtTime, smoothPressure);
+      } else {
+        inkFilter = null;
+      }
+
       liveStroke = {
         t: effTool,
         c: isHi ? '#f5c542' : toolState.color,
         w: toolState.width,
-        p: [rx, ry, Math.round(smoothPressure * 100) / 100]
+        p: [startPt.x, startPt.y, startPt.p]
       };
 
       if (effTool === 'eraser') {
         // Pixel eraser previews directly onto inkCanvas for true WYSIWYG erase
         const dims = getLogicalDims();
         commitStrokeToCanvas(inkCanvas, liveStroke, Boolean(getDimPaper()), dims.w, dims.h);
-      } else if (effTool === 'pen' || effTool === 'fine') {
-        drawLiveDotFast(rx, ry, liveStroke.p[2], liveStroke);
+      } else if (isInkTool) {
+        drawLiveDotFast(startPt.x, startPt.y, startPt.p, liveStroke);
       } else {
+        liveDrawer = null;
         renderLiveFrame();
       }
       updateHintVisibility();
     }
 
-    function onPointerMove(e) {
-      if (e.pointerType === 'pen') lastPenTimestamp = Date.now();
-      if (!drawing) {
-        if (e.pointerType !== 'touch') {
-          if (tempHardwareEraser && !isHardwareEraserEvent(e)) {
-            tempHardwareEraser = false;
-            syncToolUI();
-          }
-          updateCursorRing(e, true);
-        }
-        return;
-      }
-      if (e.pointerId !== activePointerId) return;
-      e.preventDefault();
-
+    function processMoveEvents(e) {
       updateCursorRing(e, true);
 
       const rawEvents = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
@@ -1158,13 +1233,12 @@
         return;
       }
 
-      // Ultra-snappy O(1) incremental live ink (95% raw pointer tip -> zero rubber-band lag!)
+      // Ultra-snappy O(1) incremental live calligraphy via One-Euro stabilizer
       const isFastInk = liveStroke.t === 'pen' || liveStroke.t === 'fine';
-      const smoothAlpha = isFastInk ? 0.95 : (isPenDev ? 0.80 : 0.72);
       const minStepSq = 0.25; // 0.5 logical px
       let addedPoint = false;
 
-      if (isFastInk) {
+      if (isFastInk && !liveDrawer) {
         liveCtx.setTransform(liveScaleX, 0, 0, liveScaleY, 0, 0);
         liveCtx.strokeStyle = liveColor;
         liveCtx.lineCap = 'round';
@@ -1174,28 +1248,35 @@
       for (let i = 0; i < events.length; i++) {
         const ev = events[i];
         const raw = getRawLogicalCoords(ev);
-        const sx = lastPtX + (raw[0] - lastPtX) * smoothAlpha;
-        const sy = lastPtY + (raw[1] - lastPtY) * smoothAlpha;
-        const dx = sx - lastPtX, dy = sy - lastPtY;
-        const distSq = dx * dx + dy * dy;
-        if (distSq >= minStepSq) {
-          const dist = Math.sqrt(distSq);
-          const nowT = ev.timeStamp || performance.now();
+        const nowT = ev.timeStamp || performance.now();
+        let rx, ry, pr;
+        if (isFastInk && inkFilter) {
+          const sm = inkFilter.sample(raw[0], raw[1], nowT, ev);
+          rx = sm.x; ry = sm.y; pr = sm.p;
+          const dx = rx - lastPtX, dy = ry - lastPtY;
+          if (dx * dx + dy * dy < minStepSq) continue;
+        } else {
+          const smoothAlpha = isPenDev ? 0.80 : 0.72;
+          const sx = lastPtX + (raw[0] - lastPtX) * smoothAlpha;
+          const sy = lastPtY + (raw[1] - lastPtY) * smoothAlpha;
+          const dx = sx - lastPtX, dy = sy - lastPtY;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < minStepSq) continue;
           const dt = Math.max(1, nowT - lastPtTime);
-          const pr = computeDynamicPressure(ev, dist, dt, isPenDev);
-          const rx = Math.round(sx * 10) / 10;
-          const ry = Math.round(sy * 10) / 10;
-          const pts = liveStroke.p;
-          const len = pts.length;
-          if (isFastInk && len >= 3) {
-            drawIncrementalLiveSegFast(pts[len - 3], pts[len - 2], pts[len - 1], rx, ry, liveStroke);
-          }
-          pts.push(rx, ry, pr);
-          lastPtX = sx;
-          lastPtY = sy;
-          lastPtTime = nowT;
-          addedPoint = true;
+          pr = computeDynamicPressure(ev, Math.sqrt(distSq), dt, isPenDev);
+          rx = Math.round(sx * 10) / 10;
+          ry = Math.round(sy * 10) / 10;
         }
+        const pts = liveStroke.p;
+        const len = pts.length;
+        if (isFastInk && len >= 3) {
+          drawIncrementalLiveSegFast(pts[len - 3], pts[len - 2], pts[len - 1], rx, ry, liveStroke);
+        }
+        pts.push(rx, ry, pr);
+        lastPtX = rx;
+        lastPtY = ry;
+        lastPtTime = nowT;
+        addedPoint = true;
       }
 
       if (!addedPoint) return;
@@ -1217,10 +1298,38 @@
       }
     }
 
+    function onPointerRawUpdate(e) {
+      if (e.pointerType === 'pen') lastPenTimestamp = Date.now();
+      if (!drawing || e.pointerId !== activePointerId) return;
+      gotRawInStroke = true;
+      processMoveEvents(e);
+    }
+
+    function onPointerMove(e) {
+      if (e.pointerType === 'pen') lastPenTimestamp = Date.now();
+      if (!drawing) {
+        if (e.pointerType !== 'touch') {
+          if (tempHardwareEraser && !isHardwareEraserEvent(e)) {
+            tempHardwareEraser = false;
+            syncToolUI();
+          }
+          updateCursorRing(e, true);
+        }
+        return;
+      }
+      if (e.pointerId !== activePointerId) return;
+      e.preventDefault();
+      if (gotRawInStroke) return; // Already fed at higher-frequency pointerrawupdate!
+      processMoveEvents(e);
+    }
+
     function finishStroke(e) {
       if (!drawing) return;
       if (e && activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
       drawing = false;
+      gotRawInStroke = false;
+      inkFilter = null;
+      liveDrawer = null;
 
       if (rafLiveId !== null) {
         cancelAnimationFrame(rafLiveId);
@@ -1249,6 +1358,10 @@
         }
         strokeEraseBatch = null;
       } else if (liveStroke) {
+        // Corner-preserving post-stroke beautifier (<0.3ms) turns raw ink into silky calligraphy!
+        if ((liveStroke.t === 'pen' || liveStroke.t === 'fine') && App.InkEngine && typeof App.InkEngine.beautifyPoints === 'function') {
+          liveStroke.p = App.InkEngine.beautifyPoints(liveStroke.p);
+        }
         liveStroke._bb = computeStrokeBBox(liveStroke);
         pg.strokes.push(liveStroke);
         pushUndoAction({ type: 'add', stroke: liveStroke });
@@ -1264,10 +1377,10 @@
       }
 
       if (changed) {
-        const ts = saveProblemDoc(examId, probNum, doc);
+        // Debounced localStorage persistence + in-place badge update -> ZERO stutter between letters!
         updateHintVisibility();
         syncUndoRedoBtns();
-        notifySaved(ts);
+        scheduleSaveAndNotify();
       } else {
         updateHintVisibility();
         syncUndoRedoBtns();
@@ -1417,6 +1530,21 @@
       });
     });
 
+    const beautyBtn = hostEl.querySelector('#er-hw-beauty');
+    if (beautyBtn && App.InkEngine) {
+      beautyBtn.addEventListener('click', function () {
+        const next = App.InkEngine.cycleBeautyLevel();
+        const meta = App.InkEngine.getBeautyMeta(next);
+        beautyBtn.textContent = meta.label;
+        beautyBtn.classList.toggle('active', next !== 'off');
+        if (App.showToast) {
+          App.showToast(next === 'high'
+            ? 'Đẹp nét: Cao — Chống rung One-Euro & ngòi bút mực thanh đậm tối đa'
+            : (next === 'normal' ? 'Đẹp nét: Chuẩn — Mượt tự nhiên, bám sát đầu bút' : 'Đẹp nét: Tắt — Ghi nhận nét nguyên bản'));
+        }
+      });
+    }
+
     const palmBtn = hostEl.querySelector('#er-hw-palm');
     if (palmBtn) {
       palmBtn.addEventListener('click', function () {
@@ -1447,6 +1575,7 @@
     function bindPageTabEvents() {
       hostEl.querySelectorAll('[data-hw-page]').forEach(function (btn) {
         btn.addEventListener('click', function () {
+          flushPendingSave(true);
           activePageIdx = Number(btn.dataset.hwPage) || 0;
           const pat = getCurrentPage().paper || 'lined';
           hostEl.querySelectorAll('[data-hw-pat]').forEach(function (b) {
@@ -1547,7 +1676,11 @@
     }
 
     const viewportEl = hostEl.querySelector('#er-hw-viewport');
+    const useRawUpdate = Boolean(App.InkEngine && App.InkEngine.supportsRawUpdate);
+    function onBeforeUnload() { flushPendingSave(true); }
+
     liveCanvas.addEventListener('pointerdown', onPointerDown);
+    if (useRawUpdate) liveCanvas.addEventListener('pointerrawupdate', onPointerRawUpdate);
     liveCanvas.addEventListener('pointermove', onPointerMove);
     liveCanvas.addEventListener('pointerup', finishStroke);
     liveCanvas.addEventListener('pointercancel', finishStroke);
@@ -1555,16 +1688,22 @@
     liveCanvas.addEventListener('contextmenu', onContextMenu);
     if (viewportEl) viewportEl.addEventListener('scroll', invalidateRect, { passive: true });
     window.addEventListener('resize', invalidateRect, { passive: true });
+    window.addEventListener('pagehide', onBeforeUnload);
     document.addEventListener('keydown', onKeyDown);
 
     refreshAllCanvas();
 
+    activeFlushFn = function () { flushPendingSave(true); };
+
     activeCleanup = function () {
+      flushPendingSave(true);
+      activeFlushFn = null;
       if (rafLiveId !== null) {
         cancelAnimationFrame(rafLiveId);
         rafLiveId = null;
       }
       liveCanvas.removeEventListener('pointerdown', onPointerDown);
+      if (useRawUpdate) liveCanvas.removeEventListener('pointerrawupdate', onPointerRawUpdate);
       liveCanvas.removeEventListener('pointermove', onPointerMove);
       liveCanvas.removeEventListener('pointerup', finishStroke);
       liveCanvas.removeEventListener('pointercancel', finishStroke);
@@ -1572,12 +1711,14 @@
       liveCanvas.removeEventListener('contextmenu', onContextMenu);
       if (viewportEl) viewportEl.removeEventListener('scroll', invalidateRect);
       window.removeEventListener('resize', invalidateRect);
+      window.removeEventListener('pagehide', onBeforeUnload);
       document.removeEventListener('keydown', onKeyDown);
     };
 
     return {
       refreshPaperTone: refreshAllCanvas,
-      toggleQuickGom: toggleQuickGom
+      toggleQuickGom: toggleQuickGom,
+      flushSave: function () { flushPendingSave(true); }
     };
   }
 

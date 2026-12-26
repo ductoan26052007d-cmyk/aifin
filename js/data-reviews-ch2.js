@@ -8,7 +8,7 @@ window.AfinApp.LESSON_REVIEWS['2.1'] = {
   title: 'Tích vô hướng, Tích có hướng & Tích hỗn hợp',
   examStars: 2,
   examWeight: 'Nền tảng quan trọng',
-  examTag: 'Công cụ cốt lõi cho toàn Chương II & hình học giải tích E^3',
+  examTag: 'Công cụ cốt lõi cho toàn Chương II & hình học giải tích $\\mathbf{E}^3$',
   oneLineSummary: 'Trang bị tích vô hướng (độ dài, góc, trực giao) cho không gian vectơ $\\mathbf{V}_E^n$ và hai phép toán đặc thù 3 chiều $\\vec{a} \\wedge \\vec{b}$, $(\\vec{a}, \\vec{b}, \\vec{c})$.',
   focusPoints: [
     'Tích vô hướng trên $\\mathbf{V}$ (trên $\\mathbf{R}$) thỏa 4 tiên đề: giao hoán, phân phối, thuần nhất và xác định dương.',
@@ -36,7 +36,7 @@ window.AfinApp.LESSON_REVIEWS['2.1'] = {
   ],
   problemTypes: [
     {
-      title: 'Dạng 1: Chứng minh đẳng thức, bất đẳng thức vectơ trong V_E^n hoặc V_E^3',
+      title: 'Dạng 1: Chứng minh đẳng thức, bất đẳng thức vectơ trong $\\mathbf{V}_E^n$ hoặc $\\mathbf{V}_E^3$',
       recognition: 'Khi đề cho các vectơ trong không gian Ơclit trừu tượng (không có tọa độ) và yêu cầu chứng minh trực giao, tính độ dài hoặc chứng minh đẳng thức tích vô hướng/có hướng.',
       methodSteps: [
         'Bước 1: Biểu diễn độ dài bình phương qua tích vô hướng $|\\vec{u} \\pm \\vec{v}|^2 = \\vec{u}^2 \\pm 2\\vec{u}\\cdot\\vec{v} + \\vec{v}^2$.',
@@ -46,7 +46,7 @@ window.AfinApp.LESSON_REVIEWS['2.1'] = {
       examRef: 'Bài tập 2.1 – 2.10 SGK Nguyễn Mộng Hy'
     },
     {
-      title: 'Dạng 2: Tính diện tích, thể tích và xét đồng phẳng, hướng tam diện trong E^3',
+      title: 'Dạng 2: Tính diện tích, thể tích và xét đồng phẳng, hướng tam diện trong $\\mathbf{E}^3$',
       recognition: 'Khi đề cho tọa độ trực chuẩn của 3 hoặc 4 điểm trong $\\mathbf{E}^3$ và hỏi diện tích tam giác, thể tích tứ diện/hình hộp hoặc kiểm tra đồng phẳng.',
       methodSteps: [
         'Bước 1: Lập các vectơ chung gốc $\\overrightarrow{AB}, \\overrightarrow{AC}, \\overrightarrow{AD}$.',
@@ -86,7 +86,7 @@ window.AfinApp.LESSON_REVIEWS['2.1'] = {
     },
     {
       id: 'ex-2.1-2',
-      title: 'Diện tích tam giác, thể tích tứ diện & hướng tam diện trong E^3',
+      title: 'Diện tích tam giác, thể tích tứ diện & hướng tam diện trong $\\mathbf{E}^3$',
       difficulty: 'Thi cử',
       statement: 'Trong không gian $\\mathbf{E}^3$ với mục tiêu trực chuẩn, cho bốn điểm $A(1,0,2)$, $B(2,1,0)$, $C(0,3,1)$ và $D(3,2,3)$. Tính diện tích tam giác $ABC$, thể tích tứ diện $ABCD$ và cho biết bộ ba $(\\overrightarrow{AB}, \\overrightarrow{AC}, \\overrightarrow{AD})$ lập thành tam diện thuận hay nghịch.',
       hints: [
@@ -112,7 +112,7 @@ window.AfinApp.LESSON_REVIEWS['2.2'] = {
   id: '2.2',
   chapter: 2,
   code: '§2.2',
-  title: 'Không gian Ơclit E^n',
+  title: 'Không gian Ơclit $\\mathbf{E}^n$',
   examStars: 1,
   examWeight: 'Nền tảng quan trọng',
   examTag: 'Cầu nối lý thuyết giữa không gian afin và hình học mêtric',
@@ -137,7 +137,7 @@ window.AfinApp.LESSON_REVIEWS['2.2'] = {
   ],
   problemTypes: [
     {
-      title: 'Dạng 1: Chứng minh các định lí hình học mêtric trong E^n tổng quát bằng vectơ & tâm tỉ cự',
+      title: 'Dạng 1: Chứng minh các định lí hình học mêtric trong $\\mathbf{E}^n$ tổng quát bằng vectơ & tâm tỉ cự',
       recognition: 'Khi đề cho một bài toán về trung điểm, trọng tâm, tổng bình phương khoảng cách hoặc đường trung tuyến trong $\\mathbf{E}^n$ bất kỳ.',
       methodSteps: [
         'Bước 1: Biểu diễn các điểm trung gian (trung điểm, trọng tâm) bằng đẳng thức tâm tỉ cự afin.',
@@ -168,7 +168,7 @@ window.AfinApp.LESSON_REVIEWS['2.2'] = {
   guidedExercises: [
     {
       id: 'ex-2.2-1',
-      title: 'Đặc trưng Ơclit của hình bình hành trong E^n',
+      title: 'Đặc trưng Ơclit của hình bình hành trong $\\mathbf{E}^n$',
       difficulty: 'Cơ bản',
       statement: 'Trong không gian Ơclit $\\mathbf{E}^n$ ($n \\ge 2$), cho bốn điểm phân biệt $A, B, C, D$. Chứng minh rằng $ABCD$ là hình bình hành (tức $\\overrightarrow{AB} = \\overrightarrow{DC}$) khi và chỉ khi: $$AB^2 + BC^2 + CD^2 + DA^2 = AC^2 + BD^2.$$',
       hints: [
@@ -296,7 +296,7 @@ window.AfinApp.LESSON_REVIEWS['2.4'] = {
   id: '2.4',
   chapter: 2,
   code: '§2.4',
-  title: 'Các phẳng trong E^n, Bù vuông góc & Khoảng cách',
+  title: 'Các phẳng trong $\\mathbf{E}^n$, Bù vuông góc & Khoảng cách',
   examStars: 3,
   examWeight: 'Rất hay ra thi',
   examTag: 'Có trong Đề ĐHSP 2026 (Bài 2) & Đề thi thử #1 (Bài 3)',
@@ -327,7 +327,7 @@ window.AfinApp.LESSON_REVIEWS['2.4'] = {
   ],
   problemTypes: [
     {
-      title: 'Dạng 1: Tìm hình chiếu vuông góc và khoảng cách từ điểm M đến m-phẳng (P) trong E^4 (CỰC HOT)',
+      title: 'Dạng 1: Tìm hình chiếu vuông góc và khoảng cách từ điểm M đến m-phẳng (P) trong $\\mathbf{E}^4$ (CỰC HOT)',
       recognition: 'Khi đề cho một $2$-phẳng $(P)$ (bằng hệ $2$ phương trình hoặc $3$ điểm) và một điểm $M$ trong $\\mathbf{E}^4$, yêu cầu tính $d(M, P)$ hoặc tìm hình chiếu $M_0$.',
       methodSteps: [
         'Bước 1: Xác định cơ sở của phương bù trực giao $\\vec{Q} = \\vec{P}^\\perp$. Nếu $(P)$ cho bởi 2 phương trình tổng quát, lấy ngay 2 vectơ pháp tuyến $\\vec{n}_1, \\vec{n}_2$ làm cơ sở của $\\vec{Q}$ (nhớ kiểm tra độc lập tuyến tính).',
@@ -338,7 +338,7 @@ window.AfinApp.LESSON_REVIEWS['2.4'] = {
       examRef: 'Đề chính thức ĐHSP 2026 (Bài 2) & SGK tr.101-103'
     },
     {
-      title: 'Dạng 2: Tìm đường vuông góc chung và khoảng cách giữa hai phẳng chéo nhau trong E^4',
+      title: 'Dạng 2: Tìm đường vuông góc chung và khoảng cách giữa hai phẳng chéo nhau trong $\\mathbf{E}^4$',
       recognition: 'Khi đề cho hai đường thẳng, hoặc đường thẳng và $2$-phẳng trong $\\mathbf{E}^4$, yêu cầu chứng minh chéo nhau hoàn toàn, lập PT đường vuông góc chung và tính khoảng cách.',
       methodSteps: [
         'Bước 1: Kiểm tra hệ các vectơ chỉ phương của $\\vec{\\alpha}$ và $\\vec{\\beta}$ độc lập tuyến tính (suy ra $\\vec{\\alpha} \\cap \\vec{\\beta} = \\{\\vec{0}\\}$) và hệ giao điểm vô nghiệm ($\\alpha \\cap \\beta = \\varnothing$).',
@@ -362,7 +362,7 @@ window.AfinApp.LESSON_REVIEWS['2.4'] = {
   guidedExercises: [
     {
       id: 'ex-2.4-1',
-      title: 'Tìm hình chiếu vuông góc và khoảng cách điểm – 2-phẳng trong E^4',
+      title: 'Tìm hình chiếu vuông góc và khoảng cách điểm – 2-phẳng trong $\\mathbf{E}^4$',
       difficulty: 'Thi cử',
       statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho $2$-phẳng $(P): \\begin{cases} x_1 + x_2 - x_3 + x_4 = 3 \\\\ x_1 - x_2 + x_3 + x_4 = 3 \\end{cases}$ và điểm $M(2, 3, -1, 1)$. Tìm hình chiếu vuông góc $M_0$ của $M$ lên $(P)$ và tính $d(M, P)$.',
       hints: [
@@ -379,7 +379,7 @@ window.AfinApp.LESSON_REVIEWS['2.4'] = {
     },
     {
       id: 'ex-2.4-2',
-      title: 'Đường vuông góc chung của hai đường thẳng chéo nhau trong E^4',
+      title: 'Đường vuông góc chung của hai đường thẳng chéo nhau trong $\\mathbf{E}^4$',
       difficulty: 'Thi cử',
       statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho hai đường thẳng $d_1$ đi qua $A(1,0,1,0)$ có VTCP $\\vec{u} = (1,1,0,1)$ và $d_2$ đi qua $B(1,2,3,1)$ có VTCP $\\vec{v} = (0,1,1,-1)$.<br>a) Chứng minh $d_1$ và $d_2$ chéo nhau hoàn toàn.<br>b) Viết phương trình tham số đường vuông góc chung $\\Delta$ của $d_1, d_2$ và tính $d(d_1, d_2)$.',
       hints: [
@@ -404,7 +404,7 @@ window.AfinApp.LESSON_REVIEWS['2.5'] = {
   id: '2.5',
   chapter: 2,
   code: '§2.5',
-  title: 'Góc trong E^n',
+  title: 'Góc trong $\\mathbf{E}^n$',
   examStars: 3,
   examWeight: 'Hay ra thi',
   examTag: 'Có trong Đề thi thử #2 (Bài 3)',
@@ -429,7 +429,7 @@ window.AfinApp.LESSON_REVIEWS['2.5'] = {
   ],
   problemTypes: [
     {
-      title: 'Dạng 1: Tính góc giữa đường thẳng và siêu phẳng hoặc hai siêu phẳng trong E^4',
+      title: 'Dạng 1: Tính góc giữa đường thẳng và siêu phẳng hoặc hai siêu phẳng trong $\\mathbf{E}^4$',
       recognition: 'Khi đề cho PT siêu phẳng và PT đường thẳng (hoặc hai siêu phẳng) trong mục tiêu trực chuẩn $\\mathbf{E}^n$, yêu cầu tìm góc.',
       methodSteps: [
         'Bước 1: Đọc đúng vectơ chỉ phương $\\vec{u}$ của đường thẳng và vectơ pháp tuyến $\\vec{n}$ của siêu phẳng từ các hệ số $a_1, \\dots, a_n$.',
@@ -461,7 +461,7 @@ window.AfinApp.LESSON_REVIEWS['2.5'] = {
   guidedExercises: [
     {
       id: 'ex-2.5-1',
-      title: 'Góc giữa hai siêu phẳng và góc giữa đường thẳng với siêu phẳng trong E^4',
+      title: 'Góc giữa hai siêu phẳng và góc giữa đường thẳng với siêu phẳng trong $\\mathbf{E}^4$',
       difficulty: 'Thi cử',
       statement: 'Trong không gian $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho hai siêu phẳng $(\\alpha): x_1 + x_2 - x_3 + x_4 - 1 = 0$, $(\\beta): x_1 - x_3 + 3 = 0$ và đường thẳng $d$ đi qua $A(1, 0, 2, -1)$ có vectơ chỉ phương $\\vec{u} = (1, 0, 0, 1)$.<br>a) Tính góc $\\varphi$ giữa $(\\alpha)$ và $(\\beta)$.<br>b) Tính góc $\\theta$ giữa đường thẳng $d$ và siêu phẳng $(\\alpha)$.',
       hints: [
@@ -483,7 +483,7 @@ window.AfinApp.LESSON_REVIEWS['2.6'] = {
   id: '2.6',
   chapter: 2,
   code: '§2.6',
-  title: 'Ánh xạ đẳng cự, Phép dời hình & Phân loại E^2',
+  title: 'Ánh xạ đẳng cự, Phép dời hình & Phân loại $\\mathbf{E}^2$',
   examStars: 3,
   examWeight: 'Rất hay ra thi',
   examTag: 'Có trong Đề ĐHSP 2026 (Bài 1) & Đề thi thử #1 (Bài 4)',
@@ -513,7 +513,7 @@ window.AfinApp.LESSON_REVIEWS['2.6'] = {
   ],
   problemTypes: [
     {
-      title: 'Dạng 1: Chứng minh định lí hai chiều đẳng cự <-> bảo toàn khoảng cách hoặc phương trình [x\'] = A[x] + [b]',
+      title: 'Dạng 1: Chứng minh định lí hai chiều đẳng cự $\\iff$ bảo toàn khoảng cách hoặc phương trình $[x\'] = A[x] + [b]$',
       recognition: 'Khi đề hỏi chứng minh ánh xạ bảo toàn khoảng cách là ánh xạ đẳng cự (hoặc chứng minh dạng ma trận trực giao của phép dời hình).',
       methodSteps: [
         'Bước 1: Chiều thuận suy trực tiếp từ $d^2(M\', N\') = \\varphi(\\overrightarrow{MN})^2 = \\overrightarrow{MN}^2 = d^2(M, N)$.',
@@ -524,7 +524,7 @@ window.AfinApp.LESSON_REVIEWS['2.6'] = {
       examRef: 'Đề chính thức ĐHSP 2026 (Bài 1) & Đề thi thử #1 (Bài 4a)'
     },
     {
-      title: 'Dạng 2: Nhận dạng và phân loại phép dời hình trong E^2 từ phương trình tọa độ',
+      title: 'Dạng 2: Nhận dạng và phân loại phép dời hình trong $\\mathbf{E}^2$ từ phương trình tọa độ',
       recognition: 'Khi đề cho $[x\'] = A[x] + [b]$ trong $\\mathbf{E}^2$, yêu cầu chứng minh phép dời hình, xác định loại 1/2, điểm kép và bản chất hình học.',
       methodSteps: [
         'Bước 1: Kiểm tra $A^* A = I_2$ và tính $\\det A \\in \\{+1, -1\\}$ để phân loại 1 (thuận) hoặc loại 2 (nghịch).',
@@ -547,7 +547,7 @@ window.AfinApp.LESSON_REVIEWS['2.6'] = {
   guidedExercises: [
     {
       id: 'ex-2.6-1',
-      title: 'Phân biệt đối xứng trục và đối xứng trượt trong E^2',
+      title: 'Phân biệt đối xứng trục và đối xứng trượt trong $\\mathbf{E}^2$',
       difficulty: 'Thi cử',
       statement: 'Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, xét hai phép biến đổi:<br>$$f_1: \\begin{cases} x\'_1 = \\frac{3}{5}x_1 + \\frac{4}{5}x_2 + 1 \\\\ x\'_2 = \\frac{4}{5}x_1 - \\frac{3}{5}x_2 - 2, \\end{cases} \\qquad f_2: \\begin{cases} x\'_1 = \\frac{3}{5}x_1 + \\frac{4}{5}x_2 + 2 \\\\ x\'_2 = \\frac{4}{5}x_1 - \\frac{3}{5}x_2 - 1. \\end{cases}$$ Chứng minh $f_1, f_2$ đều là phép dời hình loại 2, tìm tập điểm kép và xác định bản chất hình học (trục đối xứng, vectơ trượt nếu có) của từng phép biến đổi.',
       hints: [
@@ -613,7 +613,7 @@ window.AfinApp.LESSON_REVIEWS['2.7'] = {
       examRef: 'Ví dụ SGK tr.114-116 & Bài tập 2.47 – 2.55'
     },
     {
-      title: 'Dạng 2: Dùng đường tròn hoặc tứ diện đều để giải bài toán elip / hình khối trong A^2, A^3',
+      title: 'Dạng 2: Dùng đường tròn hoặc tứ diện đều để giải bài toán elip / hình khối trong $\\mathbf{A}^2$, $\\mathbf{A}^3$',
       recognition: 'Khi đề cho đường elip (hoặc tứ diện, hình hộp) với dây cung song song, tiếp tuyến, trung điểm hoặc trọng tâm và yêu cầu chứng minh tính chất afin.',
       methodSteps: [
         'Bước 1: Kiểm tra mọi giả thiết và kết luận (tiếp xúc, song song, trung điểm, tâm, tỉ số diện tích/thể tích) đều là bất biến afin.',
@@ -658,7 +658,7 @@ window.AfinApp.LESSON_REVIEWS['2.8'] = {
   id: '2.8',
   chapter: 2,
   code: '§2.8',
-  title: 'Hình học đồng dạng D^n subset S^n subset A^n',
+  title: 'Hình học đồng dạng $\\mathscr{D}^n \\subset \\mathscr{S}^n \\subset \\mathscr{A}^n$',
   examStars: 2,
   examWeight: 'Hay ra thi',
   examTag: 'Có trong Đề thi thử #2 (Bài 4)',
@@ -693,7 +693,7 @@ window.AfinApp.LESSON_REVIEWS['2.8'] = {
       examRef: 'Đề thi thử #2 (Bài 4a)'
     },
     {
-      title: 'Dạng 2: Khảo sát & phân tích phép đồng dạng trong E^2 từ phương trình tọa độ',
+      title: 'Dạng 2: Khảo sát & phân tích phép đồng dạng trong $\\mathbf{E}^2$ từ phương trình tọa độ',
       recognition: 'Khi đề cho $[x\'] = B[x] + [b]$ trong $\\mathbf{E}^2$, yêu cầu chứng minh phép đồng dạng, tìm tỉ số $k$, điểm kép và phân tích thành tích vị tự + phép quay (hoặc đối xứng trục).',
       methodSteps: [
         'Bước 1: Tính $B^* B$. Nếu $B^*B = k^2 I_2$ ($k > 0$) thì $f$ là phép đồng dạng tỉ số $k$.',
@@ -715,7 +715,7 @@ window.AfinApp.LESSON_REVIEWS['2.8'] = {
   guidedExercises: [
     {
       id: 'ex-2.8-1',
-      title: 'Khảo sát và phân tích phép đồng dạng nghịch trong E^2',
+      title: 'Khảo sát và phân tích phép đồng dạng nghịch trong $\\mathbf{E}^2$',
       difficulty: 'Thi cử',
       statement: 'Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, xét phép biến đổi $f: \\begin{cases} x\'_1 = -x_1 + \\sqrt{3}x_2 + 2 \\\\ x\'_2 = \\sqrt{3}x_1 + x_2 - 2\\sqrt{3}. \\end{cases}$<br>Chứng minh $f$ là một phép đồng dạng, tìm tỉ số $k$, tìm điểm kép $I$ và biểu diễn $f$ thành tích của một phép vị tự và một phép đối xứng trục.',
       hints: [
@@ -743,7 +743,7 @@ window.AfinApp.LESSON_REVIEWS['2.9'] = {
   id: '2.9',
   chapter: 2,
   code: '§2.9',
-  title: 'Siêu mặt bậc hai trong E^n: Chéo hóa trực giao & Phương chính',
+  title: 'Siêu mặt bậc hai trong $\\mathbf{E}^n$: Chéo hóa trực giao & Phương chính',
   examStars: 3,
   examWeight: 'Rất hay ra thi',
   examTag: 'Có trong Đề thi thử #2 (Bài 5)',
@@ -801,7 +801,7 @@ window.AfinApp.LESSON_REVIEWS['2.9'] = {
   guidedExercises: [
     {
       id: 'ex-2.9-1',
-      title: 'Chính tắc hóa Ơclit, tìm phương chính và trục đối xứng của đường bậc hai trong E^2',
+      title: 'Chính tắc hóa Ơclit, tìm phương chính và trục đối xứng của đường bậc hai trong $\\mathbf{E}^2$',
       difficulty: 'Thi cử',
       statement: 'Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn $\\{O; \\vec{e}_1, \\vec{e}_2\\}$, cho đường bậc hai $(C): 5x_1^2 + 4x_1x_2 + 2x_2^2 - 12x_1 - 12x_2 + 6 = 0$. Hãy tìm mục tiêu trực chuẩn mới để $(C)$ có phương trình chính tắc, gọi tên $(C)$ và viết phương trình các trục đối xứng (đường kính chính) của $(C)$.',
       hints: [

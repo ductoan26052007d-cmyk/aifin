@@ -670,7 +670,7 @@
       else if (im.status === 'partial') cls += ' warn';
       else if (im.status === 'retry') cls += ' err';
       else if (im.hwStrokes > 0) cls += ' drafted';
-      h += '<button type="button" class="' + cls + '" data-exs-jump="' + idx + '" title="Bài ' + (idx + 1) + ': ' + escapeHtml(stripHtml(item.title)) + '">' + (idx + 1) + '</button>';
+      h += '<button type="button" class="' + cls + '" data-exs-jump="' + idx + '" title="Bài ' + (idx + 1) + ': ' + escapeHtml(App.plainMathText ? App.plainMathText(item.title) : stripHtml(item.title)) + '">' + (idx + 1) + '</button>';
     });
     h += '  </div>';
     h += '  <button type="button" class="btn btn-sm btn-primary" id="exs-foot-next" ' + (state.index >= state.list.length - 1 ? 'disabled' : '') + '><span>Bài tiếp</span>' + icon('chevronRight', 14) + '</button>';

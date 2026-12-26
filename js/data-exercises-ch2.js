@@ -8,7 +8,7 @@ window.AfinApp.LESSON_EXERCISES['2.1'] = [
   {
     id: 'prac-2.1-1',
     level: 'basic',
-    title: 'Diện tích hình bình hành bằng tích có hướng trong V_E^3',
+    title: 'Diện tích hình bình hành bằng tích có hướng trong $\\mathbf{V}_E^3$',
     source: 'SGK Bài 2.3',
     statement: 'Trong không gian vectơ Ơclit $\\mathbf{V}_E^3$ đối với một cơ sở trực chuẩn, cho hai vectơ $\\vec{a} = (8, 4, 1)$ và $\\vec{b} = (2, -3, 1)$. Tính diện tích hình bình hành dựng trên hai vectơ $\\vec{a}$ và $\\vec{b}$.',
     quickCheck: {
@@ -50,7 +50,7 @@ window.AfinApp.LESSON_EXERCISES['2.1'] = [
   {
     id: 'prac-2.1-3',
     level: 'intermediate',
-    title: 'Kiểm tra không thẳng hàng và tính diện tích tam giác trong E^3',
+    title: 'Kiểm tra không thẳng hàng và tính diện tích tam giác trong $\\mathbf{E}^3$',
     source: 'SGK Bài 2.10',
     statement: 'Trong $\\mathbf{E}^3$ với hệ tọa độ trực chuẩn, cho ba điểm $A(3, 4, -1)$, $B(2, 0, 3)$ và $C(-3, 5, 4)$. Chứng tỏ $A, B, C$ không thẳng hàng và tính diện tích tam giác $ABC$.',
     quickCheck: {
@@ -94,7 +94,7 @@ window.AfinApp.LESSON_EXERCISES['2.1'] = [
   {
     id: 'prac-2.1-5',
     level: 'intermediate',
-    title: 'Kiểm tra hệ trực giao và bổ sung cơ sở trực giao trong V_E^4',
+    title: 'Kiểm tra hệ trực giao và bổ sung cơ sở trực giao trong $\\mathbf{V}_E^4$',
     source: 'SGK Bài 2.2 & 2.8',
     statement: 'Trong $\\mathbf{V}_E^4$ đối với cơ sở trực chuẩn, cho ba vectơ $\\vec{a} = (1, 1, 1, 2)$, $\\vec{b} = (1, 2, 3, -3)$ và $\\vec{c} = (-7, 5, 0, 1)$. Chứng minh $\\vec{a} \\perp \\vec{b}$, $\\vec{b} \\perp \\vec{c}$, $\\vec{c} \\perp \\vec{a}$ và tìm một vectơ $\\vec{d} \\neq \\vec{0}$ để $\\{\\vec{a}, \\vec{b}, \\vec{c}, \\vec{d}\\}$ tạo thành một cơ sở trực giao của $\\mathbf{V}_E^4$.',
     quickCheck: null,
@@ -141,7 +141,7 @@ window.AfinApp.LESSON_EXERCISES['2.2'] = [
   {
     id: 'prac-2.2-1',
     level: 'basic',
-    title: 'Độ dài đường trung tuyến trong không gian E^n',
+    title: 'Độ dài đường trung tuyến trong không gian $\\mathbf{E}^n$',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong không gian Ơclit $\\mathbf{E}^n$, cho tam giác $ABC$ có $AB = 5$, $AC = 7$, $BC = 8$. Gọi $M$ là trung điểm của cạnh $BC$. Dùng phép tính tích vô hướng, tính độ dài đường trung tuyến $AM$.',
     quickCheck: {
@@ -183,7 +183,7 @@ window.AfinApp.LESSON_EXERCISES['2.2'] = [
   {
     id: 'prac-2.2-3',
     level: 'intermediate',
-    title: 'Đoạn nối trung điểm hai cạnh đối của tứ diện trong E^n',
+    title: 'Đoạn nối trung điểm hai cạnh đối của tứ diện trong $\\mathbf{E}^n$',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong không gian Ơclit $\\mathbf{E}^n$, cho bốn điểm $A, B, C, D$. Gọi $M, N$ lần lượt là trung điểm của các đoạn $AB$ và $CD$. Biết $AB = 6$, $CD = 8$ và $AC^2 + AD^2 + BC^2 + BD^2 = 136$. Tính độ dài đoạn thẳng $MN$.',
     quickCheck: {
@@ -205,7 +205,7 @@ window.AfinApp.LESSON_EXERCISES['2.2'] = [
   {
     id: 'prac-2.2-4',
     level: 'intermediate',
-    title: 'Côsin chỉ phương của vectơ đơn vị trong V_E^n',
+    title: 'Côsin chỉ phương của vectơ đơn vị trong $\\mathbf{V}_E^n$',
     source: 'SGK Bài 2.13',
     statement: 'Trong không gian vectơ Ơclit $\\mathbf{V}_E^n$ đã chọn một cơ sở trực chuẩn $\\{\\vec{e}_1, \\vec{e}_2, \\dots, \\vec{e}_n\\}$. Đối với mỗi vectơ đơn vị $\\vec{e} \\in \\mathbf{V}_E^n$, đặt $\\alpha_i = (\\widehat{\\vec{e}, \\vec{e}_i})$ với $i = 1, \\dots, n$. Chứng minh rằng: $$\\vec{e} = \\sum_{i=1}^n (\\cos\\alpha_i)\\vec{e}_i \\quad \\text{và} \\quad \\sum_{i=1}^n \\cos^2\\alpha_i = 1.$$',
     quickCheck: null,
@@ -224,7 +224,7 @@ window.AfinApp.LESSON_EXERCISES['2.2'] = [
   {
     id: 'prac-2.2-5',
     level: 'intermediate',
-    title: 'Trang bị cấu trúc Ơclit lên không gian afin A^n',
+    title: 'Trang bị cấu trúc Ơclit lên không gian afin $\\mathbf{A}^n$',
     source: 'SGK Bài 2.41',
     statement: 'Cho không gian afin thực $n$-chiều $\\mathbf{A}^n$ ($n \\ge 1$) cùng một mục tiêu afin $\\mathcal{R} = \\{O; \\vec{e}_1, \\dots, \\vec{e}_n\\}$ cho trước. Chứng tỏ rằng luôn có thể biến $\\mathbf{A}^n$ trở thành một không gian Ơclit $n$-chiều sao cho $\\mathcal{R}$ trở thành một mục tiêu trực chuẩn.',
     quickCheck: null,
@@ -243,7 +243,7 @@ window.AfinApp.LESSON_EXERCISES['2.2'] = [
   {
     id: 'prac-2.2-6',
     level: 'advanced',
-    title: 'Bất đẳng thức tổng khoảng cách cho bốn điểm trong E^n',
+    title: 'Bất đẳng thức tổng khoảng cách cho bốn điểm trong $\\mathbf{E}^n$',
     source: 'SGK Bài 2.16',
     statement: 'Chứng minh rằng với bốn điểm bất kì $A, B, C, D$ của không gian Ơclit $\\mathbf{E}^n$, ta luôn có bất đẳng thức: $$d(A,B) + d(C,D) + d(A,C) + d(B,D) \\ge d(A,D) + d(B,C).$$',
     quickCheck: null,
@@ -270,7 +270,7 @@ window.AfinApp.LESSON_EXERCISES['2.3'] = [
   {
     id: 'prac-2.3-1',
     level: 'basic',
-    title: 'Khoảng cách giữa hai điểm trong E^4 trực chuẩn',
+    title: 'Khoảng cách giữa hai điểm trong $\\mathbf{E}^4$ trực chuẩn',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong không gian Ơclit $\\mathbf{E}^4$ với mục tiêu trực chuẩn $\\{O; \\vec{e}_1, \\vec{e}_2, \\vec{e}_3, \\vec{e}_4\\}$, cho hai điểm $A(1, -2, 3, 0)$ và $B(3, 0, 1, 2)$. Tính khoảng cách $d(A, B)$.',
     quickCheck: {
@@ -310,7 +310,7 @@ window.AfinApp.LESSON_EXERCISES['2.3'] = [
   {
     id: 'prac-2.3-3',
     level: 'intermediate',
-    title: 'Dựng hình vuông ABCD trong E^3 bằng trực giao và độ dài',
+    title: 'Dựng hình vuông ABCD trong $\\mathbf{E}^3$ bằng trực giao và độ dài',
     source: 'SGK Bài 2.6',
     statement: 'Trong $\\mathbf{E}^3$ với hệ tọa độ trực chuẩn $\\{O; \\vec{e}_1, \\vec{e}_2, \\vec{e}_3\\}$, cho hai điểm $A(2, -1, 3)$, $B(1, 1, 5)$ và điểm $M_0\\left(\\frac{5}{2}, -3, 0\\right)$ thuộc mặt phẳng $(ABC)$ sao cho $ABCD$ là hình vuông. Tìm tọa độ các đỉnh $C$ và $D$ (nêu cả hai trường hợp; khi kiểm tra nhanh, nhập tọa độ điểm $C$ có hoành độ dương).',
     quickCheck: {
@@ -333,7 +333,7 @@ window.AfinApp.LESSON_EXERCISES['2.3'] = [
   {
     id: 'prac-2.3-4',
     level: 'intermediate',
-    title: 'Đổi tọa độ điểm giữa hai mục tiêu trực chuẩn trong E^2',
+    title: 'Đổi tọa độ điểm giữa hai mục tiêu trực chuẩn trong $\\mathbf{E}^2$',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong $\\mathbf{E}^2$, cho hai mục tiêu trực chuẩn $\\mathcal{R} = \\{O; \\vec{e}_1, \\vec{e}_2\\}$ và $\\mathcal{R}\' = \\{O\'; \\vec{e}\'_1, \\vec{e}\'_2\\}$. Biết rằng đối với $\\mathcal{R}$ thì $O\'(2, -1)$, $\\vec{e}\'_1 = \\left(\\frac{3}{5}, \\frac{4}{5}\\right)$ và $\\vec{e}\'_2 = \\left(-\\frac{4}{5}, \\frac{3}{5}\\right)$. Tìm tọa độ của điểm $M(5, 3)$ (đối với $\\mathcal{R}$) trong mục tiêu mới $\\mathcal{R}\'$.',
     quickCheck: {
@@ -372,7 +372,7 @@ window.AfinApp.LESSON_EXERCISES['2.3'] = [
   {
     id: 'prac-2.3-6',
     level: 'advanced',
-    title: 'Hai mục tiêu trực chuẩn chung các điểm đơn vị trong E^n',
+    title: 'Hai mục tiêu trực chuẩn chung các điểm đơn vị trong $\\mathbf{E}^n$',
     source: 'SGK Bài 2.32',
     statement: 'Trong $\\mathbf{E}^n$ ($n \\ge 2$) cho hai mục tiêu trực chuẩn phân biệt $\\mathcal{R} = \\{E_0; E_1, \\dots, E_n\\}$ và $\\mathcal{R}\' = \\{E\'_0; E_1, \\dots, E_n\\}$ (tức cả $\\{\\overrightarrow{E_0E_i}\\}$ và $\\{\\overrightarrow{E\'_0E_i}\\}$ đều là cơ sở trực chuẩn, với $E\'_0 \\neq E_0$). Chứng minh đường thẳng $E_0E\'_0$ vuông góc với siêu phẳng chứa đơn hình $(E_1, \\dots, E_n)$ tại trọng tâm của đơn hình đó, và tìm tọa độ của $E\'_0$ đối với $\\mathcal{R}$.',
     quickCheck: null,
@@ -417,7 +417,7 @@ window.AfinApp.LESSON_EXERCISES['2.4'] = [
   {
     id: 'prac-2.4-2',
     level: 'basic',
-    title: 'Tìm điểm đối xứng qua mặt phẳng và đường thẳng trong E^3',
+    title: 'Tìm điểm đối xứng qua mặt phẳng và đường thẳng trong $\\mathbf{E}^3$',
     source: 'SGK Bài 2.24',
     statement: 'Trong $\\mathbf{E}^3$ với mục tiêu trực chuẩn, tìm điểm đối xứng của điểm $M(1, 2, 3)$ qua: a) mặt phẳng $(P): 2x_1 - 2x_2 + 5x_3 - 68 = 0$; b) đường thẳng $(d): x_1 - 8 = \\frac{x_2 - 11}{3} = -x_3 + 4$. (Khi kiểm tra nhanh, nhập tọa độ điểm đối xứng ở câu b).',
     quickCheck: {
@@ -467,7 +467,7 @@ window.AfinApp.LESSON_EXERCISES['2.4'] = [
   {
     id: 'prac-2.4-4',
     level: 'intermediate',
-    title: 'Đường vuông góc chung của mặt phẳng P và đường thẳng d trong E^4',
+    title: 'Đường vuông góc chung của mặt phẳng P và đường thẳng d trong $\\mathbf{E}^4$',
     source: 'SGK Bài 2.28',
     statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho mặt phẳng $(P)$ đi qua ba điểm $A(1,1,1,1)$, $B(2,2,0,0)$, $C(1,2,0,1)$ và đường thẳng $d$ đi qua hai điểm $D(1,1,1,2)$, $E(1,1,2,1)$. a) Chứng minh $(P)$ và $d$ chéo nhau hoàn toàn; b) Tìm đoạn vuông góc chung $HK$ ($H \\in P, K \\in d$) và tính độ dài của nó.',
     quickCheck: {
@@ -493,7 +493,7 @@ window.AfinApp.LESSON_EXERCISES['2.4'] = [
   {
     id: 'prac-2.4-5',
     level: 'intermediate',
-    title: 'Lập phương trình phẳng P và phẳng bù vuông góc Q trong E^5',
+    title: 'Lập phương trình phẳng P và phẳng bù vuông góc Q trong $\\mathbf{E}^5$',
     source: 'SGK Bài 2.19',
     statement: 'Trong $\\mathbf{E}^5$ với mục tiêu trực chuẩn cho trước: a) Lập phương trình tổng quát của phẳng $P$ có số chiều bé nhất chứa hai điểm $A(1, 3, -1, 4, 5)$, $B(2, 3, -1, 4, 5)$ và chứa phương $\\vec{p} = (0, 1, 0, 0, 0)$; b) Lập phương trình tổng quát của phẳng $Q$ đi qua điểm $A$ và bù vuông góc với phẳng $P$.',
     quickCheck: null,
@@ -537,7 +537,7 @@ window.AfinApp.LESSON_EXERCISES['2.5'] = [
   {
     id: 'prac-2.5-1',
     level: 'basic',
-    title: 'Góc giữa hai đường thẳng trong E^4',
+    title: 'Góc giữa hai đường thẳng trong $\\mathbf{E}^4$',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong không gian $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho hai đường thẳng $d_1$ và $d_2$ lần lượt có các vectơ chỉ phương $\\vec{u} = (1, 1, 1, -1)$ và $\\vec{v} = (1, 1, 1, 1)$. Tính góc $\\varphi$ giữa $d_1$ và $d_2$.',
     quickCheck: {
@@ -556,7 +556,7 @@ window.AfinApp.LESSON_EXERCISES['2.5'] = [
   {
     id: 'prac-2.5-2',
     level: 'basic',
-    title: 'Góc giữa hai siêu phẳng trong E^4',
+    title: 'Góc giữa hai siêu phẳng trong $\\mathbf{E}^4$',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, tính góc $\\varphi$ giữa hai siêu phẳng $(\\alpha): x_1 + x_2 + x_3 + x_4 - 3 = 0$ và $(\\beta): x_1 + x_2 + 5 = 0$.',
     quickCheck: {
@@ -575,7 +575,7 @@ window.AfinApp.LESSON_EXERCISES['2.5'] = [
   {
     id: 'prac-2.5-3',
     level: 'intermediate',
-    title: 'Góc giữa đường thẳng và siêu phẳng trong E^4',
+    title: 'Góc giữa đường thẳng và siêu phẳng trong $\\mathbf{E}^4$',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho đường thẳng $d$ qua $A(1, -2, 1, 3)$ có vectơ chỉ phương $\\vec{u} = (1, 1, -1, -1)$ và siêu phẳng $(P): x_1 + x_2 + x_3 - x_4 + 4 = 0$. Tính $\\sin\\varphi$ và số đo góc $\\varphi$ giữa đường thẳng $d$ và siêu phẳng $(P)$.',
     quickCheck: {
@@ -620,7 +620,7 @@ window.AfinApp.LESSON_EXERCISES['2.5'] = [
   {
     id: 'prac-2.5-5',
     level: 'intermediate',
-    title: 'Góc giữa đường thẳng và 2-phẳng trong E^4 (hiện tượng đẳng nghiêng)',
+    title: 'Góc giữa đường thẳng và 2-phẳng trong $\\mathbf{E}^4$ (hiện tượng đẳng nghiêng)',
     source: 'Nâng cao ĐHSP',
     statement: 'Trong $\\mathbf{E}^4$ với mục tiêu trực chuẩn, cho $2$-phẳng $(Q): x_3 = 0, x_4 = 0$ và $2$-phẳng $(P)$ đi qua $O$ có cơ sở $\\vec{u}_1 = (1, 0, 1, 0)$, $\\vec{u}_2 = (0, 1, 0, 1)$. Xét một đường thẳng $d \\subset (P)$ có vectơ chỉ phương $\\vec{u} = a\\vec{u}_1 + b\\vec{u}_2$ ($a^2 + b^2 > 0$). Chứng minh góc $\\varphi$ giữa $d$ và $(Q)$ không phụ thuộc vào $a, b$ và tìm số đo góc $\\varphi$ đó.',
     quickCheck: {
@@ -685,7 +685,7 @@ window.AfinApp.LESSON_EXERCISES['2.6'] = [
   {
     id: 'prac-2.6-2',
     level: 'basic',
-    title: 'Nhận dạng phép quay, tìm tâm quay và góc quay trong E^2',
+    title: 'Nhận dạng phép quay, tìm tâm quay và góc quay trong $\\mathbf{E}^2$',
     source: 'SGK Bài 2.42a',
     statement: 'Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, xét phép biến đổi $f$ có phương trình: $$\\begin{cases} x\'_1 = \\frac{\\sqrt{2}}{2}x_1 - \\frac{\\sqrt{2}}{2}x_2 + 1 \\\\ x\'_2 = \\frac{\\sqrt{2}}{2}x_1 + \\frac{\\sqrt{2}}{2}x_2 \\end{cases}$$ Chứng tỏ $f$ là phép quay, xác định góc quay $\\alpha$ (tính bằng độ) và tọa độ tâm quay $I$.',
     quickCheck: {
@@ -707,7 +707,7 @@ window.AfinApp.LESSON_EXERCISES['2.6'] = [
   {
     id: 'prac-2.6-3',
     level: 'intermediate',
-    title: 'Phép đối xứng qua trục trong E^2 và qua siêu phẳng trong E^n',
+    title: 'Phép đối xứng qua trục trong $\\mathbf{E}^2$ và qua siêu phẳng trong $\\mathbf{E}^n$',
     source: 'SGK Bài 2.42b & 2.46',
     statement: 'a) Trong $\\mathbf{E}^2$ trực chuẩn, nhận dạng phép biến đổi $g$: $\\begin{cases} x\'_1 = -x_1 - 6 \\\\ x\'_2 = x_2 \\end{cases}$ và viết phương trình trục đối xứng của nó. b) Trong $\\mathbf{E}^n$ trực chuẩn, viết biểu thức tọa độ của phép đối xứng qua siêu phẳng $\\alpha: a_1x_1 + \\dots + a_nx_n + a_0 = 0$ (với $\\sum_{i=1}^n a_i^2 = 1$) và chứng tỏ $\\alpha$ gồm toàn điểm kép.',
     quickCheck: {
@@ -730,7 +730,7 @@ window.AfinApp.LESSON_EXERCISES['2.6'] = [
   {
     id: 'prac-2.6-4',
     level: 'intermediate',
-    title: 'Phân loại và ý nghĩa hình học của phép đối xứng dạng chính tắc trong E^n',
+    title: 'Phân loại và ý nghĩa hình học của phép đối xứng dạng chính tắc trong $\\mathbf{E}^n$',
     source: 'SGK Bài 2.45',
     statement: 'Trong $\\mathbf{E}^n$ với mục tiêu trực chuẩn, xét phép biến đổi $f$ cho bởi: $x\'_1 = x_1, \\dots, x\'_m = x_m,\\ x\'_{m+1} = -x_{m+1}, \\dots, x\'_n = -x_n$ ($0 \\le m \\le n$). a) Chứng tỏ $f$ là một phép đẳng cự; b) Với điều kiện nào của $m$ và $n$ thì $f$ là phép dời hình loại một hoặc loại hai? c) Mô tả phép đẳng cự $f$ khi $m = n - 1$ và khi $m = n - 2$.',
     quickCheck: null,
@@ -751,7 +751,7 @@ window.AfinApp.LESSON_EXERCISES['2.6'] = [
   {
     id: 'prac-2.6-5',
     level: 'intermediate',
-    title: 'Phân tích phép đối xứng trượt trong E^2',
+    title: 'Phân tích phép đối xứng trượt trong $\\mathbf{E}^2$',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, xét phép biến đổi $h$ có phương trình: $$\\begin{cases} x\'_1 = \\frac{3}{5}x_1 + \\frac{4}{5}x_2 + 2 \\\\ x\'_2 = \\frac{4}{5}x_1 - \\frac{3}{5}x_2 + 1 \\end{cases}$$ Chứng tỏ $h$ là phép đối xứng trượt, xác định vectơ tịnh tiến $\\vec{v}$ song song với trục đối xứng và phương trình trục đối xứng $\\Delta$.',
     quickCheck: {
@@ -773,7 +773,7 @@ window.AfinApp.LESSON_EXERCISES['2.6'] = [
   {
     id: 'prac-2.6-6',
     level: 'advanced',
-    title: 'Nhóm các phép dời hình bảo toàn một elip trong E^2',
+    title: 'Nhóm các phép dời hình bảo toàn một elip trong $\\mathbf{E}^2$',
     source: 'SGK Bài 2.47',
     statement: 'Trong $\\mathbf{E}^2$ với hệ tọa độ trực chuẩn, cho elip $(E)$ có phương trình $\\frac{x_1^2}{a^2} + \\frac{x_2^2}{b^2} = 1$ với $a > b > 0$. Hỏi có bao nhiêu phép dời hình của $\\mathbf{E}^2$ (kể cả phép đồng nhất) biến elip $(E)$ thành chính nó? Viết phương trình tọa độ của tất cả các phép dời hình đó.',
     quickCheck: {
@@ -950,7 +950,7 @@ window.AfinApp.LESSON_EXERCISES['2.8'] = [
   {
     id: 'prac-2.8-2',
     level: 'basic',
-    title: 'Khảo sát phép đồng dạng trong E^2 từ phương trình tọa độ',
+    title: 'Khảo sát phép đồng dạng trong $\\mathbf{E}^2$ từ phương trình tọa độ',
     source: 'SGK Bài 2.62',
     statement: 'Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, xét tính chất của phép biến đổi $f$ cho bởi phương trình: $$\\begin{cases} x\'_1 = 8x_1 - x_2 + 1 \\\\ x\'_2 = x_1 + 8x_2 \\end{cases}$$ Xác định tỉ số đồng dạng $k$, loại đồng dạng, tâm đồng dạng $I$ và góc quay thành phần $\\theta$.',
     quickCheck: {
@@ -972,7 +972,7 @@ window.AfinApp.LESSON_EXERCISES['2.8'] = [
   {
     id: 'prac-2.8-3',
     level: 'intermediate',
-    title: 'Tìm phép biến đổi tuyến tính và xác định tỉ số đồng dạng trong V_E^3',
+    title: 'Tìm phép biến đổi tuyến tính và xác định tỉ số đồng dạng trong $\\mathbf{V}_E^3$',
     source: 'SGK Bài 2.58',
     statement: 'Trong $\\mathbf{V}_E^3$ với cơ sở trực chuẩn, cho các vectơ $\\vec{a} = (1, -2, 0)$, $\\vec{b} = (3, 1, 0)$, $\\vec{c} = (3, 1, 1)$ và $\\vec{a}\' = (-2, -4, 0)$, $\\vec{b}\' = (-6, 2, 0)$, $\\vec{c}\' = (-6, 2, 2)$. a) Xác định phép biến đổi tuyến tính $\\varphi$ sao cho $\\varphi(\\vec{a}) = \\vec{a}\'$, $\\varphi(\\vec{b}) = \\vec{b}\'$, $\\varphi(\\vec{c}) = \\vec{c}\'$. b) Giả sử $\\varphi$ liên kết với phép afin $f$, chứng tỏ $f$ là phép đồng dạng và tìm tỉ số đồng dạng của $f$.',
     quickCheck: {
@@ -1037,7 +1037,7 @@ window.AfinApp.LESSON_EXERCISES['2.8'] = [
   {
     id: 'prac-2.8-6',
     level: 'advanced',
-    title: 'Điểm kép duy nhất của phép đồng dạng có tỉ số k khác 1 trong E^2',
+    title: 'Điểm kép duy nhất của phép đồng dạng có tỉ số k khác 1 trong $\\mathbf{E}^2$',
     source: 'SGK Bài 2.61',
     statement: 'Chứng minh rằng bất kì một phép đồng dạng $f$ nào của mặt phẳng $\\mathbf{E}^2$ không phải là phép đẳng cự (tức có tỉ số đồng dạng $k \\neq 1$) đều có duy nhất một điểm kép.',
     quickCheck: null,
@@ -1061,7 +1061,7 @@ window.AfinApp.LESSON_EXERCISES['2.9'] = [
   {
     id: 'prac-2.9-1',
     level: 'basic',
-    title: 'Chính tắc hóa Ơclit đường bậc hai có tâm trong E^2',
+    title: 'Chính tắc hóa Ơclit đường bậc hai có tâm trong $\\mathbf{E}^2$',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, cho đường bậc hai $(C): 5x_1^2 + 4x_1x_2 + 5x_2^2 - 21 = 0$. Đưa $(C)$ về dạng chính tắc Ơclit, gọi tên hình dạng của $(C)$ và tính độ dài bán trục lớn.',
     quickCheck: {
@@ -1083,7 +1083,7 @@ window.AfinApp.LESSON_EXERCISES['2.9'] = [
   {
     id: 'prac-2.9-2',
     level: 'basic',
-    title: 'Tìm tâm, dạng chính tắc và hai trục đối xứng của hypebol trong E^2',
+    title: 'Tìm tâm, dạng chính tắc và hai trục đối xứng của hypebol trong $\\mathbf{E}^2$',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong $\\mathbf{E}^2$ với mục tiêu trực chuẩn, cho đường bậc hai $(H): x_1x_2 - 4x_1 + 2x_2 - 10 = 0$. Tìm tọa độ tâm đối xứng $I$, đưa $(H)$ về dạng chính tắc Ơclit và viết phương trình hai trục đối xứng của $(H)$.',
     quickCheck: {
@@ -1131,7 +1131,7 @@ window.AfinApp.LESSON_EXERCISES['2.9'] = [
   {
     id: 'prac-2.9-4',
     level: 'intermediate',
-    title: 'Chính tắc hóa mặt bậc hai có tham số trong E^3',
+    title: 'Chính tắc hóa mặt bậc hai có tham số trong $\\mathbf{E}^3$',
     source: 'SGK Bài 2.70',
     statement: 'Trong $\\mathbf{E}^3$ với mục tiêu trực chuẩn, cho mặt bậc hai $(S): x_2x_3 + x_3x_1 + x_1x_2 + p(x_1 + x_2 + x_3) + q = 0$ với $p, q \\in \\mathbb{R}$. Hãy biện luận và viết phương trình chính tắc Ơclit của $(S)$ theo $p, q$, đồng thời tìm tọa độ tâm $I$ khi $p = 1, q = 0$.',
     quickCheck: {
@@ -1155,7 +1155,7 @@ window.AfinApp.LESSON_EXERCISES['2.9'] = [
   {
     id: 'prac-2.9-5',
     level: 'advanced',
-    title: 'Paraboloid eliptic: Phương chính, mặt phẳng kính chính và đỉnh trong E^3',
+    title: 'Paraboloid eliptic: Phương chính, mặt phẳng kính chính và đỉnh trong $\\mathbf{E}^3$',
     source: 'Củng cố chuẩn thi',
     statement: 'Trong $\\mathbf{E}^3$ với mục tiêu trực chuẩn, cho mặt bậc hai $(S): 2x_1^2 + 2x_2^2 + 5x_3^2 - 4x_1x_2 - 4x_1 - 4x_2 - 10x_3 + 11 = 0$. Tìm các phương chính, các mặt phẳng kính chính, đưa $(S)$ về dạng chính tắc Ơclit và tìm tọa độ đỉnh của $(S)$.',
     quickCheck: {
@@ -1203,7 +1203,7 @@ window.AfinApp.LESSON_EXERCISES['2.10'] = [
   {
     id: 'prac-2.10-1',
     level: 'basic',
-    title: 'Tìm tâm và bán kính của mặt cầu trong E^3',
+    title: 'Tìm tâm và bán kính của mặt cầu trong $\\mathbf{E}^3$',
     source: 'SGK Bài 2.64',
     statement: 'Trong $\\mathbf{E}^3$ với mục tiêu trực chuẩn, xác định tâm và bán kính của hai mặt cầu sau: a) $(S_1): x_1^2 + x_2^2 + x_3^2 - 12x_1 + 4x_2 - 6x_3 = 0$; b) $(S_2): x_1^2 + x_2^2 + x_3^2 - 6x_3 - 7 = 0$. (Khi kiểm tra nhanh, nhập tổng $R_1 + R_2$).',
     quickCheck: {
@@ -1224,7 +1224,7 @@ window.AfinApp.LESSON_EXERCISES['2.10'] = [
   {
     id: 'prac-2.10-2',
     level: 'basic',
-    title: 'Vị trí tương đối giữa siêu phẳng và siêu cầu trong E^n',
+    title: 'Vị trí tương đối giữa siêu phẳng và siêu cầu trong $\\mathbf{E}^n$',
     source: 'SGK Bài 2.66',
     statement: 'Trong $\\mathbf{E}^n$ với mục tiêu trực chuẩn, xét vị trí tương đối giữa siêu phẳng $(P): x_n = 0$ và siêu cầu $(S): \\sum_{i=1}^n (x_i - a_i)^2 - R^2 = 0$ ($R > 0$). Khi chúng cắt nhau, xác định tâm và bán kính của siêu cầu giao tuyến trong $(P)$. Áp dụng tính bán kính giao tuyến $r$ khi $n = 4$, $(a_1, a_2, a_3, a_4) = (1, 2, 3, 4)$ và $R = 5$.',
     quickCheck: {
@@ -1267,7 +1267,7 @@ window.AfinApp.LESSON_EXERCISES['2.10'] = [
   {
     id: 'prac-2.10-4',
     level: 'intermediate',
-    title: 'Quỹ tích điểm thỏa mãn d^2(M, A) + d^2(M, B) = d^2(M, C) trong E^n',
+    title: 'Quỹ tích điểm thỏa mãn $d^2(M, A) + d^2(M, B) = d^2(M, C)$ trong $\\mathbf{E}^n$',
     source: 'SGK Bài 2.67',
     statement: 'Trong $\\mathbf{E}^n$, cho ba điểm $A, B, C$ phân biệt. Tìm quỹ tích những điểm $M \\in \\mathbf{E}^n$ thỏa mãn $d^2(M, A) + d^2(M, B) = d^2(M, C)$. Áp dụng trong $\\mathbf{E}^3$ với $A(1,0,0), B(-1,0,0), C(0,0,2)$ để tìm bán kính mặt cầu quỹ tích.',
     quickCheck: {

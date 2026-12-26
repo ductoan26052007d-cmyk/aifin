@@ -13,8 +13,8 @@ window.AfinApp.CHAPTER1 = {
       summary: 'Hệ tiên đề xây dựng không gian afin n-chiều, các tính chất vectơ cơ bản, định nghĩa hệ điểm độc lập và tiêu chuẩn định thức cấp n+1.',
       keyTakeaways: [
         'Không gian afin (A, f, V) gắn mỗi cặp điểm (M, N) với vectơ MN thuộc V thỏa mãn 2 tiên đề (dựng điểm duy nhất và hệ thức Chasles).',
-        'Trong không gian afin n-chiều A^n, số điểm tối đa của một hệ điểm độc lập là n + 1.',
-        'n + 1 điểm trong A^n độc lập khi và chỉ khi định thức ma trận tọa độ bổ sung cột 1 ở cuối khác 0.'
+        'Trong không gian afin $n$-chiều $\\mathbf{A}^n$, số điểm tối đa của một hệ điểm độc lập là $n + 1$.',
+        '$n + 1$ điểm trong $\\mathbf{A}^n$ độc lập khi và chỉ khi định thức ma trận tọa độ bổ sung cột $1$ ở cuối khác $0$.'
       ],
       blocks: [
         {
@@ -41,13 +41,13 @@ window.AfinApp.CHAPTER1 = {
         },
         {
           type: 'formula',
-          title: 'Tiêu chuẩn định thức cho n + 1 điểm độc lập trong A^n',
+          title: 'Tiêu chuẩn định thức cho $n + 1$ điểm độc lập trong $\\mathbf{A}^n$',
           content: '<p>Trong $\\mathbf{A}^n$ với một mục tiêu afin cho trước, xét $n+1$ điểm $B_i = (b_{i1}, b_{i2}, \\dots, b_{in})$ với $i = 0, 1, \\dots, n$. Hệ $n+1$ điểm này độc lập khi và chỉ khi:</p>$$\\det \\begin{pmatrix} b_{01} & b_{02} & \\dots & b_{0n} & 1 \\\\ b_{11} & b_{12} & \\dots & b_{1n} & 1 \\\\ \\vdots & \\vdots & \\ddots & \\vdots & \\vdots \\\\ b_{n1} & b_{n2} & \\dots & b_{nn} & 1 \\end{pmatrix} \\neq 0$$',
           proof: '<p>Lấy hàng 0 trừ khỏi các hàng $1, 2, \\dots, n$ (không làm đổi giá trị định thức), ta được định thức khối có cột cuối là $(1, 0, \\dots, 0)^T$. Khai triển theo cột cuối cùng cho thấy định thức ban đầu bằng $\\pm \\det[b_{ij} - b_{0j}]_{1 \\le i,j \\le n}$. Ma trận $[b_{ij} - b_{0j}]$ chính là ma trận tọa độ của $n$ vectơ $\\overrightarrow{B_0B_1}, \\dots, \\overrightarrow{B_0B_n}$, nên định thức khác $0$ khi và chỉ khi $n$ vectơ này độc lập tuyến tính.</p>'
         },
         {
           type: 'example',
-          title: 'Ví dụ: Kiểm tra tính độc lập của 4 điểm trong A^3',
+          title: 'Ví dụ: Kiểm tra tính độc lập của $4$ điểm trong $\\mathbf{A}^3$',
           content: '<p>Trong $\\mathbf{A}^3$, xét 4 điểm $A_0(1,1,1)$, $A_1(2,0,0)$, $A_2(1,0,0)$, $A_3(1,1,0)$ (Bài 1.43a). Chứng minh hệ 4 điểm này độc lập.</p>',
           steps: [
             'Lập định thức cấp $4 \\times 4$ bằng cách ghép thêm cột $1$ vào cuối tọa độ mỗi điểm: $D = \\det \\begin{pmatrix} 1 & 1 & 1 & 1 \\\\ 2 & 0 & 0 & 1 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 0 & 1 \\end{pmatrix}$.',
@@ -67,11 +67,11 @@ window.AfinApp.CHAPTER1 = {
       id: '1.2',
       code: '§2',
       title: 'Tọa độ afin & Đổi mục tiêu afin',
-      summary: 'Định nghĩa mục tiêu afin, tọa độ afin của điểm và vectơ, đặc biệt là ma trận chuyển C (viết theo hàng) và công thức đổi mục tiêu [x] = C*[x\'] + [a_0].',
+      summary: 'Định nghĩa mục tiêu afin, tọa độ afin của điểm và vectơ, đặc biệt là ma trận chuyển $C$ (viết theo hàng) và công thức đổi mục tiêu $[x] = C^*[x\'] + [a_0]$.',
       keyTakeaways: [
-        'Mục tiêu afin {E_0; E_1, ..., E_n} gồm n+1 điểm độc lập, xác định cơ sở nền e_i = E_0E_i.',
-        'Theo giáo trình Nguyễn Mộng Hy, ma trận chuyển C có các HÀNG là tọa độ của cơ sở mới e\'_i theo cơ sở cũ e_i, nên c_ij = a_ij - a_0j.',
-        'Công thức đổi tọa độ điểm: [x] = C*[x\'] + [a_0], trong đó C* là ma trận chuyển vị của C.'
+        'Mục tiêu afin $\\{E_0; E_1, \\dots, E_n\\}$ gồm $n+1$ điểm độc lập, xác định cơ sở nền $\\vec{e}_i = \\overrightarrow{E_0E_i}$.',
+        'Theo giáo trình Nguyễn Mộng Hy, ma trận chuyển $C$ có các HÀNG là tọa độ của cơ sở mới $\\vec{e}\'_i$ theo cơ sở cũ $\\vec{e}_i$, nên $c_{ij} = a_{ij} - a_{0j}$.',
+        'Công thức đổi tọa độ điểm: $[x] = C^*[x\'] + [a_0]$, trong đó $C^*$ là ma trận chuyển vị của $C$.'
       ],
       blocks: [
         {
@@ -81,7 +81,7 @@ window.AfinApp.CHAPTER1 = {
         },
         {
           type: 'formula',
-          title: 'Công thức đổi mục tiêu afin [x] = C*[x\'] + [a_0]',
+          title: 'Công thức đổi mục tiêu afin $[x] = C^*[x\'] + [a_0]$',
           content: '<p>Cho hai mục tiêu afin $\\{E_0; E_i\\}$ và $\\{E\'_0; E\'_i\\}$ ($i=1,\\dots,n$). Giả sử đối với mục tiêu cũ $\\{E_0; E_i\\}$, các điểm của mục tiêu mới có tọa độ:</p>$$E\'_i = (a_{i1}, a_{i2}, \\dots, a_{in}) \\quad (i = 0, 1, \\dots, n)$$<p><strong>Ma trận chuyển $C$</strong> từ cơ sở $\\{\\overrightarrow{E_0E_i}\\}$ sang cơ sở $\\{\\overrightarrow{E\'_0E\'_i}\\}$ (theo quy ước của giáo trình Nguyễn Mộng Hy, viết tọa độ của $\\vec{e}\'_i = \\overrightarrow{E\'_0E\'_i}$ theo <em>hàng thứ $i$</em>) là:</p>$$C = \\begin{pmatrix} a_{11} - a_{01} & a_{12} - a_{02} & \\dots & a_{1n} - a_{0n} \\\\ a_{21} - a_{01} & a_{22} - a_{02} & \\dots & a_{2n} - a_{0n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{n1} - a_{01} & a_{n2} - a_{02} & \\dots & a_{nn} - a_{0n} \\end{pmatrix}, \\quad \\det C \\neq 0$$<p>Khi đó tọa độ $[x]$ (cũ) và $[x\']$ (mới) của cùng một điểm $X$ liên hệ bởi:</p>$$[x] = C^*[x\'] + [a_0] \\quad \\Longleftrightarrow \\quad [x\'] = (C^*)^{-1}[x] - (C^*)^{-1}[a_0]$$<p>trong đó <strong>$C^*$ là ma trận chuyển vị của $C$</strong> (ký hiệu $C^T$ trong một số tài liệu khác) và $[a_0] = (a_{01}, \\dots, a_{0n})^T$ là ma trận cột tọa độ của gốc mới $E\'_0$ đối với mục tiêu cũ.</p>',
           proof: '<p>Ta có hệ thức Chasles $\\overrightarrow{E_0X} = \\overrightarrow{E_0E\'_0} + \\overrightarrow{E\'_0X}$. Gọi $[\\bar{x}]$ là cột tọa độ của vectơ $\\overrightarrow{E\'_0X}$ đối với cơ sở cũ $\\{\\vec{e}_i\\}$, ta được $[x] = [a_0] + [\\bar{x}]$.</p><p>Mặt khác, $\\overrightarrow{E\'_0X} = \\sum_{i=1}^n x\'_i \\vec{e}\'_i = \\sum_{i=1}^n x\'_i \\left(\\sum_{j=1}^n c_{ij} \\vec{e}_j\\right) = \\sum_{j=1}^n \\left(\\sum_{i=1}^n c_{ij} x\'_i\\right) \\vec{e}_j$. So sánh hệ số theo $\\vec{e}_j$ ta thấy $\\bar{x}_j = \\sum_{i=1}^n (C^*)_{ji} x\'_i$, tức là $[\\bar{x}] = C^*[x\']$. Vì $C$ viết các vectơ cơ sở mới theo hàng, nên chuyển vị $C^*$ đặt các vectơ cơ sở mới theo cột để nhân được với cột $[x\']$. Suy ra $[x] = C^*[x\'] + [a_0]$.</p>'
         },
@@ -112,7 +112,7 @@ window.AfinApp.CHAPTER1 = {
       summary: 'Định nghĩa m-phẳng, phương trình tham số và tổng quát, bảng vị trí tương đối, tiêu chuẩn cắt nhau và công thức số chiều dim(alpha + beta).',
       keyTakeaways: [
         'm-phẳng qua I có phương alpha_vec là tập {M in A | IM in alpha_vec}; siêu phẳng là (n-1)-phẳng.',
-        'Trong A^n, mỗi m-phẳng có phương trình tham số m tham số (hạng m) và phương trình tổng quát gồm n - m phương trình tuyến tính độc lập (hạng n - m).',
+        'Trong $\\mathbf{A}^n$, mỗi $m$-phẳng có phương trình tham số $m$ tham số (hạng $m$) và phương trình tổng quát gồm $n - m$ phương trình tuyến tính độc lập (hạng $n - m$).',
         'Công thức số chiều: dim(alpha + beta) = dim(alpha) + dim(beta) - dim(alpha cap beta) nếu cắt nhau; bằng dim(alpha) + dim(beta) - dim(vec(alpha) cap vec(beta)) + 1 nếu không cắt nhau.'
       ],
       blocks: [
@@ -133,7 +133,7 @@ window.AfinApp.CHAPTER1 = {
         },
         {
           type: 'table',
-          title: 'Bảng phân loại vị trí tương đối của hai phẳng A^p và A^q (p <= q)',
+          title: 'Bảng phân loại vị trí tương đối của hai phẳng $A^p$ và $A^q$ ($p \\le q$)',
           content: '<p>Xét $p$-phẳng $A^p$ (phương $V^p$) và $q$-phẳng $A^q$ (phương $V^q$) với $p \\le q$. Đặt $V^r = V^p \\cap V^q$ ($r = \\dim(V^p \\cap V^q)$).</p>',
           headers: ['Giao điểm $A^p \\cap A^q$', 'Trường hợp $V^p \\cap V^q = V^r$ ($r > 0$)', 'Trường hợp $V^p \\cap V^q = \\{\\vec{0}\\}$ ($r = 0$)'],
           rows: [
@@ -149,7 +149,7 @@ window.AfinApp.CHAPTER1 = {
         },
         {
           type: 'example',
-          title: 'Ví dụ: Lập PT tổng quát của 2-phẳng trong A^5 (SGK tr.18) & Xét vị trí tương đối',
+          title: 'Ví dụ: Lập PT tổng quát của $2$-phẳng trong $\\mathbf{A}^5$ (SGK tr.18) & Xét vị trí tương đối',
           content: '<p>Trong $\\mathbf{A}^5$, cho mặt phẳng $\\alpha$ đi qua $M_0(2,0,1,0,-1)$ có phương sinh bởi $\\vec{a} = (1,1,2,1,1)$ và $\\vec{b} = (1,2,1,-2,3)$. Lập PT tham số và PT tổng quát của $\\alpha$.</p>',
           steps: [
             'PT tham số từ $\\overrightarrow{M_0M} = t_1\\vec{a} + t_2\\vec{b}$: $\\begin{cases} x_1 = 2 + t_1 + t_2 \\quad (1) \\\\ x_2 = t_1 + 2t_2 \\quad (2) \\\\ x_3 = 1 + 2t_1 + t_2 \\quad (3) \\\\ x_4 = t_1 - 2t_2 \\quad (4) \\\\ x_5 = -1 + t_1 + 3t_2 \\quad (5) \\end{cases}$.',
@@ -170,9 +170,9 @@ window.AfinApp.CHAPTER1 = {
       title: 'Tâm tỉ cự & Trọng tâm',
       summary: 'Định lí tồn tại duy nhất tâm tỉ cự, công thức tâm tỉ cự và trọng tâm, tính chất kết hợp, và mô tả phẳng qua tọa độ tỉ cự.',
       keyTakeaways: [
-        'Nếu tổng các hệ số lambda_1 + ... + lambda_k != 0 thì tồn tại duy nhất tâm tỉ cự G thỏa mãn sum(lambda_i * GP_i) = 0.',
-        'Trọng tâm ứng với trường hợp các hệ số bằng nhau (có thể lấy tất cả bằng 1): OG = (1/k) * sum(OP_i).',
-        'm-phẳng đi qua m+1 điểm độc lập P_0,...,P_m chính là tập hợp các tâm tỉ cự của hệ điểm đó (tức OM = sum(lambda_i * OP_i) với sum(lambda_i) = 1).'
+        'Nếu tổng các hệ số $\\lambda_1 + \\dots + \\lambda_k \\neq 0$ thì tồn tại duy nhất tâm tỉ cự $G$ thỏa mãn $\\sum \\lambda_i \\overrightarrow{GP_i} = \\vec{0}$.',
+        'Trọng tâm ứng với trường hợp các hệ số bằng nhau (có thể lấy tất cả bằng $1$): $\\overrightarrow{OG} = \\frac{1}{k} \\sum \\overrightarrow{OP_i}$.',
+        '$m$-phẳng đi qua $m+1$ điểm độc lập $P_0, \\dots, P_m$ chính là tập hợp các tâm tỉ cự của hệ điểm đó (tức $\\overrightarrow{OM} = \\sum \\lambda_i \\overrightarrow{OP_i}$ với $\\sum \\lambda_i = 1$).'
       ],
       blocks: [
         {
@@ -217,8 +217,8 @@ window.AfinApp.CHAPTER1 = {
       summary: 'Đoạn thẳng và tập lồi trong không gian afin thực; tỉ số đơn (MPQ) của 3 điểm thẳng hàng; đơn hình m-chiều, hình hộp m-chiều và chứng minh tính lồi.',
       keyTakeaways: [
         'Tỉ số đơn (MPQ) = k nghĩa là vectơ MP = k * vectơ MQ (P != Q, M != Q); trung điểm có (MPQ) = -1.',
-        'Đơn hình m-chiều S(P_0,...,P_m): OM = sum(t_i * OP_i) với sum(t_i) = 1 và t_i >= 0.',
-        'Hình hộp m-chiều H(P_0,...,P_m): P_0M = sum(lambda_i * P_0P_i) với 0 <= lambda_i <= 1 (có 2^m đỉnh). Cả đơn hình và hình hộp đều là tập lồi.'
+        'Đơn hình $m$-chiều $S(P_0, \\dots, P_m)$: $\\overrightarrow{OM} = \\sum t_i \\overrightarrow{OP_i}$ với $\\sum t_i = 1$ và $t_i \\ge 0$.',
+        'Hình hộp $m$-chiều $H(P_0, \\dots, P_m)$: $\\overrightarrow{P_0M} = \\sum \\lambda_i \\overrightarrow{P_0P_i}$ với $0 \\le \\lambda_i \\le 1$ (có $2^m$ đỉnh). Cả đơn hình và hình hộp đều là tập lồi.'
       ],
       blocks: [
         {
@@ -273,8 +273,8 @@ window.AfinApp.CHAPTER1 = {
       title: 'Ánh xạ afin & Phép biến đổi afin',
       summary: 'Định nghĩa ánh xạ afin và ánh xạ tuyến tính liên kết, phép biến đổi afin, bảo toàn tỉ số đơn, đơn hình, hình hộp và phương trình [x\'] = B[x] + [b].',
       keyTakeaways: [
-        'Ánh xạ f: A -> A\' là ánh xạ afin nếu tồn tại ánh xạ tuyến tính phi: V -> V\' sao cho M\'N\' = phi(MN).',
-        'Phép biến đổi afin f: A -> A là song ánh afin; nó biến m-phẳng thành m-phẳng, đơn hình thành đơn hình, m-hộp thành m-hộp, và bảo toàn tỉ số đơn.',
+        'Ánh xạ $f: \\mathbf{A} \\to \\mathbf{A}\'$ là ánh xạ afin nếu tồn tại ánh xạ tuyến tính $\\varphi: \\mathbf{V} \\to \\mathbf{V}\'$ sao cho $\\overrightarrow{M\'N\'} = \\varphi(\\overrightarrow{MN})$.',
+        'Phép biến đổi afin $f: \\mathbf{A} \\to \\mathbf{A}$ là song ánh afin; nó biến $m$-phẳng thành $m$-phẳng, đơn hình thành đơn hình, $m$-hộp thành $m$-hộp, và bảo toàn tỉ số đơn.',
         'Đối với một mục tiêu afin, phương trình của phép biến đổi afin là [x\'] = B[x] + [b] với det(B) != 0 (trong đó B = C*).'
       ],
       blocks: [
@@ -297,7 +297,7 @@ window.AfinApp.CHAPTER1 = {
         },
         {
           type: 'example',
-          title: 'Ví dụ: Lập phương trình phép biến đổi afin trong A^2 (SGK tr.39)',
+          title: 'Ví dụ: Lập phương trình phép biến đổi afin trong $\\mathbf{A}^2$ (SGK tr.39)',
           content: '<p>Trong $\\mathbf{A}^2$, lập phương trình phép biến đổi afin $f$ biến $A(1,0) \\to A\'(2,3)$, $B(0,2) \\to B\'(-1,4)$, $C(-3,0) \\to C\'(-2,-1)$.</p>',
           steps: [
             'Đặt phương trình tổng quát: $\\begin{cases} x\'_1 = a_1 x_1 + a_2 x_2 + c_1 \\\\ x\'_2 = b_1 x_1 + b_2 x_2 + c_2 \\end{cases}$.',
@@ -318,10 +318,10 @@ window.AfinApp.CHAPTER1 = {
     {
       id: '1.7',
       code: '§7',
-      title: 'Nhóm afin A^n, Bất biến afin, Ménélaus & Céva',
-      summary: 'Quan điểm nhóm trong hình học (Erlangen), nhóm afin A^n, bảng phân biệt các bất biến afin và chứng minh hai định lí kinh điển Ménélaus & Céva.',
+      title: 'Nhóm afin $\\mathscr{A}^n$, Bất biến afin, Ménélaus & Céva',
+      summary: 'Quan điểm nhóm trong hình học (Erlangen), nhóm afin $\\mathscr{A}^n$, bảng phân biệt các bất biến afin và chứng minh hai định lí kinh điển Ménélaus & Céva.',
       keyTakeaways: [
-        'Hình học afin nghiên cứu các tính chất bất biến qua nhóm các phép biến đổi afin A^n.',
+        'Hình học afin nghiên cứu các tính chất bất biến qua nhóm các phép biến đổi afin $\\mathscr{A}^n$.',
         'Nếu nhóm F\' là nhóm con của F thì mọi bất biến của F đều là bất biến của F\' (hình học của F là bộ phận của hình học của F\').',
         'Định lí Ménélaus (thẳng hàng): (PBC)(QCA)(RAB) = 1; Định lí Céva (đồng quy/song song): (A\'BC)(B\'CA)(C\'AB) = -1.'
       ],
@@ -342,13 +342,13 @@ window.AfinApp.CHAPTER1 = {
         },
         {
           type: 'theorem',
-          title: 'Định lí Ménélaus trong không gian afin A^n (Bài 1.51)',
+          title: 'Định lí Ménélaus trong không gian afin $\\mathbf{A}^n$ (Bài 1.51)',
           content: '<p>Cho tam giác $ABC$ và ba điểm $P, Q, R$ lần lượt nằm trên các đường thẳng $BC, CA, AB$ (không trùng với các đỉnh). Điều kiện cần và đủ để ba điểm $P, Q, R$ <strong>thẳng hàng</strong> là:</p>$$(PBC) \\cdot (QCA) \\cdot (RAB) = 1$$',
           proof: '<p>Đặt $(PBC) = \\alpha$, $(QCA) = \\beta$, $(RAB) = \\gamma$ ($\\alpha,\\beta,\\gamma \\neq 1$). Từ $\\overrightarrow{PB} = \\alpha\\overrightarrow{PC} \\Rightarrow \\overrightarrow{AB} - \\overrightarrow{AP} = \\alpha(\\overrightarrow{AC} - \\overrightarrow{AP}) \\Rightarrow \\overrightarrow{AP} = \\frac{1}{1-\\alpha}\\overrightarrow{AB} - \\frac{\\alpha}{1-\\alpha}\\overrightarrow{AC}$. Tương tự, $\\overrightarrow{QC} = \\beta\\overrightarrow{QA} \\Rightarrow \\overrightarrow{AQ} = \\frac{1}{1-\\beta}\\overrightarrow{AC}$ và $\\overrightarrow{RA} = \\gamma\\overrightarrow{RB} \\Rightarrow \\overrightarrow{AR} = \\frac{-\\gamma}{1-\\gamma}\\overrightarrow{AB}$.</p><p>Xét trong mục tiêu afin $\\{A; B, C\\}$ của mặt phẳng $(ABC)$: $P = \\left(\\frac{1}{1-\\alpha}, \\frac{-\\alpha}{1-\\alpha}\\right)$, $Q = \\left(0, \\frac{1}{1-\\beta}\\right)$, $R = \\left(\\frac{-\\gamma}{1-\\gamma}, 0\\right)$. Ba điểm $P, Q, R$ thẳng hàng khi và chỉ khi:</p>$$\\det \\begin{pmatrix} \\frac{1}{1-\\alpha} & \\frac{-\\alpha}{1-\\alpha} & 1 \\\\ 0 & \\frac{1}{1-\\beta} & 1 \\\\ \\frac{-\\gamma}{1-\\gamma} & 0 & 1 \\end{pmatrix} = 0$$<p>Nhân các hàng lần lượt với $(1-\\alpha), (1-\\beta), (1-\\gamma) \\neq 0$, điều kiện tương đương với:</p>$$\\det \\begin{pmatrix} 1 & -\\alpha & 1-\\alpha \\\\ 0 & 1 & 1-\\beta \\\\ -\\gamma & 0 & 1-\\gamma \\end{pmatrix} = (1-\\gamma) + \\alpha\\gamma(1-\\beta) + \\gamma(1-\\alpha) = 1 - \\alpha\\beta\\gamma = 0$$<p>Vậy ba điểm $P, Q, R$ thẳng hàng $\\iff (PBC)\\cdot(QCA)\\cdot(RAB) = 1$.</p>'
         },
         {
           type: 'theorem',
-          title: 'Định lí Céva trong không gian afin A^n (Bài 1.52)',
+          title: 'Định lí Céva trong không gian afin $\\mathbf{A}^n$ (Bài 1.52)',
           content: '<p>Cho tam giác $ABC$ và các điểm $A\', B\', C\'$ lần lượt nằm trên các đường thẳng $BC, CA, AB$ (không trùng với các đỉnh). Điều kiện cần và đủ để ba đường thẳng $AA\', BB\', CC\'$ <strong>đồng quy hoặc đôi một song song</strong> là:</p>$$(A\'BC) \\cdot (B\'CA) \\cdot (C\'AB) = -1$$',
           proof: '<p>Đặt $(A\'BC) = \\alpha$, $(B\'CA) = \\beta$, $(C\'AB) = \\gamma$. Trong mục tiêu afin $\\{A; B, C\\}$ của mặt phẳng $(ABC)$, ta có $A\'\\left(\\frac{1}{1-\\alpha}, \\frac{-\\alpha}{1-\\alpha}\\right)$, $B\'\\left(0, \\frac{1}{1-\\beta}\\right)$, $C\'\\left(\\frac{-\\gamma}{1-\\gamma}, 0\\right)$, nên phương trình ba đường thẳng là:</p><ul><li>$AA\': \\; \\alpha x_1 + x_2 = 0$;</li><li>$BB\': \\; x_1 + (1-\\beta)x_2 - 1 = 0$;</li><li>$CC\': \\; (1-\\gamma)x_1 - \\gamma x_2 + \\gamma = 0$.</li></ul><p>Nếu $AA\', BB\', CC\'$ đồng quy hoặc đôi một song song thì định thức hệ số mở rộng bằng $0$:</p>$$\\det \\begin{pmatrix} \\alpha & 1 & 0 \\\\ 1 & 1-\\beta & -1 \\\\ 1-\\gamma & -\\gamma & \\gamma \\end{pmatrix} = \\alpha\\bigl[(1-\\beta)\\gamma - \\gamma\\bigr] - \\bigl[\\gamma + (1-\\gamma)\\bigr] = -\\alpha\\beta\\gamma - 1 = 0 \\iff \\alpha\\beta\\gamma = -1$$<p>Ngược lại, khi $\\alpha\\beta\\gamma = -1$: nếu $AA\'$ và $BB\'$ cắt nhau tại $O$ thì $\\det = 0$ kéo theo $O \\in CC\'$ (đồng quy); nếu $AA\' \\parallel BB\'$ thì $\\alpha(1-\\beta) = 1$, suy ra $\\beta = \\frac{\\alpha-1}{\\alpha}$ và $\\gamma = \\frac{-1}{\\alpha\\beta} = \\frac{1}{1-\\alpha}$, từ đó $CC\'$ cũng song song với $AA\'$ và $BB\'$.</p>'
         },
@@ -362,12 +362,12 @@ window.AfinApp.CHAPTER1 = {
     {
       id: '1.8',
       code: '§8',
-      title: 'Siêu mặt bậc hai trong không gian afin A^n',
-      summary: 'Phương trình ma trận, giao với đường thẳng, tâm, điểm kì dị, phương tiệm cận, siêu phẳng kính, 3 dạng chuẩn tắc, 9 đường bậc hai (A^2), 17 mặt bậc hai (A^3) và hai mặt kẻ đặc biệt.',
+      title: 'Siêu mặt bậc hai trong không gian afin $\\mathbf{A}^n$',
+      summary: 'Phương trình ma trận, giao với đường thẳng, tâm, điểm kì dị, phương tiệm cận, siêu phẳng kính, $3$ dạng chuẩn tắc, $9$ đường bậc hai ($\\mathbf{A}^2$), $17$ mặt bậc hai ($\\mathbf{A}^3$) và hai mặt kẻ đặc biệt.',
       keyTakeaways: [
-        'Dạng ma trận của siêu mặt bậc hai (S): [x]* A [x] + 2[a]* [x] + a_0 = 0 (A đối xứng, rank A >= 1).',
+        'Dạng ma trận của siêu mặt bậc hai $(S)$: $[x]^* A [x] + 2[a]^* [x] + a_0 = 0$ ($A$ đối xứng, $\\operatorname{rank} A \\ge 1$).',
         'Tâm thỏa mãn A[x] + [a] = 0 (tồn tại duy nhất khi det A != 0); điểm kì dị là tâm thuộc (S); phương tiệm cận [c]*A[c] = 0; siêu phẳng kính liên hợp với c là [c]*(A[x] + [a]) = 0.',
-        'Mọi siêu mặt bậc hai quy về 3 dạng chuẩn tắc afin: Dạng I (vế phải = 1), Dạng II (vế phải = 0), Dạng III (vế phải = 2x_{r+1}). Phân loại: 9 đường bậc hai trong A^2 và 17 mặt bậc hai trong A^3.'
+        'Mọi siêu mặt bậc hai quy về $3$ dạng chuẩn tắc afin: Dạng I (vế phải $= 1$), Dạng II (vế phải $= 0$), Dạng III (vế phải $= 2x_{r+1}$). Phân loại: $9$ đường bậc hai trong $\\mathbf{A}^2$ và $17$ mặt bậc hai trong $\\mathbf{A}^3$.'
       ],
       blocks: [
         {
@@ -388,7 +388,7 @@ window.AfinApp.CHAPTER1 = {
         },
         {
           type: 'table',
-          title: 'Phân loại 9 đường bậc hai trong A^2',
+          title: 'Phân loại $9$ đường bậc hai trong $\\mathbf{A}^2$',
           content: '<p>Trong $\\mathbf{A}^2$ ($n = 2$), từ 3 dạng chuẩn tắc ta có đúng <strong>9 loại</strong> đường bậc hai:</p>',
           headers: ['STT', 'Phương trình chuẩn tắc', 'Tên gọi đường bậc hai'],
           rows: [
@@ -405,7 +405,7 @@ window.AfinApp.CHAPTER1 = {
         },
         {
           type: 'table',
-          title: 'Phân loại 17 mặt bậc hai trong A^3',
+          title: 'Phân loại $17$ mặt bậc hai trong $\\mathbf{A}^3$',
           content: '<p>Trong $\\mathbf{A}^3$ ($n = 3$), từ 3 dạng chuẩn tắc ta có đúng <strong>17 loại</strong> mặt bậc hai:</p>',
           headers: ['STT', 'Phương trình chuẩn tắc', 'Tên gọi mặt bậc hai'],
           rows: [
@@ -430,7 +430,7 @@ window.AfinApp.CHAPTER1 = {
         },
         {
           type: 'formula',
-          title: 'Hai mặt kẻ bậc hai đặc biệt trong A^3 & Đường sinh thẳng',
+          title: 'Hai mặt kẻ bậc hai đặc biệt trong $\\mathbf{A}^3$ & Đường sinh thẳng',
           content: '<p>Một mặt bậc hai gọi là <strong>mặt kẻ</strong> nếu qua mọi điểm của nó đều có ít nhất một đường thẳng nằm hoàn toàn trên mặt (gọi là <em>đường sinh thẳng</em>). Ngoài mặt nón, mặt trụ và cặp mặt phẳng, có hai mặt kẻ không suy biến nổi tiếng:</p><p><strong>1. Mặt hypeboloit một tầng</strong> $-x_1^2 + x_2^2 + x_3^2 = 1 \\iff (x_2+x_1)(x_2-x_1) = (1+x_3)(1-x_3)$ có 2 họ đường sinh thẳng:</p>$$(d): \\begin{cases} p(x_2 + x_1) = q(1 + x_3) \\\\ q(x_2 - x_1) = p(1 - x_3) \\end{cases}, \\qquad (d\'): \\begin{cases} p\'(x_2 + x_1) = q\'(1 - x_3) \\\\ q\'(x_2 - x_1) = p\'(1 + x_3) \\end{cases}$$<p><strong>2. Mặt paraboloit hypebolic (mặt yên ngựa)</strong> $-x_1^2 + x_2^2 = 2x_3 \\iff (x_2+x_1)(x_2-x_1) = 2x_3$ có 2 họ đường sinh thẳng:</p>$$(d): \\begin{cases} p(x_2 + x_1) = q x_3 \\\\ q(x_2 - x_1) = 2p \\end{cases}, \\qquad (d\'): \\begin{cases} p\'(x_2 + x_1) = 2q\' \\\\ q\'(x_2 - x_1) = p\' x_3 \\end{cases}$$<p>với $(p, q) \\neq (0, 0)$ và $(p\', q\') \\neq (0, 0)$.</p>'
         },
         {

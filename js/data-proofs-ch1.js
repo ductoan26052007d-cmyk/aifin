@@ -213,7 +213,7 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
 
     '1.3-u3': {
       title: 'Chứng minh tiêu chuẩn cắt nhau và công thức $\\dim(\\alpha + \\beta)$',
-      theorem: 'Với hai phẳng $\\alpha = A + \\vec{\\alpha}$ và $\\beta = B + \\vec{\\beta}$: (a) $\\alpha \\cap \\beta \\neq \\varnothing \\iff \\overrightarrow{AB} \\in \\vec{\\alpha} + \\vec{\\beta}$; (b) $\\dim(\\alpha + \\beta) = \\dim\\alpha + \\dim\\beta - \\dim(\\vec{\\alpha} \\cap \\vec{\\beta})$ nếu $\\alpha \\cap \\beta \\neq \\varnothing$, và bằng $\\dim\\alpha + \\dim\\beta - \\dim(\\vec{\\alpha} \\cap \\vec{\\beta}) + 1$ nếu $\\alpha \\cap \\beta = \\varnothing$.',
+      theorem: 'Với hai phẳng $\\alpha = A + \\vec{\\alpha}$ và $\\beta = B + \\vec{\\beta}$: (a) $\\alpha \\cap \\beta \\neq \\varnothing \\iff \\overrightarrow{AB} \\in \\vec{\\alpha} + \\vec{\\beta}$; (b) Nếu $\\alpha \\cap \\beta \\neq \\varnothing$ thì $\\dim(\\alpha + \\beta) = \\dim\\alpha + \\dim\\beta - \\dim(\\alpha \\cap \\beta)$; nếu $\\alpha \\cap \\beta = \\varnothing$ thì $\\dim(\\alpha + \\beta) = \\dim\\alpha + \\dim\\beta - \\dim(\\vec{\\alpha} \\cap \\vec{\\beta}) + 1$.',
       method: '<strong>Kỹ thuật Grassmann có điều kiện:</strong> Dựng tường minh phương $\\vec{\\gamma} = \\vec{\\alpha} + \\vec{\\beta} + \\operatorname{span}\\{\\overrightarrow{AB}\\}$ của phẳng tổng $\\alpha + \\beta$, rồi biện luận vectơ $\\overrightarrow{AB}$ có nằm trong $\\vec{\\alpha} + \\vec{\\beta}$ hay không để sinh ra số hạng $+1$.',
       steps: [
         {
@@ -225,11 +225,11 @@ window.AfinApp.SELF_STUDY_PROOFS = window.AfinApp.SELF_STUDY_PROOFS || {};
           why: 'Vậy $\\gamma$ chính là phẳng tổng $\\alpha + \\beta$ (phẳng nhỏ nhất chứa cả $\\alpha$ và $\\beta$), nên $\\dim(\\alpha + \\beta) = \\dim\\vec{\\gamma}$.'
         },
         {
-          math: 'Khi $\\alpha \\cap \\beta \\neq \\varnothing$: theo bước 1, $\\overrightarrow{AB} \\in \\vec{\\alpha} + \\vec{\\beta}$ nên $\\vec{\\gamma} = \\vec{\\alpha} + \\vec{\\beta}$. Theo công thức Grassmann: $\\dim\\vec{\\gamma} = \\dim\\vec{\\alpha} + \\dim\\vec{\\beta} - \\dim(\\vec{\\alpha} \\cap \\vec{\\beta})$.',
-          why: 'Trường hợp có điểm chung không phát sinh thêm chiều nào.'
+          math: 'Khi $\\alpha \\cap \\beta \\neq \\varnothing$: theo bước 1, $\\overrightarrow{AB} \\in \\vec{\\alpha} + \\vec{\\beta}$ nên $\\vec{\\gamma} = \\vec{\\alpha} + \\vec{\\beta}$. Lấy $M_0 \\in \\alpha \\cap \\beta$ thì $\\alpha \\cap \\beta = M_0 + (\\vec{\\alpha} \\cap \\vec{\\beta})$, nên $\\dim(\\alpha \\cap \\beta) = \\dim(\\vec{\\alpha} \\cap \\vec{\\beta})$. Theo Grassmann: $\\dim(\\alpha + \\beta) = \\dim\\alpha + \\dim\\beta - \\dim(\\alpha \\cap \\beta)$.',
+          why: 'Trường hợp có điểm chung không phát sinh thêm chiều nào, và $\\dim(\\vec{\\alpha} \\cap \\vec{\\beta}) = \\dim(\\alpha \\cap \\beta)$.'
         },
         {
-          math: 'Khi $\\alpha \\cap \\beta = \\varnothing$: theo bước 1, $\\overrightarrow{AB} \\notin \\vec{\\alpha} + \\vec{\\beta}$, nên ghép thêm $\\overrightarrow{AB}$ làm số chiều tăng đúng $1$: $\\dim\\vec{\\gamma} = \\dim(\\vec{\\alpha} + \\vec{\\beta}) + 1 = \\dim\\alpha + \\dim\\beta - \\dim(\\vec{\\alpha} \\cap \\vec{\\beta}) + 1$.',
+          math: 'Khi $\\alpha \\cap \\beta = \\varnothing$: theo bước 1, $\\overrightarrow{AB} \\notin \\vec{\\alpha} + \\vec{\\beta}$ (suy ra $\\overrightarrow{AB} \\neq \\vec{0}$, nên $\\dim\\operatorname{span}\\{\\overrightarrow{AB}\\} = 1$), nên ghép thêm $\\overrightarrow{AB}$ làm số chiều tăng đúng $1$: $\\dim\\vec{\\gamma} = \\dim(\\vec{\\alpha} + \\vec{\\beta}) + 1 = \\dim\\alpha + \\dim\\beta - \\dim(\\vec{\\alpha} \\cap \\vec{\\beta}) + 1$.',
           why: 'Đây chính là nguồn gốc hình học của số hạng $+1$ huyền thoại trong mọi bài chéo nhau!'
         }
       ],

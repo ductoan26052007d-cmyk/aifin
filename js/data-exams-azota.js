@@ -321,7 +321,7 @@
           chapter: 2,
           lessonId: '2.8',
           topic: '§2.5 & §2.8 Chứng minh phép đồng dạng bảo toàn góc đường–mặt & 2 siêu phẳng',
-          statement: '<p>Cho phép đồng dạng $f: \\mathbb{E}^n \\to \\mathbb{E}^n$ tỉ số $k &gt; 0$. Chứng minh rằng:</p><p><strong>a)</strong> $f$ bảo toàn góc giữa đường thẳng $d$ và siêu phẳng $H$.</p><p><strong>b)</strong> $f$ bảo toàn góc giữa hai siêu phẳng $H_1$ và $H_2$, đồng thời nhân diện tích hình phẳng lên $k^2$ lần.</p>',
+          statement: '<p>Cho phép đồng dạng $f: \\mathbb{E}^n \\to \\mathbb{E}^n$ tỉ số $k > 0$. Chứng minh rằng:</p><p><strong>a)</strong> $f$ bảo toàn góc giữa đường thẳng $d$ và siêu phẳng $H$.</p><p><strong>b)</strong> $f$ bảo toàn góc giữa hai siêu phẳng $H_1$ và $H_2$, đồng thời nhân diện tích hình phẳng lên $k^2$ lần.</p>',
           hints: [
             'Dùng $\\vec{f}(\\vec{u})\\cdot\\vec{f}(\\vec{v}) = k^2(\\vec{u}\\cdot\\vec{v})$ và chứng minh $\\vec{f}(\\vec{n})$ là VTPT của $f(H)$.',
             'Góc đường–siêu phẳng dùng $\\sin$, góc hai siêu phẳng dùng $|\\cos|$.'

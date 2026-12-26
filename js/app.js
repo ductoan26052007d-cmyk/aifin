@@ -313,6 +313,48 @@
     }
   };
 
+  App.plainMathText = function (str) {
+    return String(str == null ? '' : str)
+      .replace(/<[^>]+>/g, '')
+      .replace(/\\(?:mathbf|mathbb|mathscr|mathrm|mathcal|text|operatorname)\{([^{}]+)\}/g, '$1')
+      .replace(/\\vec\{([^{}]+)\}/g, '$1')
+      .replace(/\\overrightarrow\{([^{}]+)\}/g, '$1')
+      .replace(/\\overline\{([^{}]+)\}/g, '$1')
+      .replace(/\\iff/g, '⇔')
+      .replace(/\\implies/g, '⇒')
+      .replace(/\\to/g, '→')
+      .replace(/\\le/g, '≤')
+      .replace(/\\ge/g, '≥')
+      .replace(/\\neq/g, '≠')
+      .replace(/\\subsetneq/g, '⊊')
+      .replace(/\\subseteq/g, '⊆')
+      .replace(/\\subset/g, '⊂')
+      .replace(/\\in\b/g, '∈')
+      .replace(/\\notin\b/g, '∉')
+      .replace(/\\perp/g, '⊥')
+      .replace(/\\parallel/g, '∥')
+      .replace(/\\oplus/g, '⊕')
+      .replace(/\\cdot/g, '·')
+      .replace(/\\wedge/g, '∧')
+      .replace(/\\pm/g, '±')
+      .replace(/\\alpha/g, 'α')
+      .replace(/\\beta/g, 'β')
+      .replace(/\\gamma/g, 'γ')
+      .replace(/\\lambda/g, 'λ')
+      .replace(/\\varphi/g, 'φ')
+      .replace(/\\delta/g, 'δ')
+      .replace(/\\dots/g, '…')
+      .replace(/\\,/g, ' ')
+      .replace(/\\;/g, ' ')
+      .replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^4/g, '⁴').replace(/\^5/g, '⁵')
+      .replace(/\^n/g, 'ⁿ').replace(/\^m/g, 'ᵐ').replace(/\^p/g, 'ᵖ').replace(/\^q/g, 'ᑫ')
+      .replace(/\^\*/g, '*').replace(/\^T/g, 'ᵀ')
+      .replace(/_0/g, '₀').replace(/_1/g, '₁').replace(/_2/g, '₂').replace(/_E/g, '_E')
+      .replace(/[\$\{\}\\]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  };
+
   App.renderMath = function (rootEl) {
     const target = rootEl || document.getElementById('view-stage');
     if (!target) return;
@@ -866,7 +908,9 @@
     };
 
     function formatDisplayTitle(str) {
-      return String(str || '')
+      const s = String(str || '');
+      if (s.indexOf('$') !== -1) return s;
+      return s
         .replace(/\bE\^2\b/g, 'E²')
         .replace(/\bE\^3\b/g, 'E³')
         .replace(/\bE\^n\b/g, 'Eⁿ')
@@ -1298,7 +1342,7 @@
     html += '    </div>';
     html += '    <div class="lesson-picker-wrap">';
     html += '      <button class="lesson-picker-btn" id="lesson-picker-toggle" aria-expanded="' + lessonPickerOpen + '">';
-    html += '        <span class="lesson-picker-btn-label">' + (currentSec ? escapeHtml(currentSec.code + ' — ' + String(currentSec.title || '').replace(/\bE\^2\b/g, 'E²').replace(/\bE\^3\b/g, 'E³').replace(/\bE\^n\b/g, 'Eⁿ').replace(/\bA\^n\b/g, 'Aⁿ')) : 'Chọn bài học') + '</span>';
+    html += '        <span class="lesson-picker-btn-label">' + (currentSec ? escapeHtml(currentSec.code + ' — ' + App.plainMathText(currentSec.title)) : 'Chọn bài học') + '</span>';
     html += '        ' + App.icon('chevronDown', 15);
     html += '      </button>';
     html += '      <div class="lesson-popover ' + (lessonPickerOpen ? 'open' : '') + '" id="lesson-popover">';
@@ -1358,9 +1402,11 @@
 
     html += '<div class="ss-fs-workspace ss-fs-wide">';
 
-    // Helper for clean superscripts in plain section headings (E^2 -> E², E^n -> Eⁿ, A^n -> Aⁿ)
+    // Helper for clean superscripts in plain section headings (skip when KaTeX $...$ is already present!)
     function prettySecTitle(str) {
-      return String(str || '')
+      const s = String(str || '');
+      if (s.indexOf('$') !== -1) return s;
+      return s
         .replace(/\bE\^2\b/g, 'E²')
         .replace(/\bE\^3\b/g, 'E³')
         .replace(/\bE\^n\b/g, 'Eⁿ')
@@ -1712,7 +1758,7 @@
     html += '      <option value="all">Tất cả 18 bài</option>';
     allSecs.forEach(function (s) {
       const cnt = bank.filter(function (q) { return q.section === s.id; }).length;
-      html += '      <option value="' + escapeHtml(s.id) + '" ' + (initSec === s.id ? 'selected' : '') + '>' + escapeHtml(s.code + ' ' + s.title) + ' (' + cnt + ' câu)</option>';
+      html += '      <option value="' + escapeHtml(s.id) + '" ' + (initSec === s.id ? 'selected' : '') + '>' + escapeHtml(s.code + ' ' + App.plainMathText(s.title)) + ' (' + cnt + ' câu)</option>';
     });
     html += '    </select></div>';
     html += '    <div class="control-group"><label>Độ khó</label><select id="qz-diff" class="search-box">';

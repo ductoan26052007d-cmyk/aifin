@@ -32,19 +32,28 @@
   function extractShortSnippet(text, maxLen) {
     const clean = stripHtmlKeepMath(text);
     if (clean.length <= maxLen) return clean;
-    // Avoid slicing in the middle of a $...$ KaTeX expression
+    // Avoid slicing in the middle of either $...$ or $$...$$ KaTeX expressions
     let cut = maxLen;
-    let dollars = 0;
+    let inDisp = false;
+    let inInl = false;
     for (let i = 0; i < Math.min(clean.length, cut); i++) {
-      if (clean[i] === '$') dollars++;
+      if (clean[i] === '$' && (i === 0 || clean[i - 1] !== '\\')) {
+        if (clean[i + 1] === '$' && !inInl) {
+          inDisp = !inDisp;
+          i++;
+        } else if (!inDisp) {
+          inInl = !inInl;
+        }
+      }
     }
-    if (dollars % 2 === 1) {
-      const nextDollar = clean.indexOf('$', cut);
-      if (nextDollar !== -1 && nextDollar - cut < 60) {
-        cut = nextDollar + 1;
+    if (inDisp || inInl) {
+      const closeTok = inDisp ? '$$' : '$';
+      const nextEnd = clean.indexOf(closeTok, cut);
+      if (nextEnd !== -1 && nextEnd - cut < 70) {
+        cut = nextEnd + closeTok.length;
       } else {
-        const prevDollar = clean.lastIndexOf('$', cut);
-        if (prevDollar > 16) cut = prevDollar;
+        const prevStart = clean.lastIndexOf(closeTok, cut - 1);
+        if (prevStart > 16) cut = prevStart;
       }
     }
     return clean.slice(0, cut).trim() + '…';
